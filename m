@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795900782;
-	b=a7yNggcQg3qnK7BKojI82OI+riPLlYv9iRLv10RFQJQTU+vNcf35u3vxOwR3JdSgQI/w
-	 SoQiPo19WS44Ler4WPUquagK3baqzkRfybggQgydYp+P3jO7o01hofISExqU/Y4y6QVSj
-	 iNlP1pe/I89nXjJZm8XnZqDQZRTPdyUBdbkgMuJewnalLeDE3IYYe0aO5VYYINddVys1P
-	 QOc9w5Mxsgtyll9/71Wb6SDL4m7X5oqAEjn/PR+BymYFC3prFxaO99dJfSWdJPY63lKUi
-	 dUPyPgRR4g4OgbFJU051bLtVcYq0uDaaF/OA7uBpUxcMqlQzPJbsrrB6b3PtmU2tasg==
+	t=1795918037;
+	b=Tn/bMx0mvOdEehpKLUs4uddoiMA02J9LvOJG9ODRymxTzqhcdlySQk0JcB77L6AXlFZ0
+	 4meiPPkpZSK9xoeFVoG8Kl4TFTSvzUyRxjvXDrrgCpysH6MP25WV9OCogPrFgE2w9F5Ks
+	 UQv5Aq4udR6amXIhk5pMph0Tu5fFQEJWAPTk/6lUSxuvfNZxdlJnpg8ozsqy8XshdZn6D
+	 RuF1Q3oDgHbc5eZFU2EXxQM98z4kpEKKaRk/wcLav+xmvR0hRUPVZ6guysD7O3yRVbneO
+	 VXksubkPzmv1hOr8G7vWfHIHBtZfBKOE7750ym4XbK8hbwdxXHCSlkMWQi/5XowMW5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795900782;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jJn/mIBvpFGze86EWeVJTlkFQhdCqhk98dRSKSw0xuo=;
-	b=1h3pGDMEC0K2wCbIYfR8Ks34YNDgS0D43YtT9Qdh80qQ5rVSjcx/cf9DbFOOJVQ7BH0T
-	 5UA7muwepu4abLLOASoVSMsf/IHgKdBF3GzYtSLrBDgU+c4ZDq1EIIiLaqRmpcVkzw1Zs
-	 dtKWSmZbxOOcKbvkKo95cFqq/Cpo+l83Lw/z1cj4S0JoCGjtk3yCS8TX4Hxym+4KnP2ty
-	 /+WS8QRrV6mz4VV9G5yaTufq33seS6eQo837AA8HQvCT4tZxOTk8LBhdJm2Cj/eSlZ0Jb
-	 PNQL/YPo01BSK8phGisJADP+ZxlHrkFQ/oqzZX3jqh2xXbX6nLoIIqHCC/D1iN0U6QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795918037;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=n7+ptfzoGaMa4c+BrWdxZa3p+3mw4evkBZiicwELTZM=;
+	b=VZUcl0CTVZQtMR/6eCrTdn8Tbov8x9MNNZLJBAS+90S9mpBDAhBSxa/CG7lHFB7/n39/
+	 gDsKFKBgKCvkyR3H0piKBOa+ZdblPfzjioksg05UP2zg6waRuZAb5PFiaiYnSr79+hTjy
+	 O8+NYLRuqLqUGKL8LL87t4siJQj2uGoBg3EiP26B2TtD8BlPSbSoBXcLAmKGI5FLFHR/b
+	 HZe+izRGr3BKrqLsKS5mA1yI146XZ33PfaRAm14fQbzTnTB0LLqBANLvCmJBpev7SeAj5
+	 GLWMXytHlvLpzj9b9z1VWbxrhxa+4W2iVSOKKKtGHUu6aPKi29Rtl1VVVDT5TIXpQ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stmZcq69;
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmAA4cTC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8BF606A321
-	for <exfat@lists.linux.dev>; Sat, 28 Nov 2026 21:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC8BF606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B357B606A31C
+	for <exfat@lists.linux.dev>; Sun, 29 Nov 2026 02:07:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stmZcq69
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4af81963f35so6495343b6e.0
-        for <exfat@lists.linux.dev>; Sat, 28 Nov 2026 13:19:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795900781; x=1796505581; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jJn/mIBvpFGze86EWeVJTlkFQhdCqhk98dRSKSw0xuo=;
-        b=stmZcq69qMjlhUJ/hA6Gyf3cHVfRSArGfNd340WNiALIfvKDkS8XEsn783O2iXqkQj
-         C9OxooCFBnfnq2cEKM9D7JuLUDxKy8TUefmvisx/h++Fb3q0fvs1PbuEy3rtRsmO0KrV
-         XxMntN4QE+UknDo6onuN0MohfuQi8rDjj5eJK7ZHckhnsTHdqmklWs+HAECF0KEdY8Xp
-         0GuwyB6nhRgBAwK2UhGoa6vcbgqk7jLBGWe/XIZ1WgmW50YaNiuYlq5D9hRcfWrKLQ6B
-         CESjromoHU1YOzu4CN04b7x6kWQ2LB+oJ38WBgouCDaq91OfI/bBBJqOqmYLhhQWlZG4
-         RmIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795900781; x=1796505581;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jJn/mIBvpFGze86EWeVJTlkFQhdCqhk98dRSKSw0xuo=;
-        b=fZ4C+c3SpcZIvLE7d55i42IXiwuMYn+KbtZuJC9nIm6ZGEoY0Ij6HMUF/iAYmG4ZUn
-         f54brrMG4PbFg93VTbJ2qvuUfd6sT9YrSfNWItYbFU0AQda0h5C7SWmYg5XdNmnZSXUw
-         /Z3tdGx0wTfaUfX2VOAzz14d5tnoLV29PTczBRskJaYgLZMKKZ8JWUFKVm5bkee5o6AN
-         //CFszCklaqsdqN1/nqs1LoOtfVsMl8hR3Gq9NfUMgns8+T7449cyYY9rhRsl0Hx7aUg
-         dviGaFSC8BXl8/2hbGwVbj4/zy/680NGGCIqMuvzAFunNjYZ5Lq4qlLHUuMQ6XFeOmrr
-         Ij5A==
-X-Gm-Message-State: APuU4Z+h3yH4p4i8B0swzjqNzbKa1BSgLk8wkDW1kiR+mJOV7ogAw4l3
-	WkKWsrO5abE332PAmdDKnzFfbPQG+ki+tHq3qEyMsf5s1Em4Rn5mpoyV
-X-Gm-Gg: AZFdTZfYyxKHrDvIKC5uedzIDYcFqIlA4KVsrUGcob1Z7mh9XCsPa2nChNTdPHD6zV9
-	gtOa2GE5IOiTXAwoxw1/2HPtF7cEpU8D+YGFzzgt8K8EMkzRoeUylZokLtNgo1Gkv9ge7VTG9EV
-	Icfo6WYCCcNlY6JFRXoSfYqeimqgILCd/mOn3YeFV80i1Io2cMxcwYI3/nZdd2o8Wn9xc4NqenJ
-	nzjHJcR4YAcrGgWh/F1A66BwGI+MdRq//c6/8hWD8lgGsMyMTaNuaiKn7q+mJzCG9q7gEuLwVqj
-	I2NQCRRyy6c+1YeSRMOTyw+2ZvAZzhnfIUgevT/0Mr+j7vXOlzxaLA8ywxSNJkoPYt33CUkE0Uf
-	LgDT1BhOIF3X6/K2JvZIMXMVcyHCcl3ZiwiS74oVuvXaJWG4ZEs165V8Xo9NYGhKYgjjR2rK+ZZ
-	Go7XctfdvUGSbcDqgJl0PeVNJ6eUEcb+1p2qBqy3I5b1gk2RZl7UDCLPHs0g9fcHCMTM7w0wc0d
-	z/KcoOzyREXXNOe0zq8qu5vo7lxDMZx+7zbCQB3AvWIBrY63QLEgyL0EciwEhG540t5B1ljzlte
-	DoqO+2SxOPo+DCfpygMZRt0vHG1bnqFyfXRzwlKHHVJHqyBqi9dz5J5eylXq/G/FL1O+kl/pC8a
-	1kcNVVleVbqt1giojkXadeaXUJpBiKTV9503bKdyGtWx5/l3eK1/QF5hrSR2fGUof+YYy
-X-Received: by 2002:a05:6808:c236:b0:539:4d53:170e with SMTP id 5614622812f47-57a0bb79445mr30482954b6e.43.1795900780738;
-        Sat, 28 Nov 2026 13:19:40 -0800 (PST)
-Received: from Wes-PC.localdomain (108-212-132-20.lightspeed.irvnca.sbcglobal.net. [108.212.132.20])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a3485a164sm20219780b6e.10.2026.11.28.13.19.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 13:19:39 -0800 (PST)
-From: Wesley Atwell <atwellwea@gmail.com>
-To: Yuezhang Mo <yuezhang.mo@sony.com>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: exfat@lists.linux.dev,
-	Wesley Atwell <atwellwea@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] exfat: free directory cluster when zeroing fails
-Date: Sat, 28 Nov 2026 14:19:21 -0700
-Message-ID: <kernel-7be3083ed7a0fec5-v1.atwellwea@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmAA4cTC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D5F1F0089A
+	for <exfat@lists.linux.dev>; Sun, 29 Nov 2026 02:07:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795918037;
+	bh=n7+ptfzoGaMa4c+BrWdxZa3p+3mw4evkBZiicwELTZM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cmAA4cTC630ubF1aPLGpQJwdSRUwBjY1/qbys11Rz4zUMG4IlWimiFerTYgjITlHp
+	 vI8BYKeCDomrNxMp3o+jE2HwF6hyQH0RfSEluOTxN+3u/mhErz99/FTI4kPqy/i1Hs
+	 MlPbyQFmD1kRKjgID5Xn0OJvQNpUUurfuHODWVzDn7gqWbO20zPL6ZcaGa4tQZv0EQ
+	 LjjmlPGTcU4AsUz5lvAld9GXosmU7qZehqZw/ULP9onbwJLCiAyaTSIqoWj7KGFIBU
+	 MjWj0bJnuJ/ddNpTwgKx1+akbY37gVpanja3RSKscJLR9AeKGaoQCFmnS6qGnAZ9TR
+	 SYpwAiEXhPQyw==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c50e26763a4so578734766b.1
+        for <exfat@lists.linux.dev>; Sat, 28 Nov 2026 18:07:17 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGkBwfcGtpq1s7w0TcD60JgacB/J4r/yJDoXXEjIXoYkQOZkkALYZl+cfd7BhXiBxwzEIoPtA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+5ZlDJkoiB+jLr/W9Yy9lTgliJD1qfce18dSSlPwOJCLCx7XnR
+	rawiuY7Wo+Bt6TU1J3A1EB+2e68I60aUG6+J9IR5Ue97tIjdZWVGlD9Hi227KvUJ0xUk464srRy
+	fxKoica7URmP4+Ovhj9cV+thCi/OGbuc=
+X-Received: by 2002:a17:906:c10f:b0:c51:b21d:72f4 with SMTP id
+ a640c23a62f3a-c51b21d76b4mr1092195766b.36.1795918035982; Sat, 28 Nov 2026
+ 18:07:15 -0800 (PST)
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -96,55 +59,104 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261128082827.3075096-1-shawnq1@163.com>
+In-Reply-To: <20261128082827.3075096-1-shawnq1@163.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sun, 29 Nov 2026 11:07:03 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
+X-Gm-Features: Aa3M54qLUjqBWoSLREd3A1FW0VvRhKFVGN5-MV_mU9HeZdhl3z3Z2IssIBIOCTw
+Message-ID: <CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
+Subject: Re: [PATCH] exfat: do not free clusters from vendor extensions
+To: shaos <shawnq1@163.com>
+Cc: Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When a synchronous exFAT directory needs another cluster,
-exfat_find_empty_entry() allocates one and zeroes it before linking it
-into the directory. If the zeroing write fails, the function returns an
-error but leaves the new cluster allocated. The directory has not grown,
-so the cluster is unreachable and its space remains unavailable.
-
-In a QEMU guest on the exFAT dev tree, a tar extraction to a dirsync
-volume hit a targeted block write error while extending a directory.
-Tar reported EIO and the new file was absent, but the allocation bitmap
-showed one extra 4 KiB cluster in use after remount. The default
-fsck.exfat check and repair both called the volume clean.
-
-Free the newly allocated cluster on the zeroing error and return that
-error, as exfat_alloc_new_dir() already does for the analogous path.
-The healthy extraction still grows the directory. With the fix, the
-failed extraction still reports EIO but the bitmap returns to its
-original free-cluster count after remount.
-
-OpenAI Codex identified the missing rollback, drafted the fix and
-changelog, and prepared the QEMU tar extraction tests. Both kernels
-passed the healthy extraction. Under the injected write error, the fix
-preserved EIO and restored the original free-cluster count after
-remount.
-
-Fixes: 5f2aa075070c ("exfat: add inode operations")
-Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
----
- fs/exfat/namei.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/fs/exfat/namei.c b/fs/exfat/namei.c
-index 307a2130406e..d077051e7ea2 100644
---- a/fs/exfat/namei.c
-+++ b/fs/exfat/namei.c
-@@ -345,8 +345,11 @@ int exfat_find_empty_entry(struct inode *inode,
- 		if (ret)
- 			return ret;
- 
--		if (exfat_zeroed_cluster(inode, clu.dir))
--			return -EIO;
-+		ret = exfat_zeroed_cluster(inode, clu.dir);
-+		if (ret) {
-+			exfat_free_cluster(inode, &clu);
-+			return ret;
-+		}
- 
- 		if (ei->start_clu == EXFAT_EOF_CLUSTER) {
- 			ei->start_clu = clu.dir;
-
-base-commit: 36edb65f309977762fc001c17dcab748bad4b7c1
+On Sat, Nov 28, 2026 at 5:28=E2=80=AFPM shaos <shawnq1@163.com> wrote:
+>
+> Hello,
+>
+> exfat_remove_entries() treats every benign secondary entry as a possible
+> cluster allocation descriptor.  TYPE_VENDOR_EXT is also classified as a
+> benign secondary, but a Vendor Extension entry does not describe an
+> allocation.  The exFAT specification requires AllocationPossible to be
+> zero for this entry type (section 7.8.2.1):
+>
+> https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specificatio=
+n
+>
+> A crafted image with a Vendor Extension entry whose AllocationPossible
+> bit is set makes exfat_free_benign_secondary_clusters() interpret bytes
+> in the extension as a start cluster and size.  Removing the entry frees
+> those clusters in the allocation bitmap.  A later file allocation can
+> then reuse and overwrite clusters belonging to another file.
+>
+> The reproducer mounts a small crafted image writable, removes the planted
+> entry, creates a replacement file, and remounts the image.  On the
+> vulnerable kernel, the replacement data overwrites the original contents
+> of /mnt/userdata.  The patch excludes only TYPE_VENDOR_EXT; other benign
+> secondary entries retain the existing cleanup behavior.
+>
+> Validation for TYPE_VENDOR_ALLOC is separate: the malformed entry here is
+> TYPE_VENDOR_EXT, whose payload does not describe a cluster allocation.
+>
+> This requires a privileged writable mount of a crafted exFAT image and
+> causes data corruption within that volume.  It does not demonstrate
+> memory corruption or access outside the mounted filesystem.
+>
+> Tested source revision:
+> HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+> git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+> source version: Linux 7.4.0-rc4
+> compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0,
+>                 GNU ld 2.38
+>
+> console output:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd=
+84/raw/74a0a85aae35462dfd5cdb8dc1ae87ad9226a32a/console-output.txt
+> kernel config:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd=
+84/raw/d63b446bf570fc993d04b3ffeae979b3db4a6eec/kernel-config.txt
+> reproducer:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd=
+84/raw/0f93b4c22ac04f5674776f799e449eef097810b8/poc.c
+> patched-kernel config:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd=
+84/raw/d204ab19c4a8824c83293b94741f80cc0fa52b0a/patched-kernel-config.txt
+>
+> Build the kernel at the tested revision with the attached configuration.
+> The reproducer builds its image and attaches it through /dev/loop0.  Buil=
+d
+> it as a static init program and boot it from a minimal initramfs:
+>
+>     gcc -O2 -Wall -Wextra -static -o poc poc.c
+>     mkdir -p rootfs
+>     cp poc rootfs/init
+>     chmod 0755 rootfs/init
+>     (cd rootfs && find . -print0 | cpio --null -o -H newc) |
+>         gzip -9 > initramfs.cpio.gz
+>     timeout 45 qemu-system-x86_64 -m 2G -smp 1 \
+>         -kernel <linux-tree>/arch/x86/boot/bzImage \
+>         -initrd initramfs.cpio.gz \
+>         -append 'console=3DttyS0 rdinit=3D/init panic=3D-1 oops=3Dpanic q=
+uiet loglevel=3D4 acpi=3Doff' \
+>         -nographic -monitor none -no-reboot
+>
+> To run the negative control, compile with -DMODE_CONTROL=3D1 and use that
+> binary as /init.  On the vulnerable kernel, the trigger reports
+> RESULT TRIGGER PASS and /mnt/userdata contains OVERWRITE_PATTERN.  With
+> this patch, the trigger reports RESULT TRIGGER FAIL because the original
+> data remains intact; the negative control reports RESULT CONTROL PASS.
+>
+> Do not interpret the fixed trigger's FAIL as a patch failure: the
+> reproducer defines PASS as observing the corruption.  The fixed-kernel
+> console log confirms that ORIGINAL_USER_DATA_0123456789AB is preserved.
+>
+> Do not pass Vendor Extension entries to the cluster-freeing helper:
+>
+> Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries"=
+)
+> Signed-off-by: shaos <shawnq1@163.com>
+I requested in other patches that you use the real name, but you are
+ignoring it.
