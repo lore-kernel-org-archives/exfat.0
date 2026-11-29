@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795918262;
-	b=nn0ETzv6VYMZarmFzFYi7dMzaWNJ9VBhmLq5t7SgucSZJe9wWlfAT55MWROQz5RGCyz8
-	 bpbBcuAym0JS4q5buObNy3/hMBaRgEzHY9x6eBLuqd/X4ZaTbKRvXTxzbYQ4NXrEutCMz
-	 sbbkrPE842hGxJWtJzCn/ThSG4uDc+Dq0Up0JivldsF/7ovEiyabXweMk5fFXHDoO9sCz
-	 izryxSXegJNkTgNUoeW+Y1v0n2MRssEH+oszZO8WssSDfehyHJxiyWQ4o4eDi/+88L8kP
-	 qCuTwz7NJzJCl1ZMDZtyigurlPA6PiPViI9EF+WZ+HreWgYF4lIAVxMLJOtqEYBnjHw==
+	t=1795924036;
+	b=zX/dfHfZ3Mq0V1bZJM9sjCbIH7j2Npt+qQ5s+mKfI7cjcIjKtTSAXZ1vHNDoOC9mUvuv
+	 8sPMWeLI9Ge3wCJ7v3l2XLXcsPWj5FIoKdrmlbjC64RY0nEPnNmxDunxDpgUFI835WClh
+	 vM2wm7iQEANzHxibvxnq9yjW2XVH86n/9ZlAaJjY9CUnEDBktNE6uMs+7fRb3a1cD+fap
+	 p/KgC4Gicrs3ApEsVsKUeoRlKhCBLy3tD5uWNj5IqNnJJND/SkchFRWhV/3pLeFQsGJVR
+	 5xQOz8ck91bxbdY2OuzgptChNV4NGc2/i23WlkNOJjI8jeWs6DpRadNTso3/emE2Y7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795918262;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=jOY2kfmU/9ZrDdvNJ4y/sb19S15nSZBb7gpryUWjPmQ=;
-	b=MVHG1MkjAd9dBpBQiElGy6I3HzeDZFn4orz4wxqYM0ub4HI86L85otqfcUJGNskeyR+p
-	 dAnLILlsAGJLItuhtK2ZuJGjsxou8FZ4jwbKFLdBzh46nVKtQLe0Rihzol/6CC75F+XIM
-	 m98kTvddUNQuVBCtHkw9cNv5L2gctxD9HPIHFDuGt6YeNiNo48PqtSkKJ9AGEsVaz3k2Z
-	 DfGXRbgDsu0XhEGLaNz1QWDiRmZ+KNUrZoh6rBAdUB7itDOSVS1qFTu7m311q0cTTXNMD
-	 os4RqC9Qun5lpy2239NIOnE+HN5dGIDnYNBO3x/57YX2mVv+COBnEdjWQtmzN9DSW8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924036;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
+	b=UyowVF3DPFbEkkvuDa7I84X+Y4/p+UGvdg5wksfZq7Bi4WgVLorYm9jz/bpnnd5X6BxY
+	 v4S4XQSqyisYSc05FcGoh42q8UHCXtBdeCB4fbY/89sVgqXviboP3PWs7SKUYv/kpOzcX
+	 oQmb/fhafnKxWLWupKpaM3uR8ks/uCWKb9xwMY8fzk4+HO6htOaKsSf1WOib3YxSnGBzM
+	 QxsBkikyz9Q319jO3JTfL602v2auobtcgbGzQiAq6zMjAyfo5gdl7108PtMkYPkFbHfso
+	 WvWzyX5uUyRk8KKUoOyMqsH7ZTy7kAdMXz1vft197JUM7d4kzlR8Q2K/JrjboZanF0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqViQyoS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M7sm3LVz;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608F6606A326
-	for <exfat@lists.linux.dev>; Sun, 29 Nov 2026 02:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D278460A3826
+	for <exfat@lists.linux.dev>; Sun, 29 Nov 2026 03:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D278460A3826
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqViQyoS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4831F000C1
-	for <exfat@lists.linux.dev>; Sun, 29 Nov 2026 02:11:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795918262;
-	bh=jOY2kfmU/9ZrDdvNJ4y/sb19S15nSZBb7gpryUWjPmQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gqViQyoS1kazFj6vawMiAwsHhk+qBmkj2T7FHm1jGiZNoNtbcp4zisLeo5w0DUzz4
-	 M+dCDpCVImWp5XMQL4PdgTlm0zDyZyH6FhGOKFcQPE0sOf9+i+OBeeJVFvTlavzIHw
-	 VA9RyFvrDitcWhWZi9vyhuf1jUnlaXPovXZI7IfShFi3yKr7mmzIqvrcDcnBc1Xwmo
-	 seCFjn/Y/tiyylALaIIY6Q2rGVxQQ4+5hd4jjUdV5sPDgva2TJi8f9MJ7VUljHhW2a
-	 IVMGa52phVP/Hk7dwBEFoe/4Hw3s48/qfCNRvOwElxEhfXVczHJLP0NxuDd+L+C6wJ
-	 NU08Fqq9V7xQA==
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so14024448a12.2
-        for <exfat@lists.linux.dev>; Sat, 28 Nov 2026 18:11:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHObfVEChIHr/O+u96wrC6dANGKV3VQRO9d4ywJwaisdP5OneiLxmyIhlyi8SVsbCCKSzzWFQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8EIsPN/Wcf19QjrXpR6Cer1tZIG7MkTeagU6r9+5U3auQCoRV1
-	qI4op8pi4D7Obw53tHIuCFhyNUhOwke06brGGETIL7HWM1j4NSyDPPVOJ8zWOPRtR9Jhk3eNxbw
-	2yQUrox6+QP1/7zj8LJuh7l0XsVevFRo=
-X-Received: by 2002:a05:6402:90d:b0:6ba:6f74:981f with SMTP id
- 4fb4d7f45d1cf-6ba6f749c2cmr17484872a12.15.1795918260582; Sat, 28 Nov 2026
- 18:11:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M7sm3LVz
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c336eab8so6027730eec.0
+        for <exfat@lists.linux.dev>; Sat, 28 Nov 2026 19:47:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1795924035; x=1796528835; darn=lists.linux.dev;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
+        b=M7sm3LVzHdLGhqeXGB/a+4VCy6KCZj1x9y8E/XHhd4aOvVepcf+wLhY1FNqE/rOqN9
+         R0R5+vZ7ZF4/pNNiIkYL2vNOCgDbdMjUapJHczqMTtsqm9jURHap3W+nkG1IA5Mo5rG6
+         CqEHqgEQT3KyF6WpsNhkmy+9TwqDfvvJKYi4yIuP8S7mFFiLD08fjb2q+9bIs/9/IYtD
+         3NYSCJUnKJQTcayVWIN/Hbl7KvW9xu+FjpA6txQdwCf9XIJQm5HLDPsJL5g/SP7qquun
+         4bxcG33bfiU0s0hT09TQS8TibECyN/Fq7Ox3CbaEhWbhtX7tZZKng853gln2pVLkcXg5
+         ipvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795924035; x=1796528835;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ca1X6VywfCvk1li3V6ke6Pf0RbPTkwrTfdZkMZ7+bSM=;
+        b=bDswiQacQPdbDtIrv4YAC/m6dI8SHL8AICoy2DCtvo/dz3lx3aObzyW6XEtlj6k8EG
+         zRZBxMw8E3HC/DCK9CSGBaihsYIPhULXu4iQwE6Ip/Np1Tv1xP+5gpyrBmo9ALPDLus+
+         fnvTxqVwXH0qQciirWSN3MNKROBtW1K7IkQm9rwtQqpwVe/sYTcuFyRuUizgxDACnhq1
+         AoeIXOl58LEXXRBu1FJXWoNySKluMvuecExsVIEiVafcFS+A8fgmuYrX3G7es4b7VdFP
+         pPPvR90xMCFRpSd0pZ2I+fSKEOKA7HpK5gUj8UhUIdcETuIzWjfNV1M3MdKOQIQ3XZ+y
+         msBA==
+X-Forwarded-Encrypted: i=1; AL+hErEH+bMOHwz+b77K3bHMWn0r3n3nXwT+CGL1i0CEhjxsyZukbrHVZa3qBveoCc/jU1jRnjxhzQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/MXGjyYE32yZjadjbEjWeHgAu+vj5cLrKD3KJzl+pM80j09ui9
+	Dzbu3WY2JbdI+qCCPrYBc5n0vDrlOSoGjAEYMOuoqpZIa3uVy9j7OECXJpvlGnpzBQ==
+X-Gm-Gg: AZFdTZdu7BzBAanU90NEe0FSpmDBSmHPIp1dwry6Om5E3qcT5JKW0aFN86WJHxZUQsY
+	iaBmQOpAnqPb+zG1GtZtlUfcQgHL7uX2YTdzQKOUUc0C9quPbAzsMjvxgUgWcWqa6G80SOXhH4R
+	zQtABXcMZmd/B32qt9GqBn1ZUZAohGrk+PmP1XzDsE1NoDw4jZP5wHaI0COD41LbOYMVSjgLTow
+	8YOrp9UowkLu7IiydkvOsX2r+po8lpVzIm6RO9hrCnCAW6c8DLEj1VdGXEABZBda/TO4DEHnbWk
+	qfHy/sAJmQC+N25Xsm1piTw+U2l7vpeT7EVAj4+7XF+EZFz53dmUAOz+z+FrVA025s0Ola9pIfw
+	5sTr3M/XCI2ORdDziZYNb1pJULQG0pA+iLGaCPDEnNtr5mAt/wp/KhQmQWy1Wixv8opHZGhbMNN
+	SNqxAIcRfeezQ41OJAqKn3RSgShAgViM+ahsgGKE+ips8L8/PXxD9TfT38O75bAMY7vGXKBq+jx
+	wg3uvFiPjS/nAx0yMt3VKyxam/butUFZRUvuXgL+AqjVp380BlhGvbvTySlsNuPiD4PydLDe0KW
+	AgsNHfRZ1XLViyRtI3fPtBNjINcdikFeXR8sS73KU0Z0Dso=
+X-Received: by 2002:a05:7300:1911:b0:386:ea18:7868 with SMTP id 5a478bee46e88-386ea187930mr10680511eec.2.1795924034991;
+        Sat, 28 Nov 2026 19:47:14 -0800 (PST)
+Received: from smtpclient.apple ([76.14.8.147])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm91276018eec.6.2026.11.28.19.47.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 19:47:14 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -58,226 +90,37 @@ List-Subscribe: <mailto:exfat+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261128135710.961256-1-shaopei_1012@163.com>
-In-Reply-To: <20261128135710.961256-1-shaopei_1012@163.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 29 Nov 2026 11:10:47 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_ZOpU+AZ=KuEFg+X+EBLtDVcs4jZ5AcjWFO0B3s5iCEA@mail.gmail.com>
-X-Gm-Features: Aa3M54qGTrbWkqMNDk25_dcn23NUImfmzzE8nPw2Iz_OTX09pBSiYAjbWKk9LMQ
-Message-ID: <CAKYAXd_ZOpU+AZ=KuEFg+X+EBLtDVcs4jZ5AcjWFO0B3s5iCEA@mail.gmail.com>
-Subject: Re: [PATCH v13] exfat: add EXFAT_IOC_COMBINE to append a file's
- clusters to another
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH v12] exfat: add EXFAT_IOC_COMBINE to append a file's clusters to another
+Date: Sat, 28 Nov 2026 19:47:02 -0800
+Message-Id: <6D1D35CB-7F92-4C56-A691-3D2F67B2597F@amacapital.net>
+References: <20261127183351.952174-1-shaopei_1012@163.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>,
+ exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Matthew Wilcox <willy@infradead.org>
+In-Reply-To: <20261127183351.952174-1-shaopei_1012@163.com>
 To: Shaopei Zhu <shaopei_1012@163.com>
-Cc: Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Matthew Wilcox <willy@infradead.org>
-Content-Type: text/plain; charset="UTF-8"
+X-Mailer: iPhone Mail (24A446)
 
-> +static int __exfat_combine(struct inode *dst, struct inode *src,
-> +                          unsigned int last_clu, errseq_t *meta_since)
-> +{
-> +       struct super_block *sb = dst->i_sb;
-> +       struct exfat_sb_info *sbi = EXFAT_SB(sb);
-> +       struct exfat_inode_info *dst_ei = EXFAT_I(dst);
-> +       struct exfat_inode_info *src_ei = EXFAT_I(src);
-> +       loff_t dst_size = i_size_read(dst);
-> +       loff_t src_size = i_size_read(src);
-> +       loff_t new_valid_size;
-> +       unsigned int dst_clus, src_clus, dst_start, dst_start_old;
-> +       unsigned char dst_flags, dst_flags_old;
-> +       bool linked = false;
-> +       int err = 0, ret;
-> +
-> +       dst_clus = exfat_bytes_to_cluster(sbi, exfat_ondisk_size(dst));
-> +       src_clus = exfat_bytes_to_cluster(sbi, exfat_ondisk_size(src));
-> +
-> +       /* Ensured by exfat_ioctl_combine() and stable under its locks. */
-> +       if (exfat_cluster_to_bytes(sbi, dst_clus) != dst_size ||
-> +           (!dst_clus && dst_ei->start_clu != EXFAT_EOF_CLUSTER) ||
-> +           (dst_clus && dst_ei->start_clu == EXFAT_EOF_CLUSTER) ||
-> +           exfat_get_valid_size(dst_ei) != dst_size ||
-> +           src_ei->start_clu == EXFAT_EOF_CLUSTER ||
-> +           exfat_bytes_to_cluster_round_up(sbi, src_size) != src_clus)
-> +               return -EIO;
-> +
-> +       /* Step 1: build the new chain of @dst in the FAT. */
-> +       mutex_lock(&sbi->s_lock);
-> +       err = exfat_emergency_state(sb);
-> +       if (err)
-> +               goto unlock;
-> +       /* A concurrent call may have failed since the caller checked. */
-> +       if (sbi->vol_flags_persistent & VOLUME_DIRTY) {
-> +               err = -EUCLEAN;
-> +               goto unlock;
-> +       }
-> +       exfat_set_volume_dirty(sb);
-> +       dst_start_old = dst_ei->start_clu;
-> +       dst_flags_old = dst_ei->flags;
-> +       dst_start = dst_start_old;
-> +       dst_flags = dst_flags_old;
-> +
-> +       if (!dst_clus) {
-> +               dst_start = src_ei->start_clu;
-> +               dst_flags = src_ei->flags;
-> +               goto unlock;
-> +       }
-> +
-> +       /*
-> +        * A contiguous @dst can stay contiguous only if @src is contiguous
-> +        * and starts right after it.  Otherwise build its FAT chain first.
-> +        */
-> +       if (dst_flags == ALLOC_NO_FAT_CHAIN &&
-> +           (src_ei->flags != ALLOC_NO_FAT_CHAIN ||
-> +            src_ei->start_clu != last_clu + 1)) {
-> +               err = exfat_chain_cont_cluster(sb, dst_start, dst_clus);
-> +               if (err)
-> +                       goto unlock;
-> +               dst_flags = ALLOC_FAT_CHAIN;
-> +       }
-> +
-> +       if (dst_flags == ALLOC_FAT_CHAIN) {
-> +               if (src_ei->flags == ALLOC_NO_FAT_CHAIN) {
-> +                       err = exfat_chain_cont_cluster(sb, src_ei->start_clu,
-> +                                                      src_clus);
-> +                       if (err)
-> +                               goto unlock;
-> +               }
-> +               err = exfat_ent_set(sb, last_clu, src_ei->start_clu);
-> +               linked = !err;
-> +       }
-> +unlock:
-> +       mutex_unlock(&sbi->s_lock);
-> +       if (err)
-> +               return err;
-> +
-> +       err = exfat_combine_flush(sb, meta_since);
-> +       if (err)
-> +               goto undo;
-> +
-> +       /*
-> +        * Step 2: publish the new size and chain of @dst.  As the rest of
-> +        * exfat, write nothing more once the volume is in an emergency
-> +        * state, which leaves what a crash after step 1 leaves.  If it
-> +        * enters that state after the entry of @dst is written, @src keeps
-> +        * its entry, as after a crash after step 2.
-> +        */
-> +       mutex_lock(&sbi->s_lock);
-> +       err = exfat_emergency_state(sb);
-> +       if (err) {
-> +               mutex_unlock(&sbi->s_lock);
-> +               goto undo;
-> +       }
-> +       dst_ei->start_clu = dst_start;
-> +       dst_ei->flags = dst_flags;
-> +       new_valid_size = dst_size + exfat_get_valid_size(src_ei);
-> +       dst->i_blocks = exfat_cluster_to_sectors(sbi, dst_clus + src_clus);
-> +       i_size_write(dst, dst_size + src_size);
-> +       exfat_set_valid_size(dst_ei, new_valid_size);
-> +       exfat_set_zeroed_size(dst_ei, new_valid_size);
-> +       dst_ei->attr |= EXFAT_ATTR_ARCHIVE;
-> +       inode_set_mtime_to_ts(dst, inode_set_ctime_current(dst));
-> +       exfat_combine_reset_hints(dst);
-> +       err = __exfat_write_inode(dst, 1);
-> +       if (err) {
-> +               /*
-> +                * The error is returned, mark it seen in the errseq of the
-> +                * block device mapping, which no flush checks now, so that it
-> +                * does not fail later calls.  Its error flags are left alone:
-> +                * they are shared by every file on the volume.
-> +                */
-> +               errseq_check_and_advance(&sb->s_bdev->bd_mapping->wb_err,
-> +                                        meta_since);
-> +               /*
-> +                * Keep @src the only owner of its clusters: give @dst back its
-> +                * old state, which writeback retries to put on disk.
-> +                */
-> +               dst_ei->start_clu = dst_start_old;
-> +               dst_ei->flags = dst_flags_old;
-> +               dst->i_blocks = exfat_cluster_to_sectors(sbi, dst_clus);
-> +               i_size_write(dst, dst_size);
-> +               exfat_set_valid_size(dst_ei, dst_size);
-> +               exfat_set_zeroed_size(dst_ei, dst_size);
-> +               exfat_combine_reset_hints(dst);
-> +               mark_inode_dirty(dst);
-> +       }
-> +       mutex_unlock(&sbi->s_lock);
-> +       if (err)
-> +               goto undo;
-> +
-> +       err = blkdev_issue_flush(sb->s_bdev);
-Please return the error without updating the source entry when
-blkdev_issue_flush() fails.
 
-> +
-> +       /*
-> +        * Step 3: the clusters now belong to @dst.  Write @src as an empty
-> +        * file.  If the flush failed, the entry of @dst was still written,
-> +        * so do it anyway.  If writing @src fails, its in-memory state no
-> +        * longer owns the clusters, so evicting it frees nothing, and
-> +        * writeback retries the entry; until then both entries reference
-> +        * the clusters, as after a crash.
-> +        */
-> +       mutex_lock(&sbi->s_lock);
-> +       src_ei->start_clu = EXFAT_EOF_CLUSTER;
-> +       src_ei->flags = ALLOC_NO_FAT_CHAIN;
-> +       src->i_blocks = 0;
-> +       i_size_write(src, 0);
-> +       exfat_set_valid_size(src_ei, 0);
-> +       exfat_set_zeroed_size(src_ei, 0);
-> +       exfat_combine_reset_hints(src);
-> +       src_ei->attr |= EXFAT_ATTR_ARCHIVE;
-> +       inode_set_mtime_to_ts(src, inode_set_ctime_current(src));
-> +       ret = exfat_emergency_state(sb);
-> +       if (!ret) {
-> +               ret = __exfat_write_inode(src, 1);
-> +               if (ret)        /* as for @dst in step 2 */
-> +                       errseq_check_and_advance(&sb->s_bdev->bd_mapping->wb_err,
-> +                                                meta_since);
-> +       }
-> +       if (ret) {
-> +               /*
-> +                * Both entries own the clusters on disk until @src is
-> +                * written, and freeing one file would free clusters of the
-> +                * other.  Keep the volume dirty, also across unmount, and
-> +                * stop writing to it if the mount options say so.
-> +                */
-> +               sbi->vol_flags_persistent |= VOLUME_DIRTY;
-> +               exfat_fs_error(sb, "clusters are still referenced by two files");
-> +               mark_inode_dirty(src);
-> +       }
-> +       mutex_unlock(&sbi->s_lock);
-> +       return err ? err : ret;
-> +
-> +undo:
-> +       /*
-> +        * @dst does not own the clusters of @src, cut its chain again,
-> +        * unless the volume is in an emergency state.
-> +        */
-> +       if (linked) {
-> +               mutex_lock(&sbi->s_lock);
-> +               ret = exfat_emergency_state(sb);
-> +               if (!ret)
-> +                       ret = exfat_ent_set(sb, last_clu, EXFAT_EOF_CLUSTER);
-> +               mutex_unlock(&sbi->s_lock);
-> +               /* That only changed the buffer: the link may be on disk. */
-> +               if (!ret)
-> +                       ret = exfat_combine_flush(sb, meta_since);
-> +               if (ret) {
-> +                       /*
-> +                        * The chain of @dst still runs into the clusters of
-> +                        * @src, which freeing @dst would free as well.  Keep
-> +                        * the volume dirty, also across unmount, and stop
-> +                        * writing to it if the mount options say so.
-> +                        */
-> +                       mutex_lock(&sbi->s_lock);
-> +                       sbi->vol_flags_persistent |= VOLUME_DIRTY;
-> +                       exfat_fs_error(sb,
-> +                                      "cluster chain still linked to another file (last cluster 0x%08x)",
-> +                                      last_clu);
-> +                       mutex_unlock(&sbi->s_lock);
-> +               }
-> +       }
-> +       return err;
-> +}
+
+> On Nov 27, 2026, at 10:35=E2=80=AFAM, Shaopei Zhu <shaopei_1012@163.com> w=
+rote:
+>=20
+
+>=20
+> exFAT has a single size and valid_size per file, so clusters can only
+> be appended at a cluster boundary of a fully initialized file.  The
+> destination is therefore first zero-filled up to the end of its last
+> cluster with exfat_extend_valid_size(), leaving a zero-filled gap
+> between the original and the appended data when its size is not
+> cluster aligned.  This keeps stale on-disk data out of the file and is
+> documented in the uapi header. =20
+
+This is weird behavior from an otherwise fairly reasonable API. How about re=
+jecting a request that would require inserting zeros into the middle of the r=
+esulting file instead of automatically inserting zeros?
+
+=E2=80=94Andy=
