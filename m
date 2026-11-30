@@ -1,93 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003110;
-	b=okEWLgANgfXFh3kdphWOv1nL3HAi1c7WNGW7MVEa6cxczFoqkkKJlN9aIphm33O5abpZ
-	 Jg7BdKOb3YfupRYodGGlnlD2BXV6At7RGxGURDdzXBoF9LIFlhKTGHC16bp9RuYUEuTjg
-	 qtdeQ4goQCwxaMdIw5RSiqsON21ZJSxzRhFSUicq++zHs6Ux/ITG/FixGfszV/KliutKi
-	 yVPK5CPcbX4sZNYGSeRXknhEuMbBvRVEoeVrsDhTFf3s78x5Oy0tcydhVeFmRoekgTYmZ
-	 +hjfKVRJyXb8x1pOlIcDWU3L7ltQ/FT7X8xSBgXSw1lNcnL4eVI1YkR5tUTnCOVvFNA==
+	t=1796021800;
+	b=Itbou4Km5xVBZ6PjLE+r8taNK5+QoL2sWBnnr/nyR/oiMTnRj1wFSiOrr5vFaLIjVefs
+	 G4pxanzfE6hwjnQhp8dwjzHKWNqPqNR0nDZ0XAraE0nBf2CLitYoykJGpGRB+CU0h7xIX
+	 lxQ2ieK5L34KNdV1g+6tECxLAEV6JTYzM/Oywyp+qTzxkgNN4MTtsRDJLqSr6U4UyNKqH
+	 o4j6TtqwxtebhgPLCBj5B/EgJKNak+NGu9f82tuCdUZi57sfhQS6JBiOVk/o1na98IjRW
+	 Y+652VY5pIfh7cByDBSks5sQXdGOY6PyLvFF22lUfAhBZYX0rF9gMpsRnXzJR5akpeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003110;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jGbZGFNFCR2P/FKRXpOihBh/UPUeBQUmDWqjF2mgXsY=;
-	b=vIMwxeetD+rULUYwdCy+B0nL8S+S1MOwz3bryM0Hg9INoNPPLKgkYwOKYkENhjBFOJB0
-	 3zrUr0C7x9n0V8IaIThl1nogKULlujXCUNGsosHuadqzjdMy9uRM4QbqOkb7aGNTaKiBZ
-	 PlL0pjLMIX/IDjLlT2II7ysGPsC68Oq15OkQP62BnfuFipNEllTM1Oqm9VKKOC5ZNhe94
-	 b3D/3aQ2aWczWjbcY1wqOmyWHmcnZsJZ4fLarJAjKUizhFw/PhSPA1IZU9lTcGiwAjHwI
-	 wYqwyWf7IHiXxoxK2fLbpsy6nrBblOp7PiAhnHZBx/aQINvlfZEFgYOF8+/WMm0XV8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021800;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=S+KtcM9OSbC2sUsf2CQfK8shoDZIqWgsViIDWeqvJaI=;
+	b=mCsvehViXKjnGLTH1nHGqxnbcvCDYupt7vZAVfAEHSVUjnOuTqgnYeEdgQM1Kpw8tIuU
+	 bzcW5YuDEZq6f3tyfeM7INtBvwS2gpEabwF2q2V6cusiLANpEwYtcKNhELn58mITkMhpR
+	 VdVk1LeGVMQfUOuhhTsnnS1SMrBQrXU/J8fnZrfpht9q5+BhOzmgJVtd5kNE2UfaXmE2G
+	 W/4kyI94b3s6Gtg4UAy5/tEUGesQ7AV39qVSfrdiVRZm3xdNQvAV4gY63s+HKRSJvg/vt
+	 w14GsOQ9KK7Yz/s6x3iw/phKf3ippgxCqXGbUNB5Ifli4L6C67FYUVkbSwEzdIe4/Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qQQDmIvQ;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Bb/lZkWI";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0CB606A325
-	for <exfat@lists.linux.dev>; Mon, 30 Nov 2026 01:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0CB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A748606A325
+	for <exfat@lists.linux.dev>; Mon, 30 Nov 2026 06:56:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A748606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qQQDmIvQ
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso453087f8f.3
-        for <exfat@lists.linux.dev>; Sun, 29 Nov 2026 17:45:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796003108; x=1796607908; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jGbZGFNFCR2P/FKRXpOihBh/UPUeBQUmDWqjF2mgXsY=;
-        b=qQQDmIvQVxCxjyobjfhW7evelgMUJb0cHgHY9kfDO2IQ0ubJNbsfEi0II3g9eahkrB
-         /Gf3jdc10L2PpDXEznnsUgMR3TLUmiZXLCXlwd74squnZAUz7r9qRWD6ZlilBXu8tOaj
-         XUtIIYOGWE2fIU03H7Iql1EDOKHxsdHh1zUL8nDHHtTS920Hro8v0f54d3BbHn5IfNfc
-         dtReiKygIw7cqsKcgqjnukcXOfPqcZEGJX5u9oOP5XfZUuawnSMESQ0KD9p83RuJHoKR
-         /43+7chTRj3rliN5zWgT1LBSq/WIdFSzMZaA1a7zb02LnjPz3DdywHmBGu62BgdWbmwg
-         nkNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796003108; x=1796607908;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jGbZGFNFCR2P/FKRXpOihBh/UPUeBQUmDWqjF2mgXsY=;
-        b=x5YBb038sSCPXiz4cw2mxBKvUYyTSIjifxNsXMEVkQDMWA5c7gLnSziCFWUo0KteUt
-         gxKMUk7IvooFmS4eqwJDTpi+xdm6xcuk40jex+uNmhWs8+S9hS+i8zlDjtSkM4dOnmpe
-         z5CypSEam1iHxPplemmJLwDRO/0MFJ8XbqlLFqgt1VzcvyZ6NyP5qrfofOQICAX66TVq
-         8alBmUXCVCnSv+wFibZ3g2Qoq5EjeNOsp0fwFLuKJc12F49vfbrR73EjnuuuSqKQR/MY
-         GvC8Sg+8HeBgNpEKigyk5nr6FGlMvbvG+B1ZV5IPZ6UAyWptrssayV8C2g292NDG0xX6
-         FPrg==
-X-Forwarded-Encrypted: i=1; AL+hErEElHpQOHTCzSd2Z+ACgkOQKc33f2wfLXYVujMaInZx0HA0p0JSVQa4sXp3Udv9XcM5j3we4g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/G0fzUowcjjDsgf6V/Y29sHrpCyk/oNFxPNx+UULE8k9mDkm8S
-	aWt/ogfydeXDGjWab3Tm0PO2wFOLaS9c5ph9cqvlz8QGrHuGQzSlCo6u
-X-Gm-Gg: AZFdTZcrHGiXkQYycBWFMoXoS+PaaMHzRxDd4WI18My5OTTzWA00wGEhlowJQEIM6QI
-	gVjw2l/JIlTA8vIuVLA77EgixKVhjPNkeVqeigLBDBq8CCi/utMKINyJCJKSEtczRtCz2cpH9yM
-	6d43Bn35GdsU8mNUWxr2ADjMUb76Gr+1RtCTkamo8rrORfJ+xiRrmLqehlpWc79LLKCrDiCH5lF
-	YA9LT9aStdDid/MoJzjteyHikGs25ZuLrOXL6/+URrPZe1BbAmM7soUEr6S21HtiN6j9WjVHm99
-	YV6d1yHeAlFJ50jA0wqEXA//mFJiHfi+dv4Z/P7baEnRV0szbnxiPVXkpMvpa7md8pV8CB/nPI/
-	f9Dr3vHHOR7T/R37uWVRA73FSkRWKMnCmGovmWdfY4bG3ZclTx6ksoF9Bkr0csXN3uNupGfHGzx
-	rmvkGbruCQbJYkcfaMRCjhsNg3upjx3VStY43pyai+94+qb7AiHSSVuUH4HIc6rAd7jb7r15z64
-	VqBV6TEYvAI6n+myW04GtI2s0lZcGtn/SqbOvs9O/9H3T7eNBrch9CN96AcIKzRX97FrWL1dieX
-	QwHHOmDJcpauk7G9cH0OqXDuClKCVQ==
-X-Received: by 2002:a05:6000:184d:b0:4b7:66fb:b15d with SMTP id ffacd0b85a97d-4b766fbb8b1mr37773739f8f.11.1796003108221;
-        Sun, 29 Nov 2026 17:45:08 -0800 (PST)
-Received: from thinkpad ([2a00:1370:81ac:4181:10b1:754b:3cfe:5139])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm62056967f8f.2.2026.11.29.17.45.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 17:45:07 -0800 (PST)
-From: Andrey Zakharov <dedemorow@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Sungjong Seo <sj1557.seo@samsung.com>
-Cc: Yuezhang Mo <yuezhang.mo@sony.com>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Bb/lZkWI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=S+
+	KtcM9OSbC2sUsf2CQfK8shoDZIqWgsViIDWeqvJaI=; b=Bb/lZkWI5qYIa6i+z3
+	25ntcqnj/yB6x+5mKQFoMTC01NtXFHMmdnOIYIGFMHTaNHq0JuAt/+eyW/ThQgp5
+	4LrwcpaPPNiRx9IZc3TuzUJwCMM7Hv9YU02dNuercyWtwTV3AwyqVXZiCh7jjR8D
+	YxIEJMOUtjeWaVEwkVHJGur1E=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3d9YUHg1rEpKeMA--.55966S2;
+	Mon, 30 Nov 2026 14:56:21 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: linkinjeon@kernel.org
+Cc: Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
 	exfat@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Andrey Zakharov <dedemorow@gmail.com>
-Subject: [PATCH] exfat: add KUnit tests for checksum and entry count helpers
-Date: Mon, 30 Nov 2026 04:44:48 +0300
-Message-ID: <20261130014448.2114125-1-dedemorow@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	stable@vger.kernel.org
+Subject: [PATCH] exfat: skip FAT walk for out-of-range readdir offsets
+Date: Mon, 30 Nov 2026 06:56:20 +0000
+Message-Id: <20261130065620.2178115-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -98,236 +63,137 @@ List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3d9YUHg1rEpKeMA--.55966S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JryrCF4Dur1xZF17Xry3CFg_yoWxArWxpF
+	Z0gw13twn0qa1rtwn29FyUX3Wa93sYkayjkryUWw17ZrZIg3ZrZw1Ikw4YvFsrJw1kWrW2
+	vFy0vF1UXan8uFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UKzuZUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RaquGsNHhb9nAAA36
 
-Add a small KUnit suite covering exfat_calc_chksum16(),
-exfat_calc_chksum32() and exfat_calc_num_entries(), which have no
-tests so far. The tests check that the skipped byte offsets depend on
-the checksum type, that a checksum carried over between two calls
-matches a single call, and the boundary values of the entry count.
+Hello,
 
-The three helpers are exported with EXPORT_SYMBOL_IF_KUNIT() so the
-test can be built as a separate module, as done for hfs and hfsplus.
-The expected values were computed with a separate script that uses the
-same formula as the code, so the tests pin the current behaviour; they
-were not compared with the exFAT specification.
+`exfat_readdir()` advances the FAT chain to the requested position before
+checking `max_dentries`.  With 512-byte clusters, a seek to
+`0x1fffffffe0` becomes dentry `0xffffffff` and a cluster offset of
+`0x0fffffff` (268,435,455).  If the child directory's FAT entry points
+to itself, every lookup succeeds and the initial `exfat_chain_advance()`
+performs the full walk while `s_lock` is held.
 
-Tested with kunit.py (ARCH=um, EXFAT_FS=y): 3 of 3 pass, and changing
-the skipped offset in exfat_calc_chksum16() makes
-exfat_chksum16_test fail. Not tested: building the tests as a module,
-other architectures, and a mutation of the other two helpers.
+This is a very large but finite walk, not an infinite loop.  In two
+vulnerable QEMU TCG runs, the maximum-offset call timed out after 30
+seconds.  At a smaller seek, a concurrent create on the same mount was
+blocked for about 10.6 seconds.  The acyclic image and offset-zero
+controls returned promptly.  With this patch, the same maximum-offset
+call returns in 0 ms, the offset-zero case still returns 48 bytes, and
+the concurrent create completes in 8 ms.
 
-Signed-off-by: Andrey Zakharov <dedemorow@gmail.com>
+This requires a privileged mount of a crafted exFAT image; after the
+mount, the trigger is an ordinary seek and `getdents64()`.  It causes a
+local availability problem and does not demonstrate memory corruption,
+information disclosure, or privilege escalation.
+
+This is distinct from CVE-2024-57940, which stops a cycle in the normal
+directory scan after an unused entry is reached.  This trigger occurs
+before that scan, during the initial seek-to-cluster advance.  It is also
+distinct from CVE-2025-38692, whose cycle checks cover other directory
+chain scans.  The relevant change here is commit
+8534eb11ac056 ("exfat: fix reading a directory whose FAT chain is longer
+than its size"), which makes `exfat_chain_advance()` follow the FAT past
+the recorded directory size.
+
+Tested source revision:
+HEAD commit:    7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+source version: Linux 7.4.0-rc4
+compiler:       gcc 11.4.0, GNU ld 2.38
+QEMU:           6.2.0, x86-64 TCG
+
+Vulnerable cyclic-image output:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/b782f7cfce5adccf6fb27e8f77af681ae9a56bdf/vulnerable-cycle-console.txt
+Acyclic control output:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/c2be5849d1d01d8b89e8bff5d4cccd60caf448cf/vulnerable-acyclic-control-console.txt
+Offset-zero control output:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/499bed78177b3fb513c75fec7af5a61f77f3d7fd/vulnerable-offset-control-console.txt
+Patched cyclic-image output:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/91bdaf1ea250fef11a6deb8d3096345165073a8d/fixed-cycle-console.txt
+Patched lock-check output:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/cfe770f5a903913cfd36e1cb081a6dd7e73bb98a/fixed-lock-cycle-console.txt
+Kernel config:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/82d5e04b73bb0fa00b43ffe100024197cfc46394/kernel-config.txt
+Reproducer:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/7225d608a822e98e4ad9649d7a0565765517ffdf/poc.c
+Image builder:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/9d1ebddf4ce0d134e35964e31c1e4f6d1e295bf0/make_image.py
+Init program:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/e225e0f9f673792dcf1f0551da9c93964b21abb4/init.c
+Initramfs builder:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/1c12184547861bf626757218d0a14a89c0ead7e7/build_initramfs.sh
+QEMU runner:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/b5d490fc9b16b90011826cc4d69fefcc28793c1d/run_qemu.sh
+Patch file:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/7391b06618e00360b66129d5dc905e411591f002/fix.patch
+Related-cycle checks:
+https://gist.githubusercontent.com/shaos26/d4b02e7959f89c86725e379c1abb6a96/raw/dab890b4c94021f8c6a7ea3321801d040720dd5e/duplicate-analysis.md
+
+The Gist includes patched acyclic, offset-zero, and lock controls.  To
+reproduce, run:
+
+    work=$(mktemp -d /tmp/exfat-seek.XXXXXX)
+    cd "$work"
+    gist_id=d4b02e7959f89c86725e379c1abb6a96
+    gist_revision=289ecee4fb5d9acfccb1e705fa517d1c78744f5c
+    gist_base=https://gist.githubusercontent.com/shaos26
+    gist=$gist_base/$gist_id/raw/$gist_revision
+    for file in kernel-config.txt poc.c init.c make_image.py \
+        build_initramfs.sh run_qemu.sh fix.patch; do
+        curl -fL "$gist/$file" -o "$file"
+    done
+    git clone \
+        https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+    cd linux
+    git checkout 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+    mkdir build
+    cp ../kernel-config.txt build/.config
+    make O=build olddefconfig
+    make O=build -j"$(nproc)" bzImage
+    cd ..
+    sh ./build_initramfs.sh "$PWD/repro"
+    sh ./run_qemu.sh linux/build/arch/x86/boot/bzImage \
+        repro/initramfs.cpio.gz cycle cycle.log
+    sh ./run_qemu.sh linux/build/arch/x86/boot/bzImage \
+        repro/initramfs.cpio.gz acyclic acyclic.log
+
+To verify the patch, run `git apply --check ../fix.patch` and
+`git apply ../fix.patch` from the Linux source directory, rebuild, then
+rerun with `cycle`, `offset0`, and `lock-cycle`.  The run scripts capture
+the QEMU console in the specified log file.
+
+Return before walking the FAT when the requested position exceeds the
+maximum dentry count:
+
+Fixes: 8534eb11ac05 ("exfat: fix reading a directory whose FAT chain is longer than its size")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shawn Shao <shawnq1@163.com>
 ---
-Hi,
+ fs/exfat/dir.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-A few questions, in case they help with review:
-
- - Is it fine to add EXPORT_SYMBOL_IF_KUNIT() to misc.c and dir.c for
-   these three helpers, the way hfs and hfsplus do it? I was not sure
-   whether you would prefer another way for the test to reach them.
- - Would you rather keep the test in fs/exfat/ as a separate module, as
-   done here, or somewhere else?
- - Is a new fs/exfat/.kunitconfig welcome, or is it better left out?
-
-This is based on exfat/dev at 833f6b288993.
-
- fs/exfat/.kunitconfig |  6 +++
- fs/exfat/Kconfig      | 13 +++++++
- fs/exfat/Makefile     |  3 ++
- fs/exfat/dir.c        |  2 +
- fs/exfat/exfat_test.c | 89 +++++++++++++++++++++++++++++++++++++++++++
- fs/exfat/misc.c       |  3 ++
- 6 files changed, 116 insertions(+)
- create mode 100644 fs/exfat/.kunitconfig
- create mode 100644 fs/exfat/exfat_test.c
-
-diff --git a/fs/exfat/.kunitconfig b/fs/exfat/.kunitconfig
-new file mode 100644
-index 000000000000..e5e77d8e72d9
---- /dev/null
-+++ b/fs/exfat/.kunitconfig
-@@ -0,0 +1,6 @@
-+CONFIG_KUNIT=y
-+CONFIG_EXFAT_FS=y
-+CONFIG_EXFAT_KUNIT_TEST=y
-+CONFIG_BLOCK=y
-+CONFIG_BUFFER_HEAD=y
-+CONFIG_NLS=y
-diff --git a/fs/exfat/Kconfig b/fs/exfat/Kconfig
-index 1fcb10c8d7bc..765a594a1c99 100644
---- a/fs/exfat/Kconfig
-+++ b/fs/exfat/Kconfig
-@@ -22,3 +22,16 @@ config EXFAT_DEFAULT_IOCHARSET
- 	  filenames and the UTF-16 character encoding that the exFAT
- 	  filesystem uses.  This can be overridden with the "iocharset" mount
- 	  option for the exFAT filesystems.
-+
-+config EXFAT_KUNIT_TEST
-+	tristate "KUnit tests for exFAT helper functions" if !KUNIT_ALL_TESTS
-+	depends on EXFAT_FS && KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds KUnit tests for exFAT helper functions. Only useful
-+	  for kernel developers running the KUnit test harness.
-+
-+	  For more information on KUnit and unit tests in general, please
-+	  refer to the KUnit documentation in Documentation/dev-tools/kunit/.
-+
-+	  If unsure, say N.
-diff --git a/fs/exfat/Makefile b/fs/exfat/Makefile
-index e06bf85870ae..dea1e80efc6a 100644
---- a/fs/exfat/Makefile
-+++ b/fs/exfat/Makefile
-@@ -6,3 +6,6 @@ obj-$(CONFIG_EXFAT_FS) += exfat.o
- 
- exfat-y	:= inode.o namei.o dir.o super.o fatent.o cache.o nls.o misc.o \
- 	   file.o balloc.o iomap.o
-+
-+# KUnit tests
-+obj-$(CONFIG_EXFAT_KUNIT_TEST) += exfat_test.o
 diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
-index 46514b13bebd..1048e6c28e2a 100644
+index 46514b13bebda..bdbbcd1465fb5 100644
 --- a/fs/exfat/dir.c
 +++ b/fs/exfat/dir.c
-@@ -8,6 +8,7 @@
- #include <linux/bio.h>
- #include <linux/buffer_head.h>
- #include <linux/filelock.h>
-+#include <kunit/visibility.h>
+@@ -90,6 +90,10 @@ static int exfat_readdir(struct inode *inode, loff_t *cpos, struct exfat_dir_ent
+ 	max_dentries = (unsigned int)min_t(u64, MAX_EXFAT_DENTRIES,
+ 			exfat_cluster_to_dentries(sbi, sbi->num_clusters));
  
- #include "exfat_raw.h"
- #include "exfat_fs.h"
-@@ -319,6 +320,7 @@ int exfat_calc_num_entries(struct exfat_uni_name *p_uniname)
- 	/* 1 file entry + 1 stream entry + name entries */
- 	return ES_ENTRY_NUM(len);
- }
-+EXPORT_SYMBOL_IF_KUNIT(exfat_calc_num_entries);
- 
- unsigned int exfat_get_entry_type(struct exfat_dentry *ep)
- {
-diff --git a/fs/exfat/exfat_test.c b/fs/exfat/exfat_test.c
-new file mode 100644
-index 000000000000..bd10e621d34b
---- /dev/null
-+++ b/fs/exfat/exfat_test.c
-@@ -0,0 +1,89 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * KUnit tests for exFAT helper functions
-+ */
++	/* Don't walk the FAT beyond the maximum dentry count. */
++	if (dentry >= max_dentries)
++		goto out;
 +
-+#include <kunit/test.h>
-+#include <linux/string.h>
-+
-+#include "exfat_raw.h"
-+#include "exfat_fs.h"
-+
-+static void exfat_chksum16_test(struct kunit *test)
-+{
-+	u8 a[32], b[32];
-+	int i;
-+
-+	for (i = 0; i < 32; i++)
-+		a[i] = i;
-+	memcpy(b, a, sizeof(a));
-+	b[2] ^= 0xff;
-+	b[3] ^= 0x55;
-+
-+	/* Bytes 2 and 3 are skipped for directory entries only. */
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum16(a, 32, 0, CS_DIR_ENTRY), (u16)0x9);
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum16(b, 32, 0, CS_DIR_ENTRY), (u16)0x9);
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum16(a, 32, 0, CS_DEFAULT), (u16)0x40);
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum16(b, 32, 0, CS_DEFAULT), (u16)0xd48);
-+
-+	/* Splitting a buffer must give the same result. */
-+	KUNIT_EXPECT_EQ(test,
-+			exfat_calc_chksum16(a + 16, 16,
-+					    exfat_calc_chksum16(a, 16, 0, CS_DEFAULT),
-+					    CS_DEFAULT),
-+			(u16)0x40);
-+}
-+
-+static void exfat_chksum32_test(struct kunit *test)
-+{
-+	u8 x[128], y[128];
-+	int i;
-+
-+	for (i = 0; i < 128; i++)
-+		x[i] = i;
-+	memcpy(y, x, sizeof(x));
-+	y[106] ^= 0xff;
-+	y[107] ^= 0xff;
-+	y[112] ^= 0xff;
-+
-+	/* Bytes 106, 107 and 112 are skipped for the boot sector only. */
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum32(x, 128, 0, CS_BOOT_SECTOR), 0xfffb811bU);
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum32(y, 128, 0, CS_BOOT_SECTOR), 0xfffb811bU);
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum32(x, 128, 0, CS_DEFAULT), 0x100U);
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum32(y, 128, 0, CS_DEFAULT), 0x41e900U);
-+	KUNIT_EXPECT_EQ(test, exfat_calc_chksum32(x, 0, 0x1234, CS_DEFAULT), 0x1234U);
-+}
-+
-+static void exfat_calc_num_entries_test(struct kunit *test)
-+{
-+	struct exfat_uni_name name = {};
-+
-+	name.name_len = 0;
-+	KUNIT_EXPECT_EQ(test, exfat_calc_num_entries(&name), -EINVAL);
-+	name.name_len = 1;
-+	KUNIT_EXPECT_EQ(test, exfat_calc_num_entries(&name), 3);
-+	name.name_len = 15;
-+	KUNIT_EXPECT_EQ(test, exfat_calc_num_entries(&name), 3);
-+	name.name_len = 16;
-+	KUNIT_EXPECT_EQ(test, exfat_calc_num_entries(&name), 4);
-+	name.name_len = MAX_NAME_LENGTH;
-+	KUNIT_EXPECT_EQ(test, exfat_calc_num_entries(&name), 19);
-+}
-+
-+static struct kunit_case exfat_test_cases[] = {
-+	KUNIT_CASE(exfat_chksum16_test),
-+	KUNIT_CASE(exfat_chksum32_test),
-+	KUNIT_CASE(exfat_calc_num_entries_test),
-+	{}
-+};
-+
-+static struct kunit_suite exfat_test_suite = {
-+	.name = "exfat",
-+	.test_cases = exfat_test_cases,
-+};
-+
-+kunit_test_suite(exfat_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for exFAT helper functions");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-diff --git a/fs/exfat/misc.c b/fs/exfat/misc.c
-index dfd0bbf31c94..a7436ef63807 100644
---- a/fs/exfat/misc.c
-+++ b/fs/exfat/misc.c
-@@ -11,6 +11,7 @@
- #include <linux/slab.h>
- #include <linux/buffer_head.h>
- #include <linux/blk_types.h>
-+#include <kunit/visibility.h>
- 
- #include "exfat_raw.h"
- #include "exfat_fs.h"
-@@ -146,6 +147,7 @@ u16 exfat_calc_chksum16(void *data, int len, u16 chksum, int type)
- 	}
- 	return chksum;
- }
-+EXPORT_SYMBOL_IF_KUNIT(exfat_calc_chksum16);
- 
- u32 exfat_calc_chksum32(void *data, int len, u32 chksum, int type)
- {
-@@ -160,6 +162,7 @@ u32 exfat_calc_chksum32(void *data, int len, u32 chksum, int type)
- 	}
- 	return chksum;
- }
-+EXPORT_SYMBOL_IF_KUNIT(exfat_calc_chksum32);
- 
- int exfat_update_bh(struct buffer_head *bh, int sync)
- {
+ 	clu_offset = exfat_dentries_to_cluster(sbi, dentry);
+ 	exfat_chain_dup(&clu, &dir);
 -- 
-2.56.1
+2.34.1
+
+Thanks,
+Shawn
 
