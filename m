@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796103099;
-	b=j+gBhVfkR0VLzcAtZ2S5ixjZaHSKFnWmRlBScJ8BYJoPF/BXEisNlNmOLTKwybs29Xf0
-	 4be9BPYj8yqLE+Joxd27RJOxY+XCmGwW2c8x43T+fBAdTpjbgb1keK5E1ZT9bTyPILP4x
-	 F/iL/fcomOWIQD7Kd43e9G6dr3DRP8KSCiEnvWLXrFOKiDLHd2BRHZqMbCCXr0qKJv1Bf
-	 dbUL/tuI3o5ejKHUUi5atfSuOT4KWYFA6rJ9j2c+kOnIgmm4ZbhIl08Td9affsTwpbMT7
-	 IRLlWoI+yw9ghvYV5670Ul8X4s5HFLHC3Jpk1GnA6XteuQv+TnbXlOAgjtE+MnRkLMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103099;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=w1s/OjFmk8o7Cv22SjTOYQx7dyCm6wIggY662L6oNv0=;
-	b=NF/0fpFqi/gapxCWpKYuchy9NpMSKiQHr7oPM0ZuvweeFilmpZrUtxLGjd0/+Pj7cyHZ
-	 gXq8j9fmqR10coLYnprdBir+hk4bH3NNkhTJius+geIx47iaCbUB26OsO1Qqq3JpRmGqd
-	 vBX/ySTrjFVUyPz572SC6kEhMSU3wIAnclfJeR9wP6A2M31BdZpttkvP/VrgPvBq+MrFB
-	 ox9Wx0zBGLjn9uEeJhbHzF6o1CwbrxAjV4/a1dK/JUxdXuSDmpQjsZSVHdfpwkkbrCfnS
-	 hKuPYtkZGKf9yg+Cd9IbD0UHEWG7qtiU7cYMKaKtCBX7sCogVnv8VybH+c8J3zNBmmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mm4BR9Zd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796134716;
+	b=xbHKclN/Tox17h4ThzumXe7tMksBWHvw76WfAUKvxefFUYGLmVQNE0sPNM8ssm9vALEd
+	 QO/YPq1kXG9FVpGAr4EiOq9iBqETyDEwig42hCIdTiYN8Ce6o2BbqwcGFqwhkPH4GK0Sw
+	 JfpmkNAY5T8O3LZXnai0nPyT2RxIlMWQdt8kmSvXUDb3TNUIkrgWG9J7vZ7ePVSO4h82T
+	 Oqj5g7FCkHQDieJ65Oc6Kd8DHuVIkQ0zehyusD6RnzgiJ75PrP5llkLDJPgFJonnKKVwx
+	 K6WD+jYu+SLUpCEsxK3bb4gcGCoieDQ98LnLZ3JSopuePaOCiQBG5qAELv3RbMdBsog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134716;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=7fAGQF8oGb5JvrADs58ovvMNZpUkSQAu5OQN6H0aDy8=;
+	b=m9Tf3lu6H5NKiMLBAX59y+x2uA6HI6fA2QKol7sYpAytieCZKvbI6xLtn+pK/GMiBylL
+	 vuNUnuZvpY1HuptbIi80YL3/XRkIrraMQKw9HzA1HrWPJzuy9AwLcdqre97E9PXUXaJvH
+	 dAW1dWjSJukybxjWEL0MI7MFYZ74YTqT/aFc0ealeM5lWn/myr8fAeq6OcVl/qzt4dmSp
+	 uhXl2Z6VBkElou7ECzqv2v5JrLEMi02hnTsTjrAzl51x2FQJPF5Wdm6BBKOCGuuesunTI
+	 ygXKJLuK0E3pslzhq94bE+fc8YF5fbhdzrNCQlDVn/NNeKQktR6Atu5yGzFDCYh75rw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TuvsbfjK;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A162F606A31A
-	for <exfat@lists.linux.dev>; Tue,  1 Dec 2026 05:31:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A162F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14332606A32D
+	for <exfat@lists.linux.dev>; Tue,  1 Dec 2026 14:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14332606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mm4BR9Zd
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3afa1c39d76so59796081fa.0
-        for <exfat@lists.linux.dev>; Mon, 30 Nov 2026 21:31:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796103097; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DHsAL3dggEw5Ax9RoUHt1kk2MvDLA/l6WsmkkHbqoF3tP50z8FXwdOJv8hYtafqSPG
-         IEJCOslqiNhh9sMxaesnS3WAYHBG4ukibpDgfEWNHmPNEiuv+r2waocJ8nSre2sg8zCp
-         FZGwD2FyNBERbg1JiTB1k3IZaywtXqSiQjZUsjuJfJeJCBamrdM5i+ANCFfoHCkOtrLw
-         VMotYnqZ39oknCifWJ2kDvpymrOtZ0UB2fyGVLT2Bff4yje4iOoX9Un3I7RwFmoDQhO3
-         GsgosfexvFzlVYWV6v6SiSPuDem6HNNdIfKq2ESXblxRebqvaa/3TlgbEfCRijul16pa
-         wC9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=w1s/OjFmk8o7Cv22SjTOYQx7dyCm6wIggY662L6oNv0=;
-        fh=E2afnYGwVKLDnwZT0095DpXPr5DJuyFVp7fIlgadkwg=;
-        b=V7byfUff9l3ousn5ujDuA+TzygKuhsT5l7U8j+D15iXz+KfP+OnjyvmY54sUpmCkrH
-         D0ZAjNMwYGzHtro1dmpQPPzdxGKjvollrioKOPyvId45Hzr84MYIPtCJZF0t2UZfRxnZ
-         dr6S0rjTHwCjLlYXF6QssNdV3HP/4m95O+rLVd3Mf3Nfjfg7inBYawLiNv6o9adYGGz3
-         evMVowkNQMhEz85kyyAEnwtK43AUrUwd5kd/+UavYRRkVGF+CmmODn1ylz4toZhCnq1Z
-         9aPd7KkvDquY6ZbpBWXYM7qEPaGnprTkXjFim0/Den4LvECm7c1xiB3bGEsTV7Gwl1da
-         WNkA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796103097; x=1796707897; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=w1s/OjFmk8o7Cv22SjTOYQx7dyCm6wIggY662L6oNv0=;
-        b=Mm4BR9ZdJWgsKorMqPSqHOHcnEBz5J/0MHcDEdX7Uwrl9qWXdAzvgVkV4m8/Hu31p2
-         cbD3Mc1zDaZO4p5GsYMl4NpyPCxaK37D2IxJCsZ++jp7wmW9bWF7BMC7P3o3yip7Iw5L
-         LzIj2kCM5PJPG15NHXkow4en0kIVDqLdgBBHGiWrU9kIkjdPQksFYwD0OJjnCNA9YWyB
-         6+1XUaY68z7IDZsNYP4b+NfOPx2cSmjLrz3I9t1vHVTFJJlUgTy+8QeJGWxt1PP6NzL7
-         4KjCF59Fe/shXRpj126kFMIc2mLqPznF2olK8Cgqgk4AYnNaU7LGZyvFuZVkHlHfv9/S
-         y5mQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796103097; x=1796707897;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w1s/OjFmk8o7Cv22SjTOYQx7dyCm6wIggY662L6oNv0=;
-        b=CuwyQEOtpT39pitye6fAgVq0RNM+HMNI9h2+sWh2Mg9rtA4T71T1K7jE0N62pgB2LC
-         NHmUSqO2ACcV3Y+CfXBU/0vRYfm5JuYq4HYVHtfGIYDwqLV8NnqnVJaI9DVjF+z7eib+
-         dXpFgguivp3XMz7nOQh1FsPcAUwbilRtjUwFfg1Z5wyvNCLnR0axLfKb5GhHs0Iet7LG
-         BWpn6IvZVGQLgUA4naZf3zMULOnUaUUxoqNBto/phFf9FYWAWoDtCYf475eUbIyeO5LN
-         Z7sDss9mQz08W2IwOH2bVJM/hmTfeMzZjwEES2GrXc5vzbPLCvntYNTTgadtDtVnGQ7L
-         dZtA==
-X-Forwarded-Encrypted: i=1; AL+hErFp3iYhjUjMvsDII1b2MLMpWEM3xmVwR0xw0rtTf4CdsxJ4WWOQ+ofFoUtK4gSFNcQcpAgpVg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8pCJ0higFWIJ54VW3w7frLtswmqrNczgJSn8MaqAdSitGbGubv
-	Dgxa+y1agO4/fd1uGh05FrBVgkPDjzm+gGYX8gLUryQdsPgS4sYg+Lzw0dOgNumbqNVu9ys00Xv
-	JyYv/eLRZzkGF0XTx9Y2QqiDvkYGiPbI=
-X-Gm-Gg: AZFdTZc67qmlyQsmbZT0Oea/5qq/so6xVoudww+Aj9b6uc3wgVeWa0xk2Gc5L0Ng3mQ
-	fS87G7nyXaxbiIpIVozTOqYNLAJmB6oJrm23yKSluEVRhCxLyTy8/z61Fhf0v1y/hriAiXm7yBA
-	UVt3fCMFvNJUbE7gvbHMqDosy8nqs3anCq7+v/ns4d/EayOHmH0uLDUAYKiDTU71GQD0ndKzvdd
-	7b8FoDQYrtgM6PoRptZRTUANJKHPBu2Ew7u+090Bb8IuoyjIAiYFnhvpqa5DnaDR+CeSFVexi16
-	CXMdUelkIIDhE9URcgli+IjrOAvO2ynxUQh2CoAK81F0LPdTwu42GLKNKkUwa8iLaCQP6cxFEcd
-	FbosgZjRUwv0mSIF4j9O0WOUpxGySl3HLRrlW
-X-Received: by 2002:a05:6512:6602:b0:5bf:bd7e:197a with SMTP id
- 2adb3069b0e04-5c1bc8488c3mr9325967e87.16.1796103096592; Mon, 30 Nov 2026
- 21:31:36 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TuvsbfjK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID; bh=7fAGQF8oGb5JvrA
+	Ds58ovvMNZpUkSQAu5OQN6H0aDy8=; b=TuvsbfjK4+fveA8hY4LNsOaA+pGkFCk
+	rkEPqJd++M7zCNLKjRJWAenjWEWofwwNFKr20Iu5nZxzGTuLYd7BNNlh0NVG7Agg
+	/wkOI5HBgNRecZqzYqllqe5tDlFIGZA7RX4FX95QfGuu5NKf85Z3fMSjyVaxYSkj
+	v06Shis2EiEA=
+From: Shawn Shao <shawnq1@163.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] exfat: do not free clusters from vendor extensions
+In-Reply-To:
+ <CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
+References: <20261128082827.3075096-1-shawnq1@163.com>
+	<CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
+Date: Tue, 01 Dec 2026 14:18:15 -0000
+Message-ID:
+ <179613469562.187341.7233634806172445094.1796134695.9-1-shawnq1@163.com>
+X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S10
+X-Coremail-Antispam: 1Uf129KBjvJXoW3ArWruw4kXFy8KrWkJrWDurg_yoW7GF4kpF
+	Z0k3yrWr10qF1UJws7KF48Za45uws5Kr1UG3WDWw17ua9xtr1Iyr1Ik34YvFWku395Wr4F
+	qFWY9a48W3Z8u3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3DGnUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzw1fbWsO1y0lgAAA3K
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -103,37 +66,119 @@ List-Subscribe: <mailto:exfat+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261126150920.2761243-1-anmuxixixi@gmail.com>
-In-Reply-To: <20261126150920.2761243-1-anmuxixixi@gmail.com>
-From: Hyunchul Lee <hyc.lee@gmail.com>
-Date: Tue, 1 Dec 2026 14:30:58 +0900
-X-Gm-Features: Aa3M54peWE0A-FU7vMRcrMurj5jVf_Q71Y6lehKNO8z6JXTgBQElIwHNMcLsjDg
-Message-ID: <CANFS6bbYAzzo2j=Q8SmEFKpdKYf=SmPnmB+0GL-3pQdk0ZWdhQ@mail.gmail.com>
-Subject: Re: [PATCH v2] fsck: detect case-insensitive duplicate filenames
-To: Yang Wen <anmuxixixi@gmail.com>
-Cc: linkinjeon@kernel.org, dxdt@dev.snart.me, yuezhang.mo@sony.com, 
-	exfat@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-2026=EB=85=84 11=EC=9B=94 27=EC=9D=BC (=EA=B8=88) =EC=98=A4=EC=A0=84 12:09,=
- Yang Wen <anmuxixixi@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> exFAT file names are case-insensitive, but filter_lookup_file() compares
-> them with memcmp().  This makes fsck miss duplicate names that differ onl=
-y
-> in case.
->
-> Keep memcmp() as the fast path and fall back to the volume upcase table.
-> Add a regression image for case-insensitive duplicate names.
->
-> Signed-off-by: Yang Wen <anmuxixixi@gmail.com>
+Hello Namjae,
 
-Looks good to me.
+Sorry, I missed your earlier request to use my real name. This version
+corrects the From and Signed-off-by names. The code and the reported
+behavior are unchanged.
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 
---=20
+exfat_remove_entries() treats every benign secondary entry as a possible
+cluster allocation descriptor.  TYPE_VENDOR_EXT is also classified as a
+benign secondary, but a Vendor Extension entry does not describe an
+allocation.  The exFAT specification requires AllocationPossible to be
+zero for this entry type (section 7.8.2.1):
+
+https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification
+
+A crafted image with a Vendor Extension entry whose AllocationPossible
+bit is set makes exfat_free_benign_secondary_clusters() interpret bytes
+in the extension as a start cluster and size.  Removing the entry frees
+those clusters in the allocation bitmap.  A later file allocation can
+then reuse and overwrite clusters belonging to another file.
+
+The reproducer mounts a small crafted image writable, removes the planted
+entry, creates a replacement file, and remounts the image.  On the
+vulnerable kernel, the replacement data overwrites the original contents
+of /mnt/userdata.  The patch excludes only TYPE_VENDOR_EXT; other benign
+secondary entries retain the existing cleanup behavior.
+
+Validation for TYPE_VENDOR_ALLOC is separate: the malformed entry here is
+TYPE_VENDOR_EXT, whose payload does not describe a cluster allocation.
+
+This requires a privileged writable mount of a crafted exFAT image and
+causes data corruption within that volume.  It does not demonstrate
+memory corruption or access outside the mounted filesystem.
+
+Tested source revision:
+HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+source version: Linux 7.4.0-rc4
+compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0,
+                GNU ld 2.38
+
+console output:
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/74a0a85aae35462dfd5cdb8dc1ae87ad9226a32a/console-output.txt
+kernel config:
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d63b446bf570fc993d04b3ffeae979b3db4a6eec/kernel-config.txt
+reproducer:
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/0f93b4c22ac04f5674776f799e449eef097810b8/poc.c
+patched-kernel config:
+https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d204ab19c4a8824c83293b94741f80cc0fa52b0a/patched-kernel-config.txt
+
+Build the kernel at the tested revision with the attached configuration.
+The reproducer builds its image and attaches it through /dev/loop0.  Build
+it as a static init program and boot it from a minimal initramfs:
+
+    gcc -O2 -Wall -Wextra -static -o poc poc.c
+    mkdir -p rootfs
+    cp poc rootfs/init
+    chmod 0755 rootfs/init
+    (cd rootfs && find . -print0 | cpio --null -o -H newc) |
+        gzip -9 > initramfs.cpio.gz
+    timeout 45 qemu-system-x86_64 -m 2G -smp 1 \
+        -kernel <linux-tree>/arch/x86/boot/bzImage \
+        -initrd initramfs.cpio.gz \
+        -append 'console=ttyS0 rdinit=/init panic=-1 oops=panic quiet loglevel=4 acpi=off' \
+        -nographic -monitor none -no-reboot
+
+To run the negative control, compile with -DMODE_CONTROL=1 and use that
+binary as /init.  On the vulnerable kernel, the trigger reports
+RESULT TRIGGER PASS and /mnt/userdata contains OVERWRITE_PATTERN.  With
+this patch, the trigger reports RESULT TRIGGER FAIL because the original
+data remains intact; the negative control reports RESULT CONTROL PASS.
+
+Do not interpret the fixed trigger's FAIL as a patch failure: the
+reproducer defines PASS as observing the corruption.  The fixed-kernel
+console log confirms that ORIGINAL_USER_DATA_0123456789AB is preserved.
+
+Do not pass Vendor Extension entries to the cluster-freeing helper:
+
+Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries")
+Changes in v2:
+- Use my full name in From and Signed-off-by.
+
 Thanks,
-Hyunchul
+Shawn Shao
+
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+ fs/exfat/dir.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
+index 46514b13bebda..3633d33efd5ef 100644
+--- a/fs/exfat/dir.c
++++ b/fs/exfat/dir.c
+@@ -542,12 +542,16 @@ void exfat_remove_entries(struct inode *inode, struct exfat_entry_set_cache *es,
+ 		int order, bool free_benign)
+ {
+ 	int i;
++	unsigned int type;
+ 	struct exfat_dentry *ep;
+ 
+ 	for (i = order; i < es->num_entries; i++) {
+ 		ep = exfat_get_dentry_cached(es, i);
++		type = exfat_get_entry_type(ep);
+ 
+-		if (free_benign && (exfat_get_entry_type(ep) & TYPE_BENIGN_SEC))
++		/* Vendor extensions have no allocation fields. */
++		if (free_benign && type != TYPE_VENDOR_EXT &&
++		    (type & TYPE_BENIGN_SEC))
+ 			exfat_free_benign_secondary_clusters(inode, ep);
+ 
+ 		exfat_set_entry_type(ep, TYPE_DELETED);
+-- 
+2.34.1
+
