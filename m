@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657723;
-	b=NYY/tYVXKLqCdGxJijwKgrch6PLC9e4NBFXWA4cioJCu7CXjcwaIskF8A5X39gOR6tTT
-	 0ExlZ6/iwN1hMgrKCDpONLbI8j/uIcWj/0zty29sVWUafxjaWO2R+948o7LgiTHlHXsUk
-	 ck6F6gH/SFA9Eb/TTt2+eWnBQDu7pKUDYWJsxY6izkwIclX2+eoNdsNb93nnfAyOLm1ok
-	 5Kv/sG2HkD673eWWwG41jlbKHAOubN1IzhIjDrGhtalSRpdM8tLe18cCTIIQuFjjRFk4+
-	 oy7dcCNuIUpyvX+tlcqsg4QKubyIrXaH0Qcw+mkfJ6ISNwn8gesZ1hGyPH9KyINdjJw==
+	t=1796657730;
+	b=YpLj7R3L/Tx2JL1NhuMVVG/Sprxje38edMQHQrGDPmgCD3rzMcOD4BWLqn4jD9/U0k1O
+	 kzpHZgcrwACPDbP80n9REI+JdMwe/xNCBu7RPW/spm50kXnPza1SpgZ+7VvwXRKMSiDET
+	 fixEs7mWbZ7Xhi0Mq5zqveX6eiu/bj6VrMLTx2tvaPP7BHP3D86LfJ7D3jketVXJ2ED27
+	 Xg/0SUUFAfeUhWgK5LNBzYpADhAI/5DoBfJxTISDFlaHpmDjlF9C2Hg31xaGL9gARenjb
+	 kkBKFHc1k3ox3DLqioqV3fAlVnLklREd8jO3SzfCpOmxENUCzP5yLeYqLtRay3R7yvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657730;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NEpR2FfzLUHwlqO6MRo6ZJOFeihsILu8MTk0aPDAsh4=;
-	b=MOqUBUV6lD7Hxx2j/hHmqlSkRdKpcdw7qXYWnZt/J+Gto6hy0j85VVHUM9bVmdSn/4+a
-	 ut0KeiYcHiI71l9tDQn6GC94HPzG0F5Wl22S4JFMHl/xZSm00mgLgVCZc5mLxZ5dfIYax
-	 6/cDwvm1/Y2y8+zbX5q2A9Egku6rMxgMz2K8l48ol2lLpy7I/f6Hv1wvtxdZVvhSShqML
-	 EZMwfciKDuAyUDw4bsPR+pWT1nL21t/uTwOoJ75x5c1MJvJ83Pn1FSiqgXirQBVXg+SQt
-	 KXuu8uVEm8KhNOHOl4KRQyskbjA6d1lZMv1ZaNA3DqEQZkWRv8MFTxg72XV5zjjeztQ==
+	bh=2TdZwd/4SU97XDsjcpiDbJZcFkfWjxk11C9XqZNQJUM=;
+	b=eViJb4qZ+Slp00AlVZ7Pw1dbpOsRfqbiw0Lelq14E/kA8NOw125BuPcMjGQ662kkwy2M
+	 w/8D3SGKiPe6iCIR/40uDkG/zdRb4etD55Kro5QM0iYz+PwBhzT1IRhAIPNq1mkvb36U9
+	 9AVdxiQ4pqApygBXT+DjHTDNi1TO3pNuB0e8fbqwkow8iY5iDdgivZC605WJZpp5Cq/8E
+	 GZRcqkRdDELyWbcrrydL+jtbe2Dn7Jcja7aTWndgqEJ2s0MQpDfSkKDyoB63QpKS196oD
+	 MRgpIE/RrWqGiXrgU5g0wvdmvQ4KqnBmSpqAsQgUqw5UZgTurfti4CeLL0HBHaoXRIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hevyssHu;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEbug8Nf;
 	arc=none smtp.remote-ip=209.85.216.47
 Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C653F606A333
-	for <exfat@lists.linux.dev>; Mon,  7 Dec 2026 15:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C653F606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515A5606A33D
+	for <exfat@lists.linux.dev>; Mon,  7 Dec 2026 15:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 515A5606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hevyssHu
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so2100927a91.0
-        for <exfat@lists.linux.dev>; Mon, 07 Dec 2026 07:35:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEbug8Nf
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b402824d07so2238112a91.1
+        for <exfat@lists.linux.dev>; Mon, 07 Dec 2026 07:35:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657722; x=1797262522; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796657727; x=1797262527; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NEpR2FfzLUHwlqO6MRo6ZJOFeihsILu8MTk0aPDAsh4=;
-        b=hevyssHuQ6HygS85+wYRcxdxQ9EFxUhmkWg42Hufqsfj3siHrqJ6nLcSn/MpAHS46M
-         G/T5Vk0QIO7HOi3C+UWuTmN76qMD5VpJqHIoVtkJrJ7bzxI/pTZQbADeVFbSLF7r29fY
-         G9jBy8OiZlLoZUeyuPHIXP/bVfNyFQfyo8cjlTKKc8yCbEqYIh4MG4oIHCudiopY/HEj
-         bh8KUIrki+zgB0xE8aZX//NyKmbIp+HENPENgwgNtkwf3fcgiN5552bdVBbS8g0n+u7S
-         s+Rm6MHQg1vI3mX/S8M1ZRxjWMdTuysvljLWcS6m/ev9C077tb0pgsTPklNLz579H1H6
-         ViUg==
+        bh=2TdZwd/4SU97XDsjcpiDbJZcFkfWjxk11C9XqZNQJUM=;
+        b=lEbug8NfvJXpM54jOGfsmh2KlUa31/l9Q/BpV8cSNnZN/1ihTw5JXJoyjdKa5c7sJ/
+         EN3nAYq3nmuSJREZPDfUJAqDIj3zp+3znGPcGe0No0961y0P4FpI3xRqFHchw4UMaB3O
+         9rFJWgTbIapn+U84ZMQmX6ocooPZxYgRpcF5gZhsVFh2JmuCHJnF8gw+3W3+gWOHbazj
+         qdHyS1Hb4J+nXLZSM1nLg57175KAJD+cm10pqLQxRhLjbV1exkNfFj7h8qcNuUK21Hs7
+         x3YtiuIYJP9H3rMEsa5/w+2KH3OQ2vZHTIVYsYWVMf9o1H43oG/nr3Z/P+UExsapa3BY
+         AkMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657722; x=1797262522;
+        d=1e100.net; s=20260707; t=1796657727; x=1797262527;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NEpR2FfzLUHwlqO6MRo6ZJOFeihsILu8MTk0aPDAsh4=;
-        b=SlTGo4jKvdxjbBkaMBqrrWf4mbWczIO01MhtLZXxporwRQ6uNzFT1C3Y5DAWyeNtsP
-         NPy//Lu1v6rUwzBJo003NnutxZ4sWhyMl+TjboTa2qy3oRuNqeLctle0dbXZ6YTuFWg9
-         QdYJS7dhn6XpAr87PtLT40uWhTXSySWybEH83Fgt8mznbka+ZCa1qFMcAncvX4reIhEL
-         11jqBKV0ycves8xHXgRZmfbm1fZWQniRzmgOrsU8RUFzMCeCAuPUdf/oJodIc6e3B6jo
-         KqxPaJWHD5tvJIeVDF5+WQEQCbRlbX8p1xNYeI6n3sFtIu6MpAIAQlH7E9yLQYZizO5j
-         2baw==
-X-Forwarded-Encrypted: i=1; AL+hErGlz1wm1dy+Z/KxFSVDHCtHtsO+rlZKRhqfqvQlBwfZztSd8kdkkjSR8Aw6BDuRn1eUihV0wQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGw/oGT1qtJQ+pHVzlqJ91CvWMJlraKj0KSRCLXooloGwDSJRvo
-	iSHS8N0pzsBLCRQCBWSsbT2KkfK9Wg0DI7/YedtpXewwtGx/UTRK0TCnjNvFCVkLhbw=
-X-Gm-Gg: AZFdTZd6KofpXabSNPXFIVKNL5d2Z6Wwxiv9apb3NgUsluygm16HPGQyTD8P47114Pa
-	+z3A/DzsMlM2is0OVvu/NqPt+6iTxjuvtLFMyTBMxoQeKJ50kOb46OsoVGEVSVg1betohA85/VR
-	3QFwztuV1Rk4SSCj8jbwN2YKQBN/nOTXUmIM3QYt75PPje+CIS1OSHCcRW0uuBhzZ2khOgU0DKK
-	lRfrjBfeyFPVi9taiX2x8/b5FfCMuJ8jf1tuTdwBguHg/CzI36Tx5iTvW+ofMccDGAPATlxjweu
-	wJ2qp20Oz7UuXA0VWfekQ9o+2fUCplmr6gaY7f/6Sxj5uvpDLgs5gm+0TMUjWIT0GIPREOpY6CQ
-	g254oJF7r24Dfzh3Nl2B9/WMj96wXMJsn1lhkz7d1qWeLzTANgw2xvBFnW0CqdTb6mQxqBtH4qQ
-	D3AcevtVbeC6AVOJO85JyesUGjXJkaQz9AzHrbQ1wxHXUvGOG8HS4tQhMDawuCooLkWrYVzVW/Q
-	4V/YE/ofYvoHc8vLa2XWb97/1RLSnXknnUpralBCmOdBiGGhKtcZPFJM3cIzIiF2a9m0LHg1Vso
-	e/wxnYluhNq5jCMrxq9kozkU2PLpXImuBkeddLNA5Rdf3qj90JJYaA6Ad6G3tUTCQA==
-X-Received: by 2002:a17:90a:e7ca:b0:3b4:1877:8d30 with SMTP id 98e67ed59e1d1-3b5e06ba868mr9917032a91.62.1796657721762;
-        Mon, 07 Dec 2026 07:35:21 -0800 (PST)
+        bh=2TdZwd/4SU97XDsjcpiDbJZcFkfWjxk11C9XqZNQJUM=;
+        b=hUSOzGSWZFNIYwo05asMBHKo4JYAXI+tPtawYo1V9TgEANXoSQYSCugpOCENGo/w4k
+         ytZ5OjVPnrc2/tw0DBVZy4jfYE/Klf9r6Az1T6W90wQyRO8bgsFHiFHXID2M6+3DzeMI
+         DwxPSJI+P/wIwhQoUoQRnBDwYqpo2QHpnVO3b9TFq1sNoo/11pNzagYNBmBMFnUZfl0M
+         jpG4mqjsOCLbKNPDW1DH6rd2Y0fx9hIGD07ds1dFk/SSX6jK10u195xmL0chwb1LMqi4
+         v/s5JxBV0FpyjNmoX+jKrq4a20cPUY0BWbyrRcz6ucRjc5V7jenJvOW+MDNz7CrvfDjZ
+         rhCw==
+X-Forwarded-Encrypted: i=1; AL+hErHDres776x82fr5bsl8JrQKcYwAe5ZTzLbriVphi50net6RmlnM6rb0SHurpnxo2LhwSZy8VQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGYsV3qwg8LTVEeP8PEeuNxlo82evgo6WPbERqoHpiKZL1i+i+F
+	5tkPw2q86HsVJ0AEJuGC0RryFvN7Ky3L4dlyIHymS4WveOlWBP1S1syDBKBIDw==
+X-Gm-Gg: AZFdTZeWKN1/dC1m/9t9V/uheIJO5oDtjI9znw41Q0Rl30TUuCE9xoCUV7+fzNc5KJE
+	pVf4V7EJU0BT+JSwVWsmohYM4Z2nqHwlO4I3XCeQXmi5nsu5GFmMjEnEzjAk57J23O1a4VQe7mt
+	FhJvt3QZDdW9+pEooYDOMH5/6ZaaGh7tBDxpeGJvwjgH+w0y/gKkZmatWwqTibnDrhIz2o3pi+D
+	ge0RDRqqstybB4mO1bDY4CoL66BGPzzJrtIz5kkevEtDAdzrIzW6Wn+/O9VynouhXm1x/dEnAW6
+	5e6rL6UM3NmakKj5JwzsGV1C40Y8zxEGWq+OZ1PF+k3nQnnCSnrbOTGxZNpnUnlFv+K4l7xRbwd
+	artO4m59dYX6zCYiP4j7IM/pkLbcZBjWaBK7BQup0f3N0fe4tIRydmHvDaplSmJEowD+B/+5PeA
+	I+cNMpHWCUc5C5HKMJRR2AE/82ABVsUty+KJytOOgySqwZkh7/DZOZhxFxRKu5J83bSEZb/IiXp
+	A0fxbcMXmKVUb1DEuR6bsq8UcWA7kEiEwpUtg5cNZjQENX/2PodaFj5b28j9GhU2nCRIrEXWGC9
+	h5No+2HlOishEfzvsBeFXRlCRhtLIXrXn6RBMvj7lo66OxlakgTEu8jhaEOlaBJXpw==
+X-Received: by 2002:a17:90b:1a92:b0:3b3:bf8f:9cce with SMTP id 98e67ed59e1d1-3b5e067a673mr9611294a91.35.1796657727458;
+        Mon, 07 Dec 2026 07:35:27 -0800 (PST)
 Received: from localhost.localdomain ([47.100.192.162])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12db32besm6386383b3a.34.2026.12.07.07.35.19
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12db32besm6386383b3a.34.2026.12.07.07.35.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:35:21 -0800 (PST)
+        Mon, 07 Dec 2026 07:35:27 -0800 (PST)
 From: Yang Wen <anmuxixixi@gmail.com>
 To: linkinjeon@kernel.org,
 	hyc.lee@gmail.com,
@@ -85,9 +85,9 @@ To: linkinjeon@kernel.org,
 Cc: yuezhang.mo@sony.com,
 	exfat@lists.linux.dev,
 	Yang Wen <anmuxixixi@gmail.com>
-Subject: [PATCH v4 1/2] fsck: detect case-insensitive duplicate filenames
-Date: Mon,  7 Dec 2026 23:34:47 +0800
-Message-Id: <20261207153448.2980208-2-anmuxixixi@gmail.com>
+Subject: [PATCH v4 2/2] fsck: preserve original names when renaming duplicates
+Date: Mon,  7 Dec 2026 23:34:48 +0800
+Message-Id: <20261207153448.2980208-3-anmuxixixi@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207153448.2980208-1-anmuxixixi@gmail.com>
 References: <20261207153448.2980208-1-anmuxixixi@gmail.com>
@@ -102,329 +102,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-exFAT file names are case-insensitive, but filter_lookup_file() compares
-them with memcmp().  This makes fsck miss duplicate names that differ only
-in case.
+Automatic repair replaces duplicate file names with FILEnnnnnnn.CHK,
+losing the original name. Preserve its spelling and append a numeric
+suffix, starting at -1. Use the volume upcase table when checking whether
+a candidate name is already in use.
 
-Keep memcmp() as the fast path and fall back to the volume upcase table.
-When the table is unavailable, keep exact matching.
+Shorten the name only as needed to fit the suffix in the existing file
+name entries, keeping UTF-16 surrogate pairs intact.
 
-With case-insensitive lookup, a regular file named lost+found blocks
-creation of the LOST+FOUND recovery directory. On -EEXIST, find an
-unused LOST+FOUND-N name, then use that directory for orphan recovery.
-Propagate recovery errors to the main fsck path.
-
-In exFAT orphan-recovery tests, Windows CHKDSK created
-FOUND.000/FILE0000.CHK when the directory name was unused. When a
-file or directory named found.000 already existed, CHKDSK preserved
-it and recovered the data into FOUND.001/FILE0000.CHK.
-
-Extend the case-insensitive duplicate-name image with a lost+found
-file and an orphan cluster. Check that the original path and the
-recovered file both exist after repair.
-
+Link: https://github.com/exfatprogs/exfatprogs/issues/415
 Signed-off-by: Yang Wen <anmuxixixi@gmail.com>
 ---
- fsck/fsck.c                                     |   61 +++++++++++++++++------
- lib/exfat_dir.c                                 |   26 +++++++++-
- tests/duplicated_name_casefold/exfat.img.tar.xz |  Bin
- tests/test_fsck.sh                              |   14 +++++
- tests/duplicated_name_casefold/expected_paths   |    2 +
- 5 files changed, 85 insertions(+), 18 deletions(-)
- create mode 100644 tests/duplicated_name_casefold/exfat.img.tar.xz
- create mode 100644 tests/duplicated_name_casefold/expected_paths
+ fsck/repair.c |   74 +++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 66 insertions(+), 8 deletions(-)
 
-diff --git a/fsck/fsck.c b/fsck/fsck.c
-index 8b2e569b3d5c070665ded3ebd88f4099c5441de2..419abd335516113b59a6bbacdf906294177edb46 100644
---- a/fsck/fsck.c
-+++ b/fsck/fsck.c
-@@ -1735,13 +1735,14 @@ static int exfat_root_dir_check(struct exfat_fsck *fsck)
- 					  &root->dentry_set, &root->dentry_count);
+diff --git a/fsck/repair.c b/fsck/repair.c
+index 169f6280fc492503335a6d8f9af561832cf6d04a..8374058cfcb2b63442e37c22eec53de6fe475336 100644
+--- a/fsck/repair.c
++++ b/fsck/repair.c
+@@ -245,6 +245,56 @@ static int generate_rename(struct exfat_de_iter *iter, __le16 *utf16_name,
+ 	return err;
  }
  
--static int read_lostfound(struct exfat *exfat, struct exfat_inode **lostfound)
-+static int read_lostfound(struct exfat *exfat, const char *name,
-+			  struct exfat_inode **lostfound)
- {
- 	struct exfat_lookup_filter filter;
- 	struct exfat_inode *inode;
- 	int err;
- 
--	err = exfat_lookup_file(exfat, exfat->root, "LOST+FOUND", &filter);
-+	err = exfat_lookup_file(exfat, exfat->root, name, &filter);
- 	if (err)
- 		return err;
- 
-@@ -1764,8 +1765,33 @@ static int read_lostfound(struct exfat *exfat, struct exfat_inode **lostfound)
- 	return 0;
- }
- 
--/* Create temporary files under LOST+FOUND and assign orphan
-- * chains of clusters to these files.
-+static int create_lostfound(struct exfat *exfat, char *name, size_t size)
++static int generate_duplicate_rename(struct exfat_de_iter *iter,
++		const __le16 *name, __le16 *new_name)
 +{
-+	struct exfat_lookup_filter filter;
-+	unsigned int i;
-+	int err;
++	int name_len = exfat_utf16_len(name, EXFAT_NAME_MAX);
++	int max_len = MIN(EXFAT_NAME_MAX,
++			DIV_ROUND_UP(name_len, ENTRY_NAME_MAX) * ENTRY_NAME_MAX);
++	unsigned int number;
++	int ret;
 +
-+	err = exfat_create_file(exfat, exfat->root, name, ATTR_SUBDIR);
-+	if (err != -EEXIST)
-+		return err;
++	if (!name_len)
++		return -EINVAL;
 +
-+	/* Leave an existing file alone and use an unused directory name. */
-+	for (i = 1; i <= INVALID_NAME_NUM_MAX; i++) {
-+		snprintf(name, size, "LOST+FOUND-%u", i);
-+		err = exfat_lookup_file(exfat, exfat->root, name, &filter);
-+		if (err == EOF)
-+			return exfat_create_file(exfat, exfat->root, name,
-+						 ATTR_SUBDIR);
-+		if (err)
-+			return err;
++	/* Lookups must see any names repaired earlier in this directory. */
++	ret = exfat_de_iter_flush(iter);
++	if (ret)
++		return ret;
++
++	for (number = 1; number <= INVALID_NAME_NUM_MAX; number++) {
++		struct exfat_lookup_filter filter;
++		char suffix[16];
++		int suffix_len, prefix_len, new_len, i;
++
++		suffix_len = snprintf(suffix, sizeof(suffix), "-%u", number);
++		/* Stay within the existing file name entries, without splitting
++		 * a surrogate pair when shortening the name.
++		 */
++		prefix_len = MIN(name_len, max_len - suffix_len);
++		if (prefix_len < name_len && prefix_len > 0 &&
++		    (le16_to_cpu(name[prefix_len - 1]) & 0xfc00) == 0xd800)
++			prefix_len--;
++
++		memcpy(new_name, name, prefix_len * sizeof(*name));
++		for (i = 0; i < suffix_len; i++)
++			new_name[prefix_len + i] = cpu_to_le16(suffix[i]);
++		new_len = prefix_len + suffix_len;
++		memset(new_name + new_len, 0,
++		       NAME_BUFFER_SIZE - new_len * sizeof(*name));
++
++		ret = exfat_lookup_file_by_utf16name(iter->exfat, iter->parent,
++						    new_name, &filter);
++		if (ret == EOF)
++			return new_len * sizeof(*name);
++		if (ret)
++			return ret;
 +		free(filter.out.dentry_set);
 +	}
 +
-+	return -ENOSPC;
++	return -ERANGE;
 +}
 +
-+/* Create temporary files under the recovery directory and assign
-+ * orphan chains of clusters to these files.
-  */
- static int rescue_orphan_clusters(struct exfat_fsck *fsck)
+ int exfat_repair_rename_ask(struct exfat_fsck *fsck, struct exfat_de_iter *iter,
+ 		__le16 *uname, er_problem_code_t prcode, char *error_msg)
  {
-@@ -1777,6 +1803,7 @@ static int rescue_orphan_clusters(struct exfat_fsck *fsck)
- 	int err, dcount;
- 	unsigned int i;
- 	char name[] = "FILE0000000.CHK";
-+	char recovery_dir[sizeof("LOST+FOUND-") + 10] = "LOST+FOUND";
- 	struct exfat_dentry_loc loc;
- 	struct exfat_lookup_filter lf = {
- 		.in.type = EXFAT_INVAL,
-@@ -1800,30 +1827,29 @@ static int rescue_orphan_clusters(struct exfat_fsck *fsck)
- 				EXFAT_FIRST_CLUSTER, &s_clu))
- 		return 0;
+@@ -263,19 +313,23 @@ ask_again:
+ 			" [2] Automatically renames filename.\n"
+ 			" [3] Bypass this check(No repair)\n");
+ 	if (num) {
+-		__le16 utf16_name[ENTRY_NAME_MAX];
++		__le16 utf16_name[EXFAT_NAME_MAX + 1];
+ 		__u16 hash;
+ 		struct exfat_dentry *dentry;
+-		int ret;
++		int ret, i;
  
--	err = exfat_create_file(exfat_fsck.exfat,
--				exfat_fsck.exfat->root,
--				"LOST+FOUND",
--				ATTR_SUBDIR);
-+	err = create_lostfound(exfat, recovery_dir, sizeof(recovery_dir));
- 	if (err) {
--		exfat_err("failed to create LOST+FOUND directory\n");
-+		exfat_err("failed to create recovery directory %s\n",
-+			  recovery_dir);
- 		return err;
- 	}
+ 		switch (num) {
+ 		case 1:
+ 			ret = get_rename_from_user(iter, utf16_name,
+-					sizeof(utf16_name));
++					sizeof(dentry->name_unicode));
+ 			break;
+ 		case 2:
+-			ret = generate_rename(iter, utf16_name,
+-					sizeof(utf16_name));
++			if (prcode == ER_DE_DUPLICATED_NAME)
++				ret = generate_duplicate_rename(iter, uname,
++								utf16_name);
++			else
++				ret = generate_rename(iter, utf16_name,
++						sizeof(dentry->name_unicode));
+ 			break;
+ 		case 3:
+ 			return -EINVAL;
+@@ -287,14 +341,18 @@ ask_again:
+ 		if (ret < 0)
+ 			return -EINVAL;
  
--	if (exfat_fsync(exfat_fsck.exfat->blk_dev->dev_fd) != 0) {
-+	if (exfat_fsync(exfat->blk_dev->dev_fd) != 0) {
- 		exfat_err("failed to sync()\n");
- 		return -EIO;
- 	}
- 
--	err = read_lostfound(exfat, &lostfound);
-+	err = read_lostfound(exfat, recovery_dir, &lostfound);
- 	if (err) {
--		exfat_err("failed to find LOST+FOUND\n");
-+		exfat_err("failed to find recovery directory %s\n", recovery_dir);
- 		return err;
- 	}
- 
--	/* get the last empty region of LOST+FOUND */
-+	/* Get the last empty region of the recovery directory. */
- 	err = exfat_lookup_dentry_set(exfat, lostfound, &lf);
- 	if (err && err != EOF) {
--		exfat_err("failed to find the last empty slot in LOST+FOUND\n");
-+		exfat_err("failed to find the last empty slot in %s\n",
-+			  recovery_dir);
- 		goto out;
- 	}
- 
-@@ -1834,7 +1860,8 @@ static int rescue_orphan_clusters(struct exfat_fsck *fsck)
- 	/* build a template dentry set */
- 	err = exfat_build_file_dentry_set(exfat, name, 0, &dset, &dcount);
- 	if (err) {
--		exfat_err("failed to create a temporary file in LOST+FOUND\n");
-+		exfat_err("failed to create a temporary file in %s\n",
-+			  recovery_dir);
- 		goto out;
- 	}
- 	dset[1].dentry.stream.flags |= EXFAT_SF_CONTIGUOUS;
-@@ -2260,7 +2287,9 @@ int main(int argc, char * const argv[])
- 		goto out;
- 
- 	if (exfat_fsck.options & FSCK_OPTS_RESCUE_CLUS) {
--		rescue_orphan_clusters(&exfat_fsck);
-+		ret = rescue_orphan_clusters(&exfat_fsck);
-+		if (ret)
-+			goto out;
- 		exfat_fsck.dirty = true;
- 		exfat_fsck.dirty_fat = true;
- 	}
-diff --git a/lib/exfat_dir.c b/lib/exfat_dir.c
-index 9b63b04bef5a7355e99858ba4bf76907ff170622..bcea7f4c10e778043be8aa01da4d0d596b343740 100644
---- a/lib/exfat_dir.c
-+++ b/lib/exfat_dir.c
-@@ -551,6 +551,7 @@ static int filter_lookup_file(struct exfat_de_iter *de_iter,
- 
- 	for (i = 2; i <= file_de->dentry.file.num_ext && name_len > 0; i++) {
- 		int len;
-+		int j;
- 
- 		retval = exfat_de_iter_get(de_iter, i, &name_de);
- 		if (retval || name_de->type != EXFAT_NAME)
-@@ -558,8 +559,29 @@ static int filter_lookup_file(struct exfat_de_iter *de_iter,
- 
- 		len = MIN(name_len + 1, ENTRY_NAME_MAX);
- 		if (memcmp(name_de->dentry.name.unicode_0_14,
--			   name, len * 2) != 0)
--			return 1;
-+			   name, len * sizeof(*name)) != 0) {
-+			if (!de_iter->exfat->upcase_table)
-+				return 1;
-+
-+			__le16 dentry_name[ENTRY_NAME_MAX];
-+			memcpy(dentry_name, name_de->dentry.name.unicode_0_14,
-+			       sizeof(dentry_name));
-+			/*
-+			 * exFAT file names are case-insensitive according to the
-+			 * volume upcase table. Keep the exact comparison as the fast
-+			 * path, then compare the canonical characters when the on-disk
-+			 * spelling differs.
-+			 */
-+			for (j = 0; j < len; j++) {
-+				__u16 dentry_ch = de_iter->exfat->upcase_table[
-+					le16_to_cpu(dentry_name[j])];
-+				__u16 name_ch = de_iter->exfat->upcase_table[
-+					le16_to_cpu(name[j])];
-+
-+				if (dentry_ch != name_ch)
-+					return 1;
-+			}
+-		exfat_de_iter_get_dirty(iter, 2, &dentry);
+-
+ 		ret >>= 1;
+-		memcpy(dentry->name_unicode, utf16_name, ENTRY_NAME_MAX * 2);
++		for (i = 0; i < MAX(1, DIV_ROUND_UP(ret, ENTRY_NAME_MAX)); i++) {
++			exfat_de_iter_get_dirty(iter, i + 2, &dentry);
++			memcpy(dentry->name_unicode, utf16_name + i * ENTRY_NAME_MAX,
++			       sizeof(dentry->name_unicode));
 +		}
+ 		hash = exfat_calc_name_hash(iter->exfat, utf16_name, ret);
+ 		exfat_de_iter_get_dirty(iter, 1, &dentry);
+ 		dentry->stream_name_len = (__u8)ret;
+ 		dentry->stream_name_hash = cpu_to_le16(hash);
++		if (num == 2 && prcode == ER_DE_DUPLICATED_NAME)
++			memcpy(uname, utf16_name, NAME_BUFFER_SIZE);
+ 		return 1;
  
- 		name += len;
- 		name_len -= len;
-diff --git a/tests/duplicated_name_casefold/exfat.img.tar.xz b/tests/duplicated_name_casefold/exfat.img.tar.xz
-new file mode 100644
-index 0000000000000000000000000000000000000000..4c8659722453d9e591f4be8cf79cf5913b8fbdf0
-GIT binary patch
-literal 3932
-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
-TgFez7&4cbYg#R-V+uHpX?a7l_
-
-literal 0
-HcmV?d00001
-
-diff --git a/tests/test_fsck.sh b/tests/test_fsck.sh
-index b911fc5221740315aee7c6edec45a1c2c7397281..18e8f56004cb6be9709a03f50f13f9817386aaa7 100755
---- a/tests/test_fsck.sh
-+++ b/tests/test_fsck.sh
-@@ -5,6 +5,7 @@ NEED_LOOPDEV=$2
- IMAGE_FILE=exfat.img
- FSCK_PROG=${FSCK1:-"fsck.exfat"}
- FSCK_PROG_2=${FSCK2:-"fsck.exfat"}
-+DUMP_PROG=${DUMP:-"dump.exfat"}
- FSCK_OPTS="-y -s"
- PASS_COUNT=0
- 
-@@ -91,6 +92,19 @@ for TESTCASE in ${TESTCASE_LIST[*]}; do
- 		cleanup
- 	fi
- 
-+	# Verify paths expected to exist after repair.
-+	if [ -f "${TESTCASE}/expected_paths" ]; then
-+		while IFS= read -r path; do
-+			if ! "$DUMP_PROG" -d "$path" "$DEV_FILE" >/dev/null; then
-+				echo "Failed to verify $path after repairing ${TESTCASE}"
-+				if [ "$NEED_LOOPDEV" ]; then
-+					losetup -d "${DEV_FILE}"
-+				fi
-+				cleanup
-+			fi
-+		done < "${TESTCASE}/expected_paths"
-+	fi
-+
- 	echo ""
- 	echo "Passed ${TESTCASE}"
- 	PASS_COUNT=$((PASS_COUNT + 1))
-diff --git a/tests/duplicated_name_casefold/expected_paths b/tests/duplicated_name_casefold/expected_paths
-new file mode 100644
-index 0000000000000000000000000000000000000000..f081d26b88b5b5c5ca33850c1d8119d8ce50e70b
---- /dev/null
-+++ b/tests/duplicated_name_casefold/expected_paths
-@@ -0,0 +1,2 @@
-+/lost+found
-+/LOST+FOUND-1/FILE0000000.CHK
+ 	}
 
 -- 
 2.34.1
