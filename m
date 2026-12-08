@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657730;
-	b=YpLj7R3L/Tx2JL1NhuMVVG/Sprxje38edMQHQrGDPmgCD3rzMcOD4BWLqn4jD9/U0k1O
-	 kzpHZgcrwACPDbP80n9REI+JdMwe/xNCBu7RPW/spm50kXnPza1SpgZ+7VvwXRKMSiDET
-	 fixEs7mWbZ7Xhi0Mq5zqveX6eiu/bj6VrMLTx2tvaPP7BHP3D86LfJ7D3jketVXJ2ED27
-	 Xg/0SUUFAfeUhWgK5LNBzYpADhAI/5DoBfJxTISDFlaHpmDjlF9C2Hg31xaGL9gARenjb
-	 kkBKFHc1k3ox3DLqioqV3fAlVnLklREd8jO3SzfCpOmxENUCzP5yLeYqLtRay3R7yvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657730;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796690210;
+	b=B30EYrKmRX18w/8hAtUOw7e57zxOzBZW2euxMdaTjwfVW8CKAGjFb0QzlQ1NvLezM09k
+	 oqWx2LIiy8nzfcUKbDmxzE49bRaxFiVeYCgKDWibcdlRwQsKpT2/H2R2hp+4gJXuaZNLu
+	 YReRIoWY9TptcL28TP+c5EAKBVMHo5HMHPLbAhEgYwjU21567Kf/2x6ZKDjB5rmFRJxAw
+	 asKWFes3YiskNx+Ltf5VygVGGSmsF+eYBtfRHicLd47DLfuPmnkgpO5/bl4XVCVY/Kp2L
+	 HD9TrF5I0VDp2lcH4wJ9ix9PfkxQV1YuxyK4FpadRBa3HN44vYwqj89B6n7Y2U5+wBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2TdZwd/4SU97XDsjcpiDbJZcFkfWjxk11C9XqZNQJUM=;
-	b=eViJb4qZ+Slp00AlVZ7Pw1dbpOsRfqbiw0Lelq14E/kA8NOw125BuPcMjGQ662kkwy2M
-	 w/8D3SGKiPe6iCIR/40uDkG/zdRb4etD55Kro5QM0iYz+PwBhzT1IRhAIPNq1mkvb36U9
-	 9AVdxiQ4pqApygBXT+DjHTDNi1TO3pNuB0e8fbqwkow8iY5iDdgivZC605WJZpp5Cq/8E
-	 GZRcqkRdDELyWbcrrydL+jtbe2Dn7Jcja7aTWndgqEJ2s0MQpDfSkKDyoB63QpKS196oD
-	 MRgpIE/RrWqGiXrgU5g0wvdmvQ4KqnBmSpqAsQgUqw5UZgTurfti4CeLL0HBHaoXRIw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+r1jcn3ClE7pLJd0t2KmjqeyNr+zn18pE41l46P6afU=;
+	b=kAmUGKtLJ3VCNMTFFVUbdWaHUPSpUya1MTtWT3KJeu2yg5fJ2CkY0SfbKfliZm8VAa+v
+	 eLLN74TNRiw0QtKmmlW48n+KdIcsdKaUkqFaZS0sDTdz+P1hW3KiXBSQT8mZjVv3TBVxP
+	 aJ9diE0UreRS/m3CgFgtpvbVmbsB9zJlGvmb5Sv4ANBVY6gzXtF0887iflm0qc7v73JFe
+	 wLSOjcQqfKbkomiPYNBxy0aonR/PhmUMSwhkiWotKSz6SAudNyXStJPCNyut7+2z9Hxwt
+	 bNBU201gZdt2S+Y9ilHV4GqRiZPo2KSXWEeKmBG1lVSMST9k0GDbqADIQW73+nV75wg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEbug8Nf;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmys1tnI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515A5606A33D
-	for <exfat@lists.linux.dev>; Mon,  7 Dec 2026 15:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 515A5606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAF1606A32F
+	for <exfat@lists.linux.dev>; Tue,  8 Dec 2026 00:36:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAF1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEbug8Nf
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b402824d07so2238112a91.1
-        for <exfat@lists.linux.dev>; Mon, 07 Dec 2026 07:35:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmys1tnI
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so12027291fa.0
+        for <exfat@lists.linux.dev>; Mon, 07 Dec 2026 16:36:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796690208; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HJ2rOH8o3lEDiXC57DZJ5xxLPuwl4w+ebMzy9pJCY32JgRMtnLJvzMIep1EIsVOwSN
+         SqPJ2FNGXnP8VWnRp5iE7/HIomcLg2AcGfYpFqGMFPWQIcOtivytE1T4aR8/jfVzuKn5
+         34nNNpg/l7bKxrVkl1u5EFQObixUwdBZMlPLNc6HUxu0hme1kZqIMx2I5s5guCI1swVC
+         MGuK7vEbsIPluhLAJ+K6P56SkQM608eOxXxGf0XAsIYr29JvXcbFF+/WSozcdFthcsEp
+         Z5L0YouMTZpDe9G/IpWcTJLiqNo+laeZuPzMDDCmBFm5sj0IAeQg/9eyC/UdB/bPnEA1
+         I8LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+r1jcn3ClE7pLJd0t2KmjqeyNr+zn18pE41l46P6afU=;
+        fh=3wkB8tmmdUoMpHd7dhzAB7tVpHfIZARLX2CfH4fxDak=;
+        b=NsNgVtPjqX8a/h4aQ+1nRzQ25aZNniFaLHlPoxVDeIIbXHofwtmAyHqG9J49gYvtxC
+         HhJAyPlSk0QvBnJxDn2IYixgBzXMI2Ndok2rNhw+Ps6Obhz2ld6uTsleQ2yQvIYIF9ef
+         cSzPRkf5JZKyAWDdNoidikxEjebGgPaWLOVOF+w32TI0xc+EIUNlZC6CP/SX6QmdZFfm
+         +yLJJNEj/u81oCH4Ya5O0Wtu7E+2vKMOqxFW2oeut7+Rgyy28GJSBdmjdP9/6aerd3yW
+         3jtrFiC8brrsl5B9DzbDFh6zuUx/Z3bv6u4F91Yv2NCO5GUsm3VwpN+aWbPVnrPZe8WT
+         cPMA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796657727; x=1797262527; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2TdZwd/4SU97XDsjcpiDbJZcFkfWjxk11C9XqZNQJUM=;
-        b=lEbug8NfvJXpM54jOGfsmh2KlUa31/l9Q/BpV8cSNnZN/1ihTw5JXJoyjdKa5c7sJ/
-         EN3nAYq3nmuSJREZPDfUJAqDIj3zp+3znGPcGe0No0961y0P4FpI3xRqFHchw4UMaB3O
-         9rFJWgTbIapn+U84ZMQmX6ocooPZxYgRpcF5gZhsVFh2JmuCHJnF8gw+3W3+gWOHbazj
-         qdHyS1Hb4J+nXLZSM1nLg57175KAJD+cm10pqLQxRhLjbV1exkNfFj7h8qcNuUK21Hs7
-         x3YtiuIYJP9H3rMEsa5/w+2KH3OQ2vZHTIVYsYWVMf9o1H43oG/nr3Z/P+UExsapa3BY
-         AkMw==
+        d=gmail.com; s=20260707; t=1796690208; x=1797295008; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+r1jcn3ClE7pLJd0t2KmjqeyNr+zn18pE41l46P6afU=;
+        b=nmys1tnIEFY9ejoPd0EKRA+5OIyHL6UdvwvpdmQ8wPATBe2B2x45IpIuFZpJHTJqcr
+         g6QlqFjUUdjh8H69wkAsUUT4e9KXk51OvT+zXmKP98Xj+5lfcPgtEY9tY3VQ80zQQogl
+         oU4L9ZG61+ph1s3VSvHYswNts7g13TsaH/U8O5KVQO6ooSp1pNCU7gTjOPOTynwbGC1+
+         doIoNWO5HXHk95fTLQ+5Au8LTYMzjR+OKoRIg7ETEhaCbi7cOvPizceMH1VDOfpZAn6P
+         z8whsbAvF+5mFUCbwhp8ToflgHrAgv9dnN/chdI/EzTbw1HPpDgXmMtiDm3yU50w0/JW
+         n7Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796657727; x=1797262527;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2TdZwd/4SU97XDsjcpiDbJZcFkfWjxk11C9XqZNQJUM=;
-        b=hUSOzGSWZFNIYwo05asMBHKo4JYAXI+tPtawYo1V9TgEANXoSQYSCugpOCENGo/w4k
-         ytZ5OjVPnrc2/tw0DBVZy4jfYE/Klf9r6Az1T6W90wQyRO8bgsFHiFHXID2M6+3DzeMI
-         DwxPSJI+P/wIwhQoUoQRnBDwYqpo2QHpnVO3b9TFq1sNoo/11pNzagYNBmBMFnUZfl0M
-         jpG4mqjsOCLbKNPDW1DH6rd2Y0fx9hIGD07ds1dFk/SSX6jK10u195xmL0chwb1LMqi4
-         v/s5JxBV0FpyjNmoX+jKrq4a20cPUY0BWbyrRcz6ucRjc5V7jenJvOW+MDNz7CrvfDjZ
-         rhCw==
-X-Forwarded-Encrypted: i=1; AL+hErHDres776x82fr5bsl8JrQKcYwAe5ZTzLbriVphi50net6RmlnM6rb0SHurpnxo2LhwSZy8VQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGYsV3qwg8LTVEeP8PEeuNxlo82evgo6WPbERqoHpiKZL1i+i+F
-	5tkPw2q86HsVJ0AEJuGC0RryFvN7Ky3L4dlyIHymS4WveOlWBP1S1syDBKBIDw==
-X-Gm-Gg: AZFdTZeWKN1/dC1m/9t9V/uheIJO5oDtjI9znw41Q0Rl30TUuCE9xoCUV7+fzNc5KJE
-	pVf4V7EJU0BT+JSwVWsmohYM4Z2nqHwlO4I3XCeQXmi5nsu5GFmMjEnEzjAk57J23O1a4VQe7mt
-	FhJvt3QZDdW9+pEooYDOMH5/6ZaaGh7tBDxpeGJvwjgH+w0y/gKkZmatWwqTibnDrhIz2o3pi+D
-	ge0RDRqqstybB4mO1bDY4CoL66BGPzzJrtIz5kkevEtDAdzrIzW6Wn+/O9VynouhXm1x/dEnAW6
-	5e6rL6UM3NmakKj5JwzsGV1C40Y8zxEGWq+OZ1PF+k3nQnnCSnrbOTGxZNpnUnlFv+K4l7xRbwd
-	artO4m59dYX6zCYiP4j7IM/pkLbcZBjWaBK7BQup0f3N0fe4tIRydmHvDaplSmJEowD+B/+5PeA
-	I+cNMpHWCUc5C5HKMJRR2AE/82ABVsUty+KJytOOgySqwZkh7/DZOZhxFxRKu5J83bSEZb/IiXp
-	A0fxbcMXmKVUb1DEuR6bsq8UcWA7kEiEwpUtg5cNZjQENX/2PodaFj5b28j9GhU2nCRIrEXWGC9
-	h5No+2HlOishEfzvsBeFXRlCRhtLIXrXn6RBMvj7lo66OxlakgTEu8jhaEOlaBJXpw==
-X-Received: by 2002:a17:90b:1a92:b0:3b3:bf8f:9cce with SMTP id 98e67ed59e1d1-3b5e067a673mr9611294a91.35.1796657727458;
-        Mon, 07 Dec 2026 07:35:27 -0800 (PST)
-Received: from localhost.localdomain ([47.100.192.162])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de12db32besm6386383b3a.34.2026.12.07.07.35.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:35:27 -0800 (PST)
-From: Yang Wen <anmuxixixi@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	dxdt@dev.snart.me
-Cc: yuezhang.mo@sony.com,
-	exfat@lists.linux.dev,
-	Yang Wen <anmuxixixi@gmail.com>
-Subject: [PATCH v4 2/2] fsck: preserve original names when renaming duplicates
-Date: Mon,  7 Dec 2026 23:34:48 +0800
-Message-Id: <20261207153448.2980208-3-anmuxixixi@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261207153448.2980208-1-anmuxixixi@gmail.com>
-References: <20261207153448.2980208-1-anmuxixixi@gmail.com>
+        d=1e100.net; s=20260707; t=1796690208; x=1797295008;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+r1jcn3ClE7pLJd0t2KmjqeyNr+zn18pE41l46P6afU=;
+        b=hcgR6ltvyK5r200cRr1+5jrGCE+Jov76SBHz5XAUV5gaTqMxnyywqQfd2mbiHreZeQ
+         rtoAHg8oaUVcWloFV44eHZ9VvrxEbcJ680AfY8MktugLO9eFlPidjOmJ1bDqKfKFD355
+         Y8RyT0vZU4k0rkssCI/RLD7IVRCSsU/5H4KckpN57nvVH4aJrJqde6ZMEYQWfn/zaOlc
+         6p8cSrcRd1/DZckIKBjFEgFRPq7ulUai4ou5/PqA4feYdiJs5ofCYApM3gPDEDlETjzi
+         HmTLgdeAvwm8jy98E5uep2+nmcUgmwxugm/Adh7zAp8ncWxzb0ejvOmYudWnJPEgAjQ2
+         2eZw==
+X-Forwarded-Encrypted: i=1; AL+hErFKatX0seUVNsECJ+GMEt/ByjxOW6zry0vc/Hg+AqHqYP4jzqCrP0GEuYkkqcHIECrrsVr0MQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGPGWFHalFqOaLQgqdfjORDHxGE4xzJTHTcE6LwgcsI4e+wW413
+	QYuXuCYHMEy1uR9dvfavKQW6egeSLiFAWS9rTs2HbgNSug4xCvm/fs0JB1+i+lqoMKxjSZzVtvG
+	MEKPPaBbG9aSz7jnup/3TvKyRy0up0xc=
+X-Gm-Gg: AZFdTZdfb52tbzi7B3oBGEV9Gh4spRYE6j+JZTGv3PotEkQTB+HLx38FAY/2lOTsRor
+	XVPAQiBQ3mAXd7mOFy8iqBoGRpQ6ThQFyJ9fAralyCg2A9m9gsm3hT7hJzzgZPO3f4H6X8u3ru0
+	x823t2Lbqc81it+fA6kRiUgZjKSD4nDgFjUEOV8I2uTO3D3CTjruXHZqcsiznyT/VN3OySn44ic
+	YogsAucdRDMZ97iG1jWoJSGNCoaySK5iuwtTpeJv6cPTstxEm8LIRyaygqegFn6dojJ7kNPSVCB
+	qPf8mbKzowmvzL0L5cEKLR3hrvj49nWa2tdEjoWEwmFVgDoGc8GKFajLo//LFygjLfn32xIlaLO
+	8NuSyTf80ue6YWdHAZpT9OFvYzCvXBnlRKLnv/OG2JXeIBZ/3smy9+6mZweMd1h7/C8L4K4XMo2
+	nq5e7/NT0CIkhcW+nlew==
+X-Received: by 2002:ac2:4e08:0:b0:5c3:4b2a:bb66 with SMTP id
+ 2adb3069b0e04-5c3861d6e26mr3024981e87.57.1796690207689; Mon, 07 Dec 2026
+ 16:36:47 -0800 (PST)
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -100,134 +105,50 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207153448.2980208-1-anmuxixixi@gmail.com> <20261207153448.2980208-2-anmuxixixi@gmail.com>
+In-Reply-To: <20261207153448.2980208-2-anmuxixixi@gmail.com>
+From: Hyunchul Lee <hyc.lee@gmail.com>
+Date: Tue, 8 Dec 2026 09:36:10 +0900
+X-Gm-Features: Aa3M54rIRqCFs0SLGCAseASqHxQ7PS-Jm6-YcC8bt_f1BoQQ_nbpZqE9jlwBToc
+Message-ID: <CANFS6bYg2J8gD7u7Jzp6SFmZA=R9AHRUESwQS7G0C4oW+0H+-w@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] fsck: detect case-insensitive duplicate filenames
+To: Yang Wen <anmuxixixi@gmail.com>
+Cc: linkinjeon@kernel.org, dxdt@dev.snart.me, yuezhang.mo@sony.com, 
+	exfat@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Automatic repair replaces duplicate file names with FILEnnnnnnn.CHK,
-losing the original name. Preserve its spelling and append a numeric
-suffix, starting at -1. Use the volume upcase table when checking whether
-a candidate name is already in use.
+2026=EB=85=84 12=EC=9B=94 8=EC=9D=BC (=ED=99=94) =EC=98=A4=EC=A0=84 12:35, =
+Yang Wen <anmuxixixi@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> exFAT file names are case-insensitive, but filter_lookup_file() compares
+> them with memcmp().  This makes fsck miss duplicate names that differ onl=
+y
+> in case.
+>
+> Keep memcmp() as the fast path and fall back to the volume upcase table.
+> When the table is unavailable, keep exact matching.
+>
+> With case-insensitive lookup, a regular file named lost+found blocks
+> creation of the LOST+FOUND recovery directory. On -EEXIST, find an
+> unused LOST+FOUND-N name, then use that directory for orphan recovery.
+> Propagate recovery errors to the main fsck path.
+>
+> In exFAT orphan-recovery tests, Windows CHKDSK created
+> FOUND.000/FILE0000.CHK when the directory name was unused. When a
+> file or directory named found.000 already existed, CHKDSK preserved
+> it and recovered the data into FOUND.001/FILE0000.CHK.
+>
+> Extend the case-insensitive duplicate-name image with a lost+found
+> file and an orphan cluster. Check that the original path and the
+> recovered file both exist after repair.
+>
+> Signed-off-by: Yang Wen <anmuxixixi@gmail.com>
 
-Shorten the name only as needed to fit the suffix in the existing file
-name entries, keeping UTF-16 surrogate pairs intact.
+This series looks good to me.
 
-Link: https://github.com/exfatprogs/exfatprogs/issues/415
-Signed-off-by: Yang Wen <anmuxixixi@gmail.com>
----
- fsck/repair.c |   74 +++++++++++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 66 insertions(+), 8 deletions(-)
+Reviewed-by: Hyuncul Lee <hyc.lee@gmail.com>
 
-diff --git a/fsck/repair.c b/fsck/repair.c
-index 169f6280fc492503335a6d8f9af561832cf6d04a..8374058cfcb2b63442e37c22eec53de6fe475336 100644
---- a/fsck/repair.c
-+++ b/fsck/repair.c
-@@ -245,6 +245,56 @@ static int generate_rename(struct exfat_de_iter *iter, __le16 *utf16_name,
- 	return err;
- }
- 
-+static int generate_duplicate_rename(struct exfat_de_iter *iter,
-+		const __le16 *name, __le16 *new_name)
-+{
-+	int name_len = exfat_utf16_len(name, EXFAT_NAME_MAX);
-+	int max_len = MIN(EXFAT_NAME_MAX,
-+			DIV_ROUND_UP(name_len, ENTRY_NAME_MAX) * ENTRY_NAME_MAX);
-+	unsigned int number;
-+	int ret;
-+
-+	if (!name_len)
-+		return -EINVAL;
-+
-+	/* Lookups must see any names repaired earlier in this directory. */
-+	ret = exfat_de_iter_flush(iter);
-+	if (ret)
-+		return ret;
-+
-+	for (number = 1; number <= INVALID_NAME_NUM_MAX; number++) {
-+		struct exfat_lookup_filter filter;
-+		char suffix[16];
-+		int suffix_len, prefix_len, new_len, i;
-+
-+		suffix_len = snprintf(suffix, sizeof(suffix), "-%u", number);
-+		/* Stay within the existing file name entries, without splitting
-+		 * a surrogate pair when shortening the name.
-+		 */
-+		prefix_len = MIN(name_len, max_len - suffix_len);
-+		if (prefix_len < name_len && prefix_len > 0 &&
-+		    (le16_to_cpu(name[prefix_len - 1]) & 0xfc00) == 0xd800)
-+			prefix_len--;
-+
-+		memcpy(new_name, name, prefix_len * sizeof(*name));
-+		for (i = 0; i < suffix_len; i++)
-+			new_name[prefix_len + i] = cpu_to_le16(suffix[i]);
-+		new_len = prefix_len + suffix_len;
-+		memset(new_name + new_len, 0,
-+		       NAME_BUFFER_SIZE - new_len * sizeof(*name));
-+
-+		ret = exfat_lookup_file_by_utf16name(iter->exfat, iter->parent,
-+						    new_name, &filter);
-+		if (ret == EOF)
-+			return new_len * sizeof(*name);
-+		if (ret)
-+			return ret;
-+		free(filter.out.dentry_set);
-+	}
-+
-+	return -ERANGE;
-+}
-+
- int exfat_repair_rename_ask(struct exfat_fsck *fsck, struct exfat_de_iter *iter,
- 		__le16 *uname, er_problem_code_t prcode, char *error_msg)
- {
-@@ -263,19 +313,23 @@ ask_again:
- 			" [2] Automatically renames filename.\n"
- 			" [3] Bypass this check(No repair)\n");
- 	if (num) {
--		__le16 utf16_name[ENTRY_NAME_MAX];
-+		__le16 utf16_name[EXFAT_NAME_MAX + 1];
- 		__u16 hash;
- 		struct exfat_dentry *dentry;
--		int ret;
-+		int ret, i;
- 
- 		switch (num) {
- 		case 1:
- 			ret = get_rename_from_user(iter, utf16_name,
--					sizeof(utf16_name));
-+					sizeof(dentry->name_unicode));
- 			break;
- 		case 2:
--			ret = generate_rename(iter, utf16_name,
--					sizeof(utf16_name));
-+			if (prcode == ER_DE_DUPLICATED_NAME)
-+				ret = generate_duplicate_rename(iter, uname,
-+								utf16_name);
-+			else
-+				ret = generate_rename(iter, utf16_name,
-+						sizeof(dentry->name_unicode));
- 			break;
- 		case 3:
- 			return -EINVAL;
-@@ -287,14 +341,18 @@ ask_again:
- 		if (ret < 0)
- 			return -EINVAL;
- 
--		exfat_de_iter_get_dirty(iter, 2, &dentry);
--
- 		ret >>= 1;
--		memcpy(dentry->name_unicode, utf16_name, ENTRY_NAME_MAX * 2);
-+		for (i = 0; i < MAX(1, DIV_ROUND_UP(ret, ENTRY_NAME_MAX)); i++) {
-+			exfat_de_iter_get_dirty(iter, i + 2, &dentry);
-+			memcpy(dentry->name_unicode, utf16_name + i * ENTRY_NAME_MAX,
-+			       sizeof(dentry->name_unicode));
-+		}
- 		hash = exfat_calc_name_hash(iter->exfat, utf16_name, ret);
- 		exfat_de_iter_get_dirty(iter, 1, &dentry);
- 		dentry->stream_name_len = (__u8)ret;
- 		dentry->stream_name_hash = cpu_to_le16(hash);
-+		if (num == 2 && prcode == ER_DE_DUPLICATED_NAME)
-+			memcpy(uname, utf16_name, NAME_BUFFER_SIZE);
- 		return 1;
- 
- 	}
-
--- 
-2.34.1
+--=20
+Thanks,
+Hyunchul
