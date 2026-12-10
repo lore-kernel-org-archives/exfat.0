@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934139;
-	b=ibz9Ddihi9UE9VtjH0kNQy8psXxlVHSfst6GN/kTjzIlc75Kn/siSdTuq0vNd8Ui823q
-	 tI1lcCfIE6YU8tZh17wu6Vco02y11/ZOmFYdxaOCh9lGnXg1lqCVhE25YOvX8lgL7GugB
-	 PT3kWsUeE5+iLwv5QKozbnXJMxPGmDHN2phtzYCMDOKNy7ANbh4jFAHvjjWQJLc6d76Cl
-	 6NgkB6Hj90Xmp9B14eZhg8RiRR2tGCodTWW17cpUwNZ0z5xlfvG5PNKRtu5xOoo7V3aJB
-	 GyYA8YZsqOgQdh1aGxV20tPxqtoLhMB/1bYN3ePUiWlaMmU8Krii0VrBoeS+3lveuQg==
+	t=1796935611;
+	b=WW7ffTO5VDUPSx0xL4nXfDcrMyg9eyRuylXUQcMD/E0UKMKeWhuM3isF4yCA4dnMh2DV
+	 R2TmJ1/zUceS28zwaDSGEDZ/1xpVjA95saY6HueBSmNNsT1ktCtx/tII8mmpBkqQWDwAu
+	 STRZMnvwzVjnqJKFvreO/6OZkQai9CrXfnZLCZBS3Coz7t3LLP0FrgKvWlTtbFr7FGpyf
+	 xTcnSypgCwYmBHE8pKxHVEJ6kKWAwbl1u9hyrBHJrw5MVXkeIJid8OOaDpfVeNEXHm98x
+	 ACfoIrv7JitR/kIHo17XVYsg1CfmyDw/aeqWzjZfhtp/r1Nv0G2aPpJ9VuGcztbs3FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935611;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=ZQX2eHpOxcRT73HLRa3d6hfQY7UO09r9R2F5M8r94D0=;
-	b=zCJNCHowgpvxpo+ndKKz+gPYuG7VV87tPL2UsMt20P9ffWa4lFN1nYVAqZ7edLys4u1I
-	 Pxbn+v9PTuvZR9UO8mj7e0xfEeAdVV593eFXCv+n32Sevf2huRkLf2S9uZ5gTdqlS7z3n
-	 zBuqlDfsuz+2UKvC0BaOqYHVeJgX6JbrErSv2JPrNl8Bw4p48b4lK1wDpFB9nPalrlrKa
-	 5FUqJbbF4bu9QqZjZ67H3rkhyQvB5DptNpVOabRxEdPOex7ZxJzFXkx7JXDy6QlZL6xLL
-	 /gmclZiN1f+diVzbLn06AoEEktIiZ3lFpAiPzGoCZen27iWLO3KUqxaBsRCONoWeSEQ==
+	bh=AaOECcparZg4aP9x4cpup5+hHDhjA7W1HGk7VleRsq0=;
+	b=bfx+z53coQ1FhYV7vLEDEtciR0Te1tukPclciR3rbJQHQ2VZSIxdbGKKsx2Tu53+hFrS
+	 PKbldNt0e5UDvINTcbqs79AYO4yfOZIyhRQT8ukHegYDi22mlxDFKT67NL0qg7zIqkapl
+	 /JBcBBnbnWwp/y3MVWvg9YdjLhLzI6ehnih0kL8yuHsBUG8F8UJ0UMM+RmB6y0mrwNGV2
+	 YatdalpEuibu1TKZ2/7H+/gL0z1EzUu0TltT+5gJ5w7Yx1euHvDQHKHsMHAMEboWzacCv
+	 CkpTk6zT11y5RlHfdUtpjLW+iAu6NxGcQjqE1EA/EmnPzgBdaTiMvIPUYXERr6ckWUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RURwS/JM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfGp6lEd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15B4606A31D;
-	Thu, 10 Dec 2026 20:22:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3299D606A327;
+	Thu, 10 Dec 2026 20:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RURwS/JM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C4C1F0092B;
-	Thu, 10 Dec 2026 20:22:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfGp6lEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FA871F0092B;
+	Thu, 10 Dec 2026 20:46:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934138;
-	bh=ZQX2eHpOxcRT73HLRa3d6hfQY7UO09r9R2F5M8r94D0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RURwS/JM/khcPdnNVAEwlZN7qj8wgLkCS6oP27Ql6Id+Yh6g6r29tJ5wAXHmU/FmF
-	 tdcSy72eNM/ncKcQsEr3jMASt2/sGxHDv+46B4S2O+YUIobMIgxd89iqbIGCVlZBsZ
-	 zsaFB/cIkJjtorF6uzPkEhOVjh9rftWiNkK0e8b46PCFwtVcxFFBWn/5/lA7HXnVbB
-	 omRZ8gSW/Mgr24KsyD2jMwUccd0jONzMmNkv6QG+B3Uuqze9Bgcl6b4b3jPqr+70p7
-	 xoPeJXHk0TGApL4yjJx4HwbJbo3Ylz7piGU/5WQ4pcnXGGcKt1rR9QSOmH7472F5SW
-	 s1Lv3NK/JSBqA==
-Message-ID: <3948a713-a66c-4b88-a748-b0062bfa05ce@kernel.org>
-Date: Thu, 10 Dec 2026 21:22:09 +0100
+	s=k20260515; t=1796935610;
+	bh=AaOECcparZg4aP9x4cpup5+hHDhjA7W1HGk7VleRsq0=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=jfGp6lEdJQMg5G9Bk7Ex7vLLj2g0Ehs27eSqbZ3XkGCSUT6YZhp7OE/2rBqaJfkw0
+	 +84KvB+wiVzVbG+jNGnITiTR+bg3z0f/sBkl2rGL04OJkGoFIeTffgGNGk+HgM4N4I
+	 WjFnJc7uRmFA3kzgQh8Ujuh0jWun6okV2LuDKT23rXSnybrTxFzGbvwFPCd28tQNfD
+	 TxV/3//mk4gRV4HjQkNvQv/2ClAeFYDh9B8XT+ADmfmF/6jGSx2zssjJojKpCZoFmk
+	 kOug7bS0lmhvpHQ+sJmYpO630f85I/6ce6V8waePSKx03eVI1bTGYV429f4fC6cqXC
+	 lspCHE8Me+8qw==
+Message-ID: <db4fb115-188a-4c7b-8603-7f9892703694@kernel.org>
+Date: Thu, 10 Dec 2026 21:46:43 +0100
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -54,6 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
  pagecache_isize_extended()
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 To: Jan Kara <jack@suse.cz>, sashiko-reviews@lists.linux.dev
 Cc: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo
  <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>,
@@ -69,7 +70,7 @@ Cc: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo
 References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
  <sashiko-outbox-258359@kernel.org>
  <cnofr2t73j2gcqvxy6xdr6kxntveor6gskrp6o3wfglmapvwd3@b4srihynhybn>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+ <3948a713-a66c-4b88-a748-b0062bfa05ce@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -115,58 +116,24 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <cnofr2t73j2gcqvxy6xdr6kxntveor6gskrp6o3wfglmapvwd3@b4srihynhybn>
+In-Reply-To: <3948a713-a66c-4b88-a748-b0062bfa05ce@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 13:40, Jan Kara wrote:
-> On Wed 09-12-26 09:13:48, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 6 potential
->> issues to consider:
->> - [High] afs: AB-BA deadlock between io_lock and folio_lock in
->>   afs_setattr_success()
+On 12/10/26 21:22, David Hildenbrand (Arm) wrote:
+> On 12/9/26 13:40, Jan Kara wrote:
+>> On Wed 09-12-26 09:13:48, sashiko-bot@kernel.org wrote:
+>>> Thank you for your contribution! Sashiko AI review found 6 potential
+>>> issues to consider:
+>>> - [High] afs: AB-BA deadlock between io_lock and folio_lock in
+>>>   afs_setattr_success()
+>>
+>> Might need addressing in AFS, didn't look much into it.
 > 
-> Might need addressing in AFS, didn't look much into it.
+> Ack, sounds independent of my patch right?
 
-Ack, sounds independent of my patch right?
-
-> 
->> - [High] mm: pagecache_isize_extended() races with mmap writes to zero
->>   large folios
-> 
-> This is preexisting and known issue. Basically the argument is that the
-> syscall extending i_size didn't finish yet and so userspace should not be
-> relying on file being fully extended (although it is true that some effects
-> of the syscall such as i_size change can be already observed through e.g.
-> statx(2)). It is a bit ugly but so far we got away with it...
-
-Thanks, ignoring ...
-
-> 
->> - [Medium] mm/truncate: signed loff_t overflow in
->>   pagecache_isize_extended()
-> 
-> Yeah, I hate how these overflows complicate the code.
-
-Ugh, let me figure this out.
-
-> 
->> - [Medium] mm: pagecache_isize_extended() locks non-straddling folios
->>   before size check
-> 
-> Nice to fix - this is basically one of the comments I had as well.
-
-Ack.
-
-> 
->> - [Low] mm: stale pagecache_isize_extended() docs in netfs_library.rst
->>   and ntfs
->> - [Low] mm/truncate: open-coded mapping_max_folio_size() in
->>   pagecache_isize_extended()
-
-
-That's the easy part :)
-
+Ugh, what a mess. I think we should just remove the call from afs. Seems pretty
+broken already.
 
 -- 
 Cheers,
