@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934055;
-	b=FSPC2ps9j1ZC7TrJ9dldhBUun9KRwGzHcCGquFDhbGtNq7b6tbnniMhjJx8Kcc4uHKuX
-	 DiwHRtBei3toomgtHbfr8xXHBjUZwC6Knpze/ejkAzeQFkbFM37oF+2mrCAMPwfKIetcc
-	 p4gPAf8WBHhr0LtFFQ+NJgGRcz2+O+e2e7u9sR486svFXCoPwsgSOYKP3/43kH0/Dfnrn
-	 HAI3vOpqscwl5mN+XssaIP1pgaluqNK3WvCNEjYznM28yQXluBnmHiO7rQT+QVjAFkSaa
-	 dQ8jroK2q3j5PqYJuRBLzF5szaIR6KCj6tgnzA6J/n65mOj2moyM1a/JNWNvKh08Hww==
+	t=1796934139;
+	b=ibz9Ddihi9UE9VtjH0kNQy8psXxlVHSfst6GN/kTjzIlc75Kn/siSdTuq0vNd8Ui823q
+	 tI1lcCfIE6YU8tZh17wu6Vco02y11/ZOmFYdxaOCh9lGnXg1lqCVhE25YOvX8lgL7GugB
+	 PT3kWsUeE5+iLwv5QKozbnXJMxPGmDHN2phtzYCMDOKNy7ANbh4jFAHvjjWQJLc6d76Cl
+	 6NgkB6Hj90Xmp9B14eZhg8RiRR2tGCodTWW17cpUwNZ0z5xlfvG5PNKRtu5xOoo7V3aJB
+	 GyYA8YZsqOgQdh1aGxV20tPxqtoLhMB/1bYN3ePUiWlaMmU8Krii0VrBoeS+3lveuQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934139;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=baarZAHaG3HBXCKHJay/q3+C7cVJxcS5EZFLCu/Puwg=;
-	b=wrT1+5ETNH0Ob4bdornIIgjeLUHBxFG4YBHc2X0KCCrGa1nc8X4xqu86ouSzOrNYr9Vb
-	 pnHWvqiBIXUy5Mf4ksUeRlJ/xbhLhb7nhEwyYPz1lWu0S+oDg1h6lzdfU1yKYzJ7TMZTg
-	 7uHr5lHncRbnMBMRjQZp1gTVD2prH8rx45aa8rU6AO8eKBwPKOKbGsXXF69xw1tmKLWeN
-	 ECdTAQKSaPhrIjW95HJpStau53lWSwxE6bbPa9oaC4NUCXd6s9Wbr92PnBobSuT9P/cSw
-	 hrv7I3qG/+A/Rg7bbv/bx6U/0FnXwiwOLD+AVadV8Nx41jgVZQ5rRNVc0cu8Rq/Rd4Q==
+	bh=ZQX2eHpOxcRT73HLRa3d6hfQY7UO09r9R2F5M8r94D0=;
+	b=zCJNCHowgpvxpo+ndKKz+gPYuG7VV87tPL2UsMt20P9ffWa4lFN1nYVAqZ7edLys4u1I
+	 Pxbn+v9PTuvZR9UO8mj7e0xfEeAdVV593eFXCv+n32Sevf2huRkLf2S9uZ5gTdqlS7z3n
+	 zBuqlDfsuz+2UKvC0BaOqYHVeJgX6JbrErSv2JPrNl8Bw4p48b4lK1wDpFB9nPalrlrKa
+	 5FUqJbbF4bu9QqZjZ67H3rkhyQvB5DptNpVOabRxEdPOex7ZxJzFXkx7JXDy6QlZL6xLL
+	 /gmclZiN1f+diVzbLn06AoEEktIiZ3lFpAiPzGoCZen27iWLO3KUqxaBsRCONoWeSEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chgFdE0t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RURwS/JM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA37606A335;
-	Thu, 10 Dec 2026 20:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15B4606A31D;
+	Thu, 10 Dec 2026 20:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chgFdE0t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3391F00A04;
-	Thu, 10 Dec 2026 20:20:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RURwS/JM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C4C1F0092B;
+	Thu, 10 Dec 2026 20:22:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934055;
-	bh=baarZAHaG3HBXCKHJay/q3+C7cVJxcS5EZFLCu/Puwg=;
+	s=k20260515; t=1796934138;
+	bh=ZQX2eHpOxcRT73HLRa3d6hfQY7UO09r9R2F5M8r94D0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=chgFdE0ti3CVV4twEPRhxokRfNvGittyct+xuywM3vst/IzjFbfCxJqwsgiXRg120
-	 ysJ2sEzjnJ/1o4Lp4wrRAw2KuoQWmlP06shR6m64Ul7bIQyAuwMBCs4NXdIcGiTxKI
-	 oramv6N5kp8gQl4Uc9sNHUjbCSmLafyXlFmLy9130O1/iZBHYzQ0Uj0Y7gljAoCHJQ
-	 39zbIzFkOHkAtq7ZqYspS2g5yrfykX9vjYAWMETUVx8CHss+AKkRNmZNzVbMrWvoTP
-	 yS1/FWtgsTTde2w31NjC9db6xh0UTyZQv+TqbOb3O9PTg3aqqErBn0zZBhws+6xbuh
-	 +Y0TA+VgpBrxA==
-Message-ID: <349b8861-4fdb-4422-8c13-c74ac3410802@kernel.org>
-Date: Thu, 10 Dec 2026 21:20:44 +0100
+	b=RURwS/JM/khcPdnNVAEwlZN7qj8wgLkCS6oP27Ql6Id+Yh6g6r29tJ5wAXHmU/FmF
+	 tdcSy72eNM/ncKcQsEr3jMASt2/sGxHDv+46B4S2O+YUIobMIgxd89iqbIGCVlZBsZ
+	 zsaFB/cIkJjtorF6uzPkEhOVjh9rftWiNkK0e8b46PCFwtVcxFFBWn/5/lA7HXnVbB
+	 omRZ8gSW/Mgr24KsyD2jMwUccd0jONzMmNkv6QG+B3Uuqze9Bgcl6b4b3jPqr+70p7
+	 xoPeJXHk0TGApL4yjJx4HwbJbo3Ylz7piGU/5WQ4pcnXGGcKt1rR9QSOmH7472F5SW
+	 s1Lv3NK/JSBqA==
+Message-ID: <3948a713-a66c-4b88-a748-b0062bfa05ce@kernel.org>
+Date: Thu, 10 Dec 2026 21:22:09 +0100
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -54,7 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
  pagecache_isize_extended()
-To: Jan Kara <jack@suse.cz>
+To: Jan Kara <jack@suse.cz>, sashiko-reviews@lists.linux.dev
 Cc: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo
  <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>,
  David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>,
@@ -64,11 +64,11 @@ Cc: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo
  Baolin Wang <baolin.wang@linux.alibaba.com>,
  Shakeel Butt <shakeel.butt@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
  Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, netfs@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, stable@vger.kernel.org,
+ Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, linux-mm@kvack.org,
  Chris Mason <mason@kernel.org>
 References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
- <hrlwfc7xb57agn4nzeu3vvfyvl645kcs24qtjhbpggb3p2hlcx@tdsybpbhiyzd>
+ <sashiko-outbox-258359@kernel.org>
+ <cnofr2t73j2gcqvxy6xdr6kxntveor6gskrp6o3wfglmapvwd3@b4srihynhybn>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -115,114 +115,59 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <hrlwfc7xb57agn4nzeu3vvfyvl645kcs24qtjhbpggb3p2hlcx@tdsybpbhiyzd>
+In-Reply-To: <cnofr2t73j2gcqvxy6xdr6kxntveor6gskrp6o3wfglmapvwd3@b4srihynhybn>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 13:30, Jan Kara wrote:
-> On Tue 08-12-26 10:13:18, David Hildenbrand (Arm) wrote:
->> When growing a file (extending i_size), pagecache_isize_extended()
->> write-protects the folio whose page the old i_size straddles, so the next
->> write access through a shared mapping will properly trigger
->> ->page_mkwrite().
->>
->> This is required for the filesystem to prepare blocks beyond the old i_size
->> before user space can write to these blocks.
->>
->> As soon as the folio is dirty, we assume that the entire folio was
->> prepared and can be mapped writable without going through
->> ->page_mkwrite().
->>
->> However, pagecache_isize_extended() was never updated to handle large
->> folios: it only looks at a single page straddling the old i_size, and does
->> nothing if the block size is at least PAGE_SIZE. With large folios, a
->> single folio can span multiple blocks beyond the old i_size, and we miss
->> these cases.
->>
->> Consequently, we can end up with writable PTEs mapping pages of a large
->> folio beyond the old i_size, without ->page_mkwrite() having prepared
->> the corresponding blocks. Stores to these pages don't trigger a fault,
->> the blocks remain holes, and writeback cleans the folio without writing
->> the data, resulting in data loss.
->>
->> Two examples where that can happen:
->>
->> (1) finish_fault() maps the whole large folio writable after
->>     ->page_mkwrite() prepared the folio only up to the i_size it
->>     observed, but i_size got extended in the meantime. See
->>     set_pte_range(). For PMD-sized folios, finish_fault() maps the
->>     folio through do_set_pmd() even before commit 19773df031bc
->>     ("mm/fault: try to map the entire file folio in finish_fault()").
->>
->> (2) change_pte_range() batches PTEs of a large folio when restoring
->>     write permissions, and can_change_shared_pte_writable() considers
->>     all of them writable if one of them is dirty; but the other PTEs
->>     might map pages beyond the old i_size that were mapped read-only
->>     after i_size got extended.
->>
->> Reproduced (1) with ext4 by racing the first write fault in such a folio
->> with a write() beyond the folio that extends the file: after fsync(), the
->> blocks beyond the old i_size remain holes, although the mapping was used
->> to write to them.
->>
->> Reproduced (2) with XFS with 4 KiB blocks: write 64 KiB to a file to
->> get a 64 KiB folio, truncate the file to 8 KiB while holding a folio
->> reference so the folio is not split, write to the first page through a
->> shared mapping, extend the file to 64 KiB, read from the sixth page, and
->> mprotect() the mapping read-only and back to writable. Writing to the
->> sixth page then does not trigger a fault, and the data is lost after
->> writeback. With CONFIG_MEM_SOFT_DIRTY the soft-dirty bits must be cleared
->> (e.g., through /proc/self/clear_refs) before mprotect(), as PTEs with
->> different soft-dirty bits are not batched.
->>
->> Let's fix it by write-protecting the folio straddling the old i_size
->> whenever it extends beyond the first block boundary after the old
->> i_size, independent of the block size.
->>
->> Use the maximum folio order of the mapping to avoid the folio lookup if
->> no folio can extend beyond the first block boundary after the old i_size.
->> In particular, using this, nothing changes for mappings that don't support
->> large folios.
->>
->> While at it, update the comments in netfs and exfat that refer to the
->> old behavior. Note that netfs_clear_stale_isize() already handles large
->> folios correctly, and exfat does not support large folios yet.
->>
->> This has low urgency, as it is harder to trigger. Still CC stable, as we
->> can lose data.
->>
->> Fixes: 6795801366da ("xfs: Support large folios")
->> Fixes: 19773df031bc ("mm/fault: try to map the entire file folio in finish_fault()")
->> Fixes: cac1db8c3aad ("mm: optimize mprotect() by PTE batching")
->> Cc: stable@vger.kernel.org
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On 12/9/26 13:40, Jan Kara wrote:
+> On Wed 09-12-26 09:13:48, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 6 potential
+>> issues to consider:
+>> - [High] afs: AB-BA deadlock between io_lock and folio_lock in
+>>   afs_setattr_success()
 > 
-> Good catch and overall this looks OK to me except for one thing:
+> Might need addressing in AFS, didn't look much into it.
+
+Ack, sounds independent of my patch right?
+
 > 
-
-Thanks!
-
->> -	folio = filemap_lock_folio(inode->i_mapping, from / PAGE_SIZE);
->> -	/* Folio not cached? Nothing to do */
->> +	/*
->> +	 * Look up the folio containing the last byte of the old i_size.
->> +	 * Nothing to do if there is no such folio.
->> +	 */
->> +	folio = filemap_lock_folio(inode->i_mapping, (from - 1) / PAGE_SIZE);
->>  	if (IS_ERR(folio))
->>  		return;
+>> - [High] mm: pagecache_isize_extended() races with mmap writes to zero
+>>   large folios
 > 
-> Why have you changed the lookup from 'from' to 'from - 1'? If the old
-> i_size happened to be rounded at the folio boundary, we really want to look
-> at folio at index from / PAGE_SIZE. 
+> This is preexisting and known issue. Basically the argument is that the
+> syscall extending i_size didn't finish yet and so userspace should not be
+> relying on file being fully extended (although it is true that some effects
+> of the syscall such as i_size change can be already observed through e.g.
+> statx(2)). It is a bit ugly but so far we got away with it...
 
-I think I managed to confuse myself after removing the other earlier checks. Let
-me thing this through ...
+Thanks, ignoring ...
 
-> Plus in this case we don't really need
-> to zero anything which I don't think your conditions now detect (previous
-> this was handled by "bail if !(rounded_from & (PAGE_SIZE - 1))".
+> 
+>> - [Medium] mm/truncate: signed loff_t overflow in
+>>   pagecache_isize_extended()
+> 
+> Yeah, I hate how these overflows complicate the code.
+
+Ugh, let me figure this out.
+
+> 
+>> - [Medium] mm: pagecache_isize_extended() locks non-straddling folios
+>>   before size check
+> 
+> Nice to fix - this is basically one of the comments I had as well.
+
+Ack.
+
+> 
+>> - [Low] mm: stale pagecache_isize_extended() docs in netfs_library.rst
+>>   and ntfs
+>> - [Low] mm/truncate: open-coded mapping_max_folio_size() in
+>>   pagecache_isize_extended()
+
+
+That's the easy part :)
+
+
 -- 
 Cheers,
 
