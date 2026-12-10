@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820865;
-	b=AhPOVLy/6lIby3Sv/42rL7FYC3aml6+rdN5yuin230n4IRvHru87wSvMxTcZJuVIlFmO
-	 GGxjD8Q0jrYlse2xNVdnc8U14w5Ggz3RLTm8BccPGzIYSdMDyasZr/XpBeSpzzyei0B32
-	 etk5peB4ZCCUo2prtyg7e3ocAZGpchh0t2iziAdpdZJj7KM+Mn6H77lJhbc5wXx2I4eLL
-	 f5JhF8AyYoxpQ6GsJ5WFQlGSbNE+nyUJRFWlfRg64fTqYT4KirvaNgqHxK0F17Im6zHch
-	 eTfn4Zsz85qo9QJMLe42M/wo/ak5E2J/5nU9B16MV4aoRiTw0IEnyJUFJ85VdEAjo2A==
+	t=1796870719;
+	b=PLdNMMfTIX9f/mz/T+NdNmpDiEUdFOPWrE2y6KWy728o2tNHTP0YtUO6sgL6Xfm7ymSz
+	 Gu0IjbNMYlDeMrxiQSiyVK4Rk7n4kwXzd5bkeDQUDegz/J9uwS41RrtODw3Ei4wCLLUWj
+	 0aZw0OS3tpSpjWf9DF9/vZIxGdBw+7bRiJbn8Za3NJEz1vVam15nNIC0dGy3UXxVvSb79
+	 c+KLAd8GZRfd2uKmXjVoG9UZLcGoYnTC66ALmSc/VJgR5lwjSGpzkMIPN3j6Bx5qxtJtc
+	 zf+7YKJZ34OA6W4Jh1VdBJJDUzuiFCpznl7zHkv3RgM6ZYzStgYMpNCMau/x1oeK6sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820865;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mQ7lIA3uCn/AI9IL6DutokkxXeXT1dhDa+39Nwznn1o=;
-	b=2F02zJEtQMdAvKqcq9nwTboycQsGO0flgBbloGHWhg2h3LNIVlk6Yfkagf1ACRNPY509
-	 vWPgbIN4v79IsB9pk6QRAY9JpGMhhlTJ7SzQoI9IjPTKxKqtA14ntI+GFYMQTZselmVNO
-	 GdHWYNr7B8VmGczO11Urob7zxfgaDhtVKXbLduL2OhHX27tmu0P08ycFI4Gz57a1KxHEk
-	 JbrVoXOrumk5wlI5UsMjLyPLyH03Aja9kRv39nM8CO4qT6EBNhTWyVep7H2ntyyOy3kHu
-	 1A+op3lbzAvDIp+dX2e5zaqbDH4k7Qzx2MxaU1lDE4SwH+Wp/wPNh+NjVHGJwTffUbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870719;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Jge8B1fLSDDlkKu2yoVqzwXHQAsPnZlsmhF2xAqr/Lg=;
+	b=fbJDUQBHHzyjmzoc64vxjN10dvnarAqDoIKQLB9dhhAY2WdISg3W7utBkgjp7ZELx32q
+	 33mGaRfwBGCZAYHTvZqPSBFJmfjz9KsUfslN4a53BcgVSm5W+9NzJwdFdKlDSxUxyBLbk
+	 aw3ACYikzQTbLFswwQy1/LOQa/2Kx4pvFURaQzHDbrw4CxhXGUwTtihriQGueHUB6P5Sk
+	 99gHt82j5qqP+z7JPo0ITtp2J03c4TJDbc/lS+Emi4CUe8T9FqnruXh4dKPVN3fl9Eq8i
+	 6s7SFfN1UDQn69BUhM81BMgry0UmhVNY9550MVaNIzLt7J7goLn8XI5nRfuSg9Jsf+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNiRjESY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YKWJ648m;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62205606A32D;
-	Wed,  9 Dec 2026 12:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7968606A325
+	for <exfat@lists.linux.dev>; Thu, 10 Dec 2026 02:45:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7968606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNiRjESY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7E51F00A04;
-	Wed,  9 Dec 2026 12:54:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796820865;
-	bh=mQ7lIA3uCn/AI9IL6DutokkxXeXT1dhDa+39Nwznn1o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NNiRjESY+fQPcu4Wqy2sghVvHCxwOdEgw12atsnsmt8FCY3KcEhQ4IEsc20jEdP2a
-	 +NUefbzqb8GKwanUxsFNf7XYLh81j17BaZtjaavDII1isi+g21rJIPGp9xiN82uEsD
-	 N4i4MJ5RZcMGLcLTkabSqOSd+le5BD4bXuL5D+xUhQQXSM/5FpQK0jCB9uw/A9qkg/
-	 m07T7H3g69rLWUb+BJafjnRocO3EFpPvoN49GOHnVQd9XkM6SM+C7ONxFZDNS+7w6c
-	 gpKm6pEFOhJ4QZe5kxCvwFqp/uAEtuSRl8pDEOy8bAsFOB1gGxyHTqsepDpxpYlgc5
-	 nDvd55pce8o7w==
-Message-ID: <sashiko-outbox-258755@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v3] iomap: don't stop zeroing for a fatal signal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christopher Lusk" <clusk@northecho.dev>, "Christian Brauner" <brauner@kernel.org>,
- =?utf-8?b?VGhlb2RvcmUgVHMnbw==?= <tytso@mit.edu>
-Cc: "Christoph Hellwig" <hch@infradead.org>, "Michal Hocko" <mhocko@suse.com>, "Andreas
- Dilger" <adilger.kernel@dilger.ca>, "Baokun Li" <libaokun@linux.alibaba.com>, "Jan
- Kara" <jack@suse.cz>, "Ojaswin Mujoo" <ojaswin@linux.ibm.com>,
- =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Zhang Yi" <yi.zhang@huawei.com>, "Carlos
- Maiolino" <cem@kernel.org>, "Andreas Gruenbacher" <agruenba@redhat.com>, "Konstantin
- Komarov" <almaz.alexandrovich@paragon-software.com>, "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul
- Lee" <hyc.lee@gmail.com>, "Sungjong Seo" <sj1557.seo@samsung.com>, "Yuezhang
- Mo" <yuezhang.mo@sony.com>, linux-ext4@vger.kernel.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
-In-Reply-To: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
-References: <20261209-b4-ext4-eintr-v3-1-9257e6d3c8ef@northecho.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YKWJ648m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=Jge8B1fLSDDlkKu2yoVqzwXHQAsPnZlsmhF2xAqr/Lg=;
+	b=YKWJ648mdgeF95ogY5yGyew0vzMzD/1rsLrLlHyKvP/KlAE14XLQ6llMI1DtAP
+	Vp9Irrw83V/LvugxHYuHxAlkjOpWHnKPeA+RIIzXsp7aZXdTcfz9G0Xf9U8ggA0+
+	O+zBhfbwRBnLYNVL2mA6xGgUD6sQ7t3E0Ji5pLI1rJmTY=
+Message-ID: <f575ee27-2075-42fe-ac58-820447625240@163.com>
+Date: Thu, 10 Dec 2026 10:45:03 +0800
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -67,104 +51,149 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 12:54:23 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] exfat: do not free clusters from vendor extensions
+To: Shawn Shao <shawnq1@163.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo
+ <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>,
+ exfat@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261128082827.3075096-1-shawnq1@163.com>
+ <CAKYAXd-n8fk7=5uYNHc12WHC6FN=h_Le=s5LCSpi_f-4M=9zkA@mail.gmail.com>
+ <179613469562.187341.7233634806172445094.1796134695.9-1-shawnq1@163.com>
+From: Chi Zhiling <chizhiling@163.com>
+In-Reply-To: <179613469562.187341.7233634806172445094.1796134695.9-1-shawnq1@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD3xy4vEhpr1C3INg--.50071S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3Gr1DCr4fCFWfXr43KFWfKrg_yoW7CFW7pF
+	ZYkw4rXrykJ3WUJws2kF4UZa45uw4kKryUGw1DWw13ua9IqF1IkryxK345ZFykuw4kWr4r
+	tF4Yga48Wan8uaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U20PhUUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC+BDxj2saEjBXZQAA33
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] iomap: unconditional IOMAP_ZERO signal skip causes
-  OOM/throttling bypass
-- [Low] iomap: Fixes trailer cites ext4 commit 68738d77ce86 instead of
-  d1908f52557b
---
+Hi Shawn,
 
-commit d2d9fdd3e4dd20ab3828fa1f3d893f9c3440e711
-Author: Christopher Lusk <clusk@northecho.dev>
+To reply to both patches you submitted at once: the format of your 
+commit messages is incorrect. I suggest you refer to other patches and 
+resubmit. The commit message should include the symptom of the problem, 
+the cause of the problem, and the fix/solution.
 
-> iomap: don't stop zeroing for a fatal signal
->
-> iomap_write_begin() returns -EINTR when a fatal signal is pending. The
-> check came with commit d1908f52557b ("fs: break out of
-> iomap_file_buffered_write on fatal signals"), so that an OOM victim
-> doing a large buffered write stops allocating page cache from the
-> memory reserves, but it also stops unsharing and zeroing.
->
-> Zeroing is usually one step of a larger operation, such as a truncate
-> or a hole punch, which may not be able to back out when the zeroing
-> fails. With buffered_iomap, ext4 zeroes the tail of the EOF block this
-> way, and a truncate-down does so after it has recorded the new size (and,
-> with a journal, added the inode to the orphan list). The -EINTR then
-> reaches ext4_setattr(), which reports it through ext4_std_error(): the
-> filesystem is marked in error and, with errors=3Dremount-ro, remounted
-> read-only. A truncate-up or a truncate to the same size can get the
-> same report.
->
-> Skip the check when zeroing. Writes and unshares keep it. A killed task
-> now goes on with a zeroing it has started: for ext4's EOF zeroing that
-> is at most one block, but some callers zero much larger ranges, and
-> balance_dirty_pages() doesn't keep a killed task throttled.
->
-> Found by LLM-driven ext4 concurrency testing.
->
-> Suggested-by: Christoph Hellwig <hch@infradead.org>
-> Fixes: 68738d77ce86 ("ext4: implement partial block zero range path using=
- iomap")
-> Signed-off-by: Christopher Lusk <clusk@northecho.dev>
+The v2 patch should be sent separately, not as a reply email.
 
-[Severity: Low]
-Should the Fixes tag cite commit d1908f52557b ("fs: break out of
-iomap_file_buffered_write on fatal signals") instead of 68738d77ce86
-("ext4: implement partial block zero range path using iomap")?
+Thanks,
 
-This patch changes iomap_write_begin() for all iomap_zero_range() and
-iomap_truncate_page() callers, whereas that commit only added an ext4
-caller.  Citing it can also confuse stable backport tracking for kernels
-without that ext4 commit that hit this via other filesystems.
 
-> diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-> index 25915c0f5e1cc..02d74e0256ea2 100644
-> --- a/fs/iomap/buffered-io.c
-> +++ b/fs/iomap/buffered-io.c
-> @@ -1045,7 +1045,14 @@ static int iomap_write_begin(struct iomap_iter *it=
-er,
->  	*foliop =3D NULL;
->  	*plen =3D 0;
-> =20
-> -	if (fatal_signal_pending(current))
-> +	/*
-> +	 * A killed task stops a write or an unshare here, so that it doesn't
-> +	 * keep allocating page cache from the memory reserves an OOM victim
-> +	 * gets. Zeroing goes on: callers such as truncate and hole punch zero
-> +	 * as one step of a larger operation, which may not be able to back
-> +	 * out at that point.
-> +	 */
-> +	if (!(iter->flags & IOMAP_ZERO) && fatal_signal_pending(current))
->  		return -EINTR;
-> =20
->  	folio =3D __iomap_get_folio(iter, write_ops, len);
+On 12/1/26 10:18 PM, Shawn Shao wrote:
+> Hello Namjae,
+> 
+> Sorry, I missed your earlier request to use my real name. This version
+> corrects the From and Signed-off-by names. The code and the reported
+> behavior are unchanged.
+> 
+> 
+> exfat_remove_entries() treats every benign secondary entry as a possible
+> cluster allocation descriptor.  TYPE_VENDOR_EXT is also classified as a
+> benign secondary, but a Vendor Extension entry does not describe an
+> allocation.  The exFAT specification requires AllocationPossible to be
+> zero for this entry type (section 7.8.2.1):
+> 
+> https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification
+> 
+> A crafted image with a Vendor Extension entry whose AllocationPossible
+> bit is set makes exfat_free_benign_secondary_clusters() interpret bytes
+> in the extension as a start cluster and size.  Removing the entry frees
+> those clusters in the allocation bitmap.  A later file allocation can
+> then reuse and overwrite clusters belonging to another file.
+> 
+> The reproducer mounts a small crafted image writable, removes the planted
+> entry, creates a replacement file, and remounts the image.  On the
+> vulnerable kernel, the replacement data overwrites the original contents
+> of /mnt/userdata.  The patch excludes only TYPE_VENDOR_EXT; other benign
+> secondary entries retain the existing cleanup behavior.
+> 
+> Validation for TYPE_VENDOR_ALLOC is separate: the malformed entry here is
+> TYPE_VENDOR_EXT, whose payload does not describe a cluster allocation.
+> 
+> This requires a privileged writable mount of a crafted exFAT image and
+> causes data corruption within that volume.  It does not demonstrate
+> memory corruption or access outside the mounted filesystem.
+> 
+> Tested source revision:
+> HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+> git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+> source version: Linux 7.4.0-rc4
+> compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0,
+>                  GNU ld 2.38
+> 
+> console output:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/74a0a85aae35462dfd5cdb8dc1ae87ad9226a32a/console-output.txt
+> kernel config:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d63b446bf570fc993d04b3ffeae979b3db4a6eec/kernel-config.txt
+> reproducer:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/0f93b4c22ac04f5674776f799e449eef097810b8/poc.c
+> patched-kernel config:
+> https://gist.githubusercontent.com/shaos26/d37a3a0fa824e655160c05e7ada5fd84/raw/d204ab19c4a8824c83293b94741f80cc0fa52b0a/patched-kernel-config.txt
+> 
+> Build the kernel at the tested revision with the attached configuration.
+> The reproducer builds its image and attaches it through /dev/loop0.  Build
+> it as a static init program and boot it from a minimal initramfs:
+> 
+>      gcc -O2 -Wall -Wextra -static -o poc poc.c
+>      mkdir -p rootfs
+>      cp poc rootfs/init
+>      chmod 0755 rootfs/init
+>      (cd rootfs && find . -print0 | cpio --null -o -H newc) |
+>          gzip -9 > initramfs.cpio.gz
+>      timeout 45 qemu-system-x86_64 -m 2G -smp 1 \
+>          -kernel <linux-tree>/arch/x86/boot/bzImage \
+>          -initrd initramfs.cpio.gz \
+>          -append 'console=ttyS0 rdinit=/init panic=-1 oops=panic quiet loglevel=4 acpi=off' \
+>          -nographic -monitor none -no-reboot
+> 
+> To run the negative control, compile with -DMODE_CONTROL=1 and use that
+> binary as /init.  On the vulnerable kernel, the trigger reports
+> RESULT TRIGGER PASS and /mnt/userdata contains OVERWRITE_PATTERN.  With
+> this patch, the trigger reports RESULT TRIGGER FAIL because the original
+> data remains intact; the negative control reports RESULT CONTROL PASS.
+> 
+> Do not interpret the fixed trigger's FAIL as a patch failure: the
+> reproducer defines PASS as observing the corruption.  The fixed-kernel
+> console log confirms that ORIGINAL_USER_DATA_0123456789AB is preserved.
+> 
+> Do not pass Vendor Extension entries to the cluster-freeing helper:
+> 
+> Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries")
+> Changes in v2:
+> - Use my full name in From and Signed-off-by.
+> 
+> Thanks,
+> Shawn Shao
+> 
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+> ---
+>   fs/exfat/dir.c | 6 +++++-
+>   1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
+> index 46514b13bebda..3633d33efd5ef 100644
+> --- a/fs/exfat/dir.c
+> +++ b/fs/exfat/dir.c
+> @@ -542,12 +542,16 @@ void exfat_remove_entries(struct inode *inode, struct exfat_entry_set_cache *es,
+>   		int order, bool free_benign)
+>   {
+>   	int i;
+> +	unsigned int type;
+>   	struct exfat_dentry *ep;
+>   
+>   	for (i = order; i < es->num_entries; i++) {
+>   		ep = exfat_get_dentry_cached(es, i);
+> +		type = exfat_get_entry_type(ep);
+>   
+> -		if (free_benign && (exfat_get_entry_type(ep) & TYPE_BENIGN_SEC))
+> +		/* Vendor extensions have no allocation fields. */
+> +		if (free_benign && type != TYPE_VENDOR_EXT &&
+> +		    (type & TYPE_BENIGN_SEC))
+>   			exfat_free_benign_secondary_clusters(inode, ep);
+>   
+>   		exfat_set_entry_type(ep, TYPE_DELETED);
 
-[Severity: High]
-Can skipping fatal_signal_pending() unconditionally for IOMAP_ZERO let an
-OOM victim drain emergency memory reserves and block OOM reaping?
-
-Callers such as ntfs3's ntfs_extend_initialized_size() (and ntfs's
-__ntfs_extend_initialized_size()) pass arbitrarily large user-controlled
-ranges of IOMAP_MAPPED extents to iomap_zero_range(), and already roll
-back cleanly on error.
-
-Once a fatal signal is pending, balance_dirty_pages() stops throttling,
-__mem_cgroup_handle_over_high() returns early for dying tasks, and an OOM
-victim gets ALLOC_OOM reserve access in __gfp_pfmemalloc_flags() for
-every folio allocated in the loop.
-
-When reached via vm_mmap_pgoff() -> ntfs_file_mmap_prepare(), the task
-also holds mmap_write_lock(mm) and inode_lock() across the whole zeroing
-range.  oom_reap_task_mm() then fails mmap_read_trylock(mm) until it
-gives up with MMF_OOM_SKIP, risking cascading OOM kills.
-
-Limiting this exemption to bounded single-block zeroing or an explicit
-caller opt-in for paths that cannot back out would avoid regressing
-large-range callers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-b4-ext4-ei=
-ntr-v3-1-9257e6d3c8ef@northecho.dev?part=3D1
