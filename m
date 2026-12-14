@@ -1,55 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228441;
-	b=eTjPKf5OfZYRsQ+xJ7T06Hq+qUyh6jStuttMTKVOiKgzZf8iie1irulYTaRZqwJJLGuz
-	 ADqpXaGaD0+7jtFCJwBe4s8ODyrjZXO600RoOWIZOwsG/KqwRU1YBG1w6Ar4HhJdys0mZ
-	 cI2xKjT1tzuYjTkVTIex7EVhOna3V1JoUeCknSOyEKaTMoMx+leAQU2fTHOq9msqCRHsh
-	 HU8Byjw1pSHQKtPIiPic+tyqJaRAjY9nGzRTBGj/0SnJuag0qsgCKSFslF8QeU6YRocHg
-	 BLQLwJAsOHSy1rq2zFeO/LcaUciV0KVBAwNgBzJuYRXiQOw8YcLDACXlEPaPnATEMMg==
+	t=1797233910;
+	b=UdlPGoz2gjiLHTWu8JmAcMenba+hJB3cJgLgq8iv9oJmyGLJHgdu/17FvhxBrmlZNFCh
+	 Xb7+g3SA7PJpV9zA8CMdx+hBPsAfIXBkxAJzYnpMzJiN3eumu8P0w8jmMVFMwqMW6t7sP
+	 3asIEIh4plbrVoCQPF3cwC2l6wjO20qxpz0+5tnChLFmbfT19u8wVHpHYQOkU7KtKDZB4
+	 7F6BzCNRmU+d06DJlw2DrPTbqBR+cyIIhZO7d1vvzgB3IXqQkDGlK3f9FbKXdnO6a1X6x
+	 bUmZ8EL9FSQwgdAUrtLBqEBluHqcWzS8ZfssKP24+NYyc4EVSsNQ5b1H6HhiVK7JUzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228441;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qoxVNeeG+M6dH2xa1VaOOcert1b4UfHBevPY1s3QEH0=;
-	b=pATXJC8OxwRT2p1qZNu4tH+MoAet7zIyXZMKWRZiKULHhZ50X/dnyvamfmAI0s64cxRO
-	 tfqWHPq760nKIhK7CHFEZw2J9B8zcjcCNd0hjYSSaC6MOtmyrpE0f7XhQHAaBcTq7CxSW
-	 eEuFPqLH2I/Ozx2AE4v4uWGnqifRwfijvEhGO5VJH70AoeNsOwiofhlZjADWo1rAsEWzh
-	 cXRypvEhwJB346P3nzrFgBMUiDxP2EAu8FUzJGrWQar+y4mzk1rjztrqjcbv1RJWyD7Sq
-	 ePqWPF9UG38w+IsKuo3onLm4mWBYf13ZzzuslLC70hxtJaZ3uJKld/s1tUnCHPfgShw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233910;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=;
+	b=em7Jh5ah8BtjTL/AnNmiEV/EM7itKiWfmO2kQXdFkCNLK32oBFo0u7NPp1eUqYZzOZVc
+	 NqG3108toOYAaW8iVoeDA51qYvMXoDTQlc4kukt8SdJsG+RlThfd6P3ZAXhwjK669MQzH
+	 e3658rAgPbIZehHOF8UUn/AtnpsLNOG5T6wdpCAW/FSnCAZ7fmuNCDqFk7Ruh0iI76Hkk
+	 HyK28/Ly/s0+v7un6JBbX1svdShZ9H2ZT1onmj3TQ8ywFobYVxsXfB7a4rqxVLDfSq7Zq
+	 7JoCLhPpufWEgfV8GEzeZPhmBhh4al9080wWU6uQZfeRA6ZMu7LuXeNam2iYhCG727g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTFgVrK+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8egGy9x;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE65606A31D
-	for <exfat@lists.linux.dev>; Mon, 14 Dec 2026 06:07:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0F3606A31D;
+	Mon, 14 Dec 2026 07:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTFgVrK+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A82351F00936;
-	Mon, 14 Dec 2026 06:07:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797228440;
-	bh=qoxVNeeG+M6dH2xa1VaOOcert1b4UfHBevPY1s3QEH0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MTFgVrK+eCyfaZd1YEfmekYoUCSsS4zrcWmxn9P63BmX16LvrJyZd2rvBD23Kufh6
-	 ZHtDIbLPRPIOBfIFJ1WlvZRGq9jkttR2mmsnBtj4NdFjmKh2Hme9x5Reiw9+qhMpKA
-	 Qle46OB7exjbkYji8H7pYPRdig4f3oD+1UI+IyisBwRFdqwCvgvMcPEZN8qtnbB29G
-	 goe8iaEdoM10YQGNy5t3E1kYFUC62jnsxazPThzs4vDgG9HR/3NjpkahqmPq8YNRRY
-	 VxiU0ORP69GemJKZSuG7ZsXG8QvjQE9j2n/16KsZS0xbUmyYpLhMeW/cpYAGByckSD
-	 EmNVUvZcDI9jg==
-Message-ID: <sashiko-outbox-267882@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] exfat: do not free clusters from vendor extensions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: shaos <shawnq1@163.com>
-Cc: exfat@lists.linux.dev
-In-Reply-To: <20261214055757.835197-1-shawnq1@163.com>
-References: <20261214055757.835197-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x8egGy9x
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=r8FzoYSnIOGjqKEz9LnXco3AxK8+/8tFsfyHiz24eNs=; b=x8egGy9x98p6+Q8FZdXenrsBYU
+	3CA46oLEkyJBSB/NH+Ua6bNxWFthH3pbrbotCjz99AkuySVKujpijx0pju3nLgFY1hB9hY8yxMKzT
+	uOUSF9L+KVfrD2AkbnGitKTuZFA7ZMZrTZYXm1WPixNRTCauEU/grUvaYcAONyOzp7MN1MmKqsVEp
+	k3ER5gJ7u1ywfEqoa7g4mEx2ItJ/jgtu6D2zmByR2ASHPyCYBuMd9Jy7Ja9nxiPT1MOJdZy9vJ3/J
+	FcvhODaAHN83YEbrnFngNKd3seDeYE7cQOWRC1Cz5C1qakv4CDpvG1Jfn6YhevL95E/oQ3zSfLEgT
+	wpe7uHvQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xd0dR-00000006WcL-2fNV;
+	Mon, 14 Dec 2026 07:38:13 +0000
+Date: Sun, 13 Dec 2026 23:38:13 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: clusk@northecho.dev
+Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>,
+	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+	gfs2@lists.linux.dev, ntfs3@lists.linux.dev, ntfs@lists.linux.dev,
+	exfat@lists.linux.dev
+Subject: Re: [PATCH RFC v4 1/3] iomap: add iomap_zero_range_killable()
+Message-ID: <ax-c5cVS47CHB1_8@infradead.org>
+References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
+ <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -59,26 +81,24 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 06:07:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-b4-ext4-eintr-v4-1-08bf52277046@northecho.dev>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-> From: Shawn Shao <shawnq1@163.com>
->=20
-> Removing a file set that contains a benign Vendor Extension entry can
-> free clusters described by bytes in the extension. A Vendor Extension
-> entry has no allocation fields; section 7.8.2.1 of the exFAT
-> specification requires its AllocationPossible flag to be zero. Treating
-> the extension as a generic benign secondary can therefore clear
-> unrelated clusters in the allocation bitmap and allow a later allocation
-> to overwrite existing file data.
->=20
-> Skip Vendor Extension entries when freeing clusters while preserving the
-> existing handling of allocation-bearing benign secondary entries.
->=20
-> Fixes: 8258ef28001a ("exfat: handle unreconized benign secondary entries")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+On Sat, Dec 12, 2026 at 08:58:03AM -0500, Christopher Lusk via B4 Relay wrote:
+> -int
+> -iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> -		iomap_iter_next_fn next,
+> -		const struct iomap_write_ops *write_ops, void *private)
+> +static int
+> +__iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+> +		iomap_iter_next_fn next, const struct iomap_write_ops *write_ops,
+> +		void *private, unsigned int flags)
 
-Sashiko has reviewed this patch and found no issues.
+Please just make this the new signture of __iomap_zero_range instead
+of adding wrappers.  And resplit the patches a bit - the initial
+patch just adds the flags argument, and then later we make the killing
+opt-in.  Also please add a WARN_ON_ONCE that checks for the allowed
+flags: initially none, then later the killable one.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214055757.8351=
-97-1-shawnq1@163.com?part=3D1
