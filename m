@@ -1,99 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797175530;
-	b=f/bAAbUkksMerRmQqOTKcSdI9QHhRYHsKX0D6ewEcVDpXZ6d4wGrjfgq4rGlD+1yfjre
-	 HlPYppnXbY5MpRlp7oxD5+R1h2jztreiYJoasyYXH1wCVirJ4dOmmA08pVUk25r1yHTNx
-	 Ea2J/kdzvp4lO8j8S020JIyrYE1AzHwoNYogqtehCiEiqR0zgZwLdKe/pDWa/qlpZE1mX
-	 s67laYs2Dwot8UbtJ+DWa5Px/QvzkNdoERI0Xp30Tt2YkgXewKfnYs+u2ScpxXQqCDkSo
-	 NcIJf0NQoxE5ru/ka4xoLjgkhLGTUsmKTRO/b+/VCAS/gS1s1W1G7ViBjrL+LziW0vQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797175530;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797216191;
+	b=0Ubdqiu+XYOh9elrGoK0AChj9Lq80e5dzJ/xiVngaqh5dE2MdCaP7MFF7/HQKMBq9SDf
+	 qu/yZHmRPFI9/e2VK66GOog4YBeg48/lSfw8X/VUC9q2GbdYly4aDya8cUh0qAPqCuSPc
+	 Ewye0hftD9aChl20zoNLgkjm8op05RPzNV8fmL6psvWNqK3eGnD8MlnQWPSpZ+X1mAT+4
+	 VtzxM+gQqKX8b/X23g+T2mkIHUg7pe3U8XfGF4ZdpFy1Fwt6LzBI+rzDrhOm6/B2S9v9M
+	 HlOuzPtpnIqmkH3ePgExBItXAEcLtPv3oNRf3J9fAVApyrEIigjK4iDEWQdExAw2WRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216191;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-	b=z5AlecZ6UFWxFU06Ci+KnIqqCIrYbDJydYdFi/7nMa8aGWnCm4d8pc69RqF6c1Prsktx
-	 vvsOEB6xgNFFji5qcX64Cl2F49Dms94oKaSk4tCeM5KTdm3KLHFCB77P7cR6tDNF61hAo
-	 xzCuX33ZgEyfeyLZ7WYg43oYDHbkeYR6OYDNv9aew//7muFOcuqTBRLHNbse9PZsJQong
-	 9NhbjzJcSqHPkj+vnaZuIvURh7fERt4edq9ATSBcyJ0yuFLvNAFavn6CnnYfMfJ6drWNY
-	 X6tvWXjoX1TeuC1HqDPfhgnlr4jEceRMGYamtbQX9kbtBU+Ir86zT7QJfYTF8+zp/FA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lXrnFwZZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RsjU1LvkI47979HwQd1eDiomNqTuV5hGb+o3MwYkk+c=;
+	b=PdSgdkck8BVrm5FlGvrHM+iXnWKHe/K1VxbVPm/tCplrJl79U1lV9lElPAB5aMWAmw3i
+	 IkLjLvMCN3UtLm8kACfSFzztt4kEG4OPpfpsrGIZKxmxffJuJ9oyO5V5k3e3HR2pOPZ2x
+	 IqHg+RYbSXIw2RHY1C7TVnX+M9u7XojypfDuxQpAwJqDuGbxDjRdJtaLQWYcfVk6BmTfn
+	 aKV7jNbNMs60fKhpX5kevxb4shyTPPyeLUim5HsuChpdr/QeS5/y7h8CS7Wss4U4eOuKM
+	 Lyw25w4FIjruomh/GXeL1CeQON1D73bsFETnY8CMXEZzjbEksDHAGFX1brPKowJVoXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bwBsz3vo;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7301606A32C
-	for <exfat@lists.linux.dev>; Sun, 13 Dec 2026 15:25:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7301606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C9FC606A31D
+	for <exfat@lists.linux.dev>; Mon, 14 Dec 2026 02:43:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C9FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lXrnFwZZ
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4e5c8b3facaso633585b6e.1
-        for <exfat@lists.linux.dev>; Sun, 13 Dec 2026 07:25:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797175528; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rnsmcMLa1OQMCvzYM40jsvcbr83ncP1/dp6c5kUHTAi2G4Urz8xZFsWMlRYL1uismx
-         OJBtHcnDdL2j0X9VzvLLEsVsxeptIZC1WITaKhWohbPf22nfa2oavnDdSXNJAFBGySnO
-         IdX6cNwzYyKvblM/iJdmqKkfSaz8QPhlBhl8zre37iDUDs+g8WXDY47OazpK9hCOKHrE
-         X/3BgXhkjXNRKZ2pbdsLx79dPvEizkY27g7otuyUXbqKe2TaIzsmEOcFHg00VejAXltD
-         tNTTaY+tnZi24hFDTSPE1YDgNpX1Tt0vav5JwlU/4Ml+3DlvcoMVjJmw0P/NPMc2AlzC
-         BInA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        fh=58Fex2CAA7VdpifiVPpp/C7xCboTgqA1/mRebHN0F5M=;
-        b=B1udolUzsG8A5cCByyJnAq7AvK0ngFef56Zk4FKjwdv/rLej6Kn5WK2Sd7iFjDayts
-         bwT/p1lNSyilEoZUYGCUbQaO0SmldygBasQmbSJ709OGGoU3VKKTzOq0+kmwdiCRePnw
-         6eazhEPM/LKjIDhRkZL25q3WGp13XSnIfxJgWyMdmoZk+BkHE3jblq6s0aS7vbO2Csnm
-         TToL35cc4lkrkGv74qEEqeB4qEtsni+5DA6FEW/oIGTbPcEb9u4nSdyqwjqGs6HGykm1
-         A66OgapB+6CbSzW4kfhZAH6EY3uCkSWqrcBrOzbv5FRSmTnRHl2YUq7mD1LwnnVLZHlR
-         lt2Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bwBsz3vo
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b413997581so1527916a91.2
+        for <exfat@lists.linux.dev>; Sun, 13 Dec 2026 18:43:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797175528; x=1797780328; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        b=lXrnFwZZzmIPSY0y/Jv7kvwBXkGfXj7tDiHBgNXw3Kfc9AJKzfLtFrycM0w2z7s5td
-         OebbAObpolwS3aDyoc/uL+fPoUDVbJ191KWJJjSxHa2maYBUzc5i9v0ZYvMpJHlcFl8/
-         EaKeG1lu8bbKwfFN89t0wKTeVr0cQpgk8lxcVS3H+0bC80vmgsTT5svwrAfHDibf7vNW
-         3UiIFg1SCzS+SxR8M7ju0UrRKPO5C1oehrKaiNZarN6iSuSq4CvzwVBUJIk+FxLcnGFI
-         yQ2/9jlQnPdPd/JAvAFVIUZfhFFJmoCZDPuSWMWRi8o81cK6m33Ac8UJnQuAIaH+VY2y
-         3TIg==
+        d=gmail.com; s=20260707; t=1797216191; x=1797820991; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RsjU1LvkI47979HwQd1eDiomNqTuV5hGb+o3MwYkk+c=;
+        b=bwBsz3voGW1SluDdn325yXHiInYKJ7iSSmmSgcsle84foP+C1nyx4Qjf1v+xzgMVet
+         hi6rai/kQUVBCbwswQHbG2fa5rNhyT0oE13DbiCK4oFtlV8Gffjh1PMzpI5mtASG+WZH
+         vMFVNu62oiVTmclHBjhDHuwn+xKPa7o4sBeaYKmHshxOyVEQtlSUtcpOqpEPPEeh4/+q
+         bT0imKEWHf3D4khMhKr6rT8xJ/EXtQPL+hDIMgy3YCngqxe3B39rS8cqI4Lkrv1JVFmP
+         kCrdgGdrxzgLZECSKDLoygBnnDLfFPIi9F/Z5zmP5t/qqpNWxRI4akAIxxglf7/x8l42
+         aKMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797175528; x=1797780328;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OzxIcHvhJJF4UGpj3UJ2ZnPuKJNwU/PR41FuNXweyZM=;
-        b=GP33ZeqwcWudmi+PBl+arD659o+v2FmpWISz67moImTOye8aexXhsNuRKeJZvLN3mJ
-         MDbXBqs8CaaU/ooC1FeKU/hFq/BpwiHxQFQ/oYagyufbeECP/kBlIvaMfCMW5rcc+a/r
-         CqI3nbMawBx1U/jJ84m20kv6lVCmxZspai9Bpn32gc/4cRF2B5N3em5Mgi1oqfegeqkE
-         S5dmcmigGcIiYx/A/npeQWZ2aZmMyV6Y45c/PczQZxI3WTQUSFJrznXex7AtbfkwQHVN
-         SPNd7AyKtk8g+AMZad/lBdeX0UjUdN2WqKExcyCSmuZys/ugmhJ3YNEe8g/6AuEa9q74
-         5LJA==
-X-Forwarded-Encrypted: i=1; AL+hErEtcDVnUNtEAfPNgSleLsavNLCVoN9YsNUjqP+k2gwPfIep+NP+OauTYNpUpJ70A5dZs0UCWg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+1VZlYa9e+1eLSlXNWao57wjSge+sj5nNNfhlV5h8P4/GWKzQe
-	mMyj91l29ImsXzTUkPLdwr3riU0lAfaA0OmtsjTZhu9QUrNVIJyLRZsbERiMyuiHVhJniP9aZP1
-	Oy5GxB4FfPGz2rODxaeN5ZJoBmZh04UrPxog7tjf+6e8=
-X-Gm-Gg: AZFdTZe5khDCpvaETtHy/Vt7X3z7yb/s4nc5pn9bnnHtiHHzdiC+ZY+IoL9Oc8HpwM1
-	d+fagcWNkAZnl1Ux9eFL/ntQBcy9iqHrSyQPlSH3QSGnVtnbEvrusGWIJxSL+bon7Nbrgl2XVdp
-	4XrjiDpHze8/32799hcJiuRJlkBuIlVPUXSx4nu67v586QOEM1yGeMmcG16NNslUKIMGF22TJwa
-	LfKrePPVwb5njL/JbiqHfOS4pBQDYQbmohwpA4lNhBzLsTP2LvFvZdirQuu0CCUy6cHvHLotxFK
-	OPRi0LbWMJvM5E+biITVsjGSOSO62qbLoYEqpDkOQ/TaHzn+98RxqBdn9o5Th+2dm0VEydWWbMc
-	F32X3Em44rv9fYJGm3JdVPO73H8o26UrDUblsxa4PP3WDapazvXzCg3G9
-X-Received: by 2002:a05:6808:1a08:b0:574:6f37:6720 with SMTP id
- 5614622812f47-57fe171554amr10698202b6e.2.1797175528572; Sun, 13 Dec 2026
- 07:25:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797216191; x=1797820991;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RsjU1LvkI47979HwQd1eDiomNqTuV5hGb+o3MwYkk+c=;
+        b=uaz9XUvWvBKaIytNIcCAl2zK8nahLX1DIvkiV0D4Izy+aMqvykSSlXHsyo+REQT3Wo
+         N4MufVx8rxlHMcHoBO8G1PhpZVVeZo20oyy7TE5VoKClBuOwSyCdfy9GoOlhnU1Bv02J
+         aLNCGFa1vxcb8yAJd5pPC9vPyIEq2brD4dCaam80tyGLQuYGpzb6Rir5NQe89FGPZaG/
+         Lg/dRossIXUBkCtT5Og8+gg4aobfHS48RSXf1v1Z40Q3aTwlyIvhgsN0CQfthZBNl5ga
+         mdL3pBxRq8Yjdq/49w2HZHSEyyu2BRIYCD/WVy3uRHl2cZ1i8tjUujE9rN30TxDKglXw
+         zN2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFnaOTVLQD0LngyMmpWZ+sWASrA4QCNqygN0tFL+gJ0BoZ/e0dVFkdIYPxDW7oejOMZZxOziw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE1RkWdxESC2MhoCkQTuG4nlGakaq63qW7setWbgo2KSrDrhSn7
+	4x37co8e1kcKj1c6Mg7RoWexNseCgzOTkY708ZyxepcjIq/YFULK1N6A
+X-Gm-Gg: AZFdTZePAIv5g/gyo1xwfptajmceEp2fowG2eIyJALVCdcFB6WS7xQy7V/hVvjJCrQh
+	CYSfluysP9+iZHgadwFjhDGPCH346OUWti+KzSCAHR512hrLakHFFC3AGQJdsfF8GAyHuscA7GH
+	uF6CUuOePdRZekx5K4RejQszDWp7jH53YgIzH/6W6z6BpxJ9OYb9BnNeqnVtaakCghHtW6fac12
+	r0PU+pGw4whQJkUMWF9C+fLGrXQxgL9mLQQEcZJW298JOO4QZydW/yhEJMG1a3xR/+SBbrYtHTC
+	mQDpZlLCHm3EorYjnzIFBJVT19UqRuH0QvUAJSUgwiFsAUkq9Ppa/vXU5AefCbCgACzq770dc3J
+	4QWT6LwfYNyENlCH8SgVFIU7titX8PdL0yizKI7OyHpymGvPgZ4gZDsNQ0p7z2zcU0J9kys4KIU
+	6gf6RI5yeepJbv1MBV7i0jqlph8tewMpc288W76DocUCwqlmzDTxa94Xa3CZjxVI/hidk7W4JDr
+	a/OUTqOvalZqusjLmwycLYCdC+IcmWelmsQJaLeSEAJj+3uQRPDTg8Gf8jhreZHlliLPrONqLMy
+	XFXUpewZwxuhOGBuZq6E46248dU7kgKzrgILhzm1zyRE1ITLoDKtfHRyI44=
+X-Received: by 2002:a17:90b:2d82:b0:3b8:b7c8:a857 with SMTP id 98e67ed59e1d1-3b8e03e330amr3895223a91.1.1797216190723;
+        Sun, 13 Dec 2026 18:43:10 -0800 (PST)
+Received: from localhost ([211.173.3.137])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b927fbd8sm9363563a91.1.2026.12.13.18.43.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 18:43:10 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:43:06 +0900
+From: hyunchul <hyc.lee@gmail.com>
+To: Yang Wen <anmuxixixi@gmail.com>
+Cc: linkinjeon@kernel.org, dxdt@dev.snart.me, yuezhang.mo@sony.com,
+	exfat@lists.linux.dev
+Subject: Re: [PATCH v4 1/2] fsck: detect case-insensitive duplicate filenames
+Message-ID: <ax9XuksV0eVwNphJ@hyunchul-PC01>
+References: <20261207153448.2980208-1-anmuxixixi@gmail.com>
+ <20261207153448.2980208-2-anmuxixixi@gmail.com>
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -103,57 +97,27 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
- <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev> <sashiko-outbox-266837@kernel.org>
-In-Reply-To: <sashiko-outbox-266837@kernel.org>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Sun, 13 Dec 2026 10:25:17 -0500
-X-Gm-Features: Aa3M54o8J2O8GprsNv5T81UR7N-KstPI2ReGpYCM969Uxjv9udVlBvNwpo52zBo
-Message-ID: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
-Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
-To: sashiko-reviews@lists.linux.dev
-Cc: Christian Brauner <brauner@kernel.org>, "Theodore Ts'o" <tytso@mit.edu>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
-	Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Jan Kara <jack@suse.cz>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, 
-	Carlos Maiolino <cem@kernel.org>, Andreas Gruenbacher <agruenba@redhat.com>, 
-	Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
-	Zhan Xusheng <zhanxusheng1024@gmail.com>, linux-ext4@vger.kernel.org, 
-	linux-xfs@vger.kernel.org, linux-mm@kvack.org, gfs2@lists.linux.dev, 
-	ntfs@lists.linux.dev, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	ntfs3@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207153448.2980208-2-anmuxixixi@gmail.com>
 
-On Sun, Dec 13, 2026, sashiko-bot wrote:
-> [Severity: High]
-> Does skipping fatal_signal_pending() here regress unaligned hole punches
-> in ntfs_fallocate() into an unkillable, arbitrarily large zeroing loop?
+Hi Yang, 
 
-Yes. I missed this caller. On a sparse ntfs3 file with 640 MiB
-allocated past the initialized size, a killed unaligned punch exits
-3-4 ms after the kill without the series and 152-160 ms after it with
-v4, having zeroed the whole range.
+I took another look at this series and found some issues.
 
-v5 will convert this call to iomap_zero_range_killable() in patch 2;
-with that change the punch exits 4-6 ms after the kill.
+>  	dset[1].dentry.stream.flags |= EXFAT_SF_CONTIGUOUS;
+> @@ -2260,7 +2287,9 @@ int main(int argc, char * const argv[])
+>  		goto out;
+>  
+>  	if (exfat_fsck.options & FSCK_OPTS_RESCUE_CLUS) {
+> -		rescue_orphan_clusters(&exfat_fsck);
+> +		ret = rescue_orphan_clusters(&exfat_fsck);
+> +		if (ret)
+> +			goto out;
 
-> [Severity: Medium]
-> Can this also make XFS realtime hole-punch zeroing unkillable across
-> nearly 2 GiB of pagecache on bigrtalloc files?
+this new early exit skips write_bitmap(). This leaves allocation bitmap
+corrections uwritten.
 
-It can, for up to two realtime extents. But xfs_free_file_space()
-zeroes after it has unmapped the full extents, so stopping there
-leaves the punch half done, like the other punch paths this series
-leaves alone.
-
-Carlos, Christoph: do you want that zeroing to stay killable?
-
-> [Severity: Low]
-> Should the Fixes tag cite d1908f52557b
-
-I'd keep 68738d77ce86. Nothing I know of hits this before ext4 started
-zeroing through iomap, and d1908f52557b would send the fix back to
-v4.10.
+--
+Thanks,
+Hyunchul Lee
