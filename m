@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263441;
-	b=aTJbt1EbVvh7PLWHG2f/R6xU8oJMoi8aL1s/q9PWljXd67u/+/PLljIhIZqecABKWFxJ
-	 UuTvnzwS+2gCSzrZCQDYmBxeS+rxzZcQSb59C87MZY9b4yybQ7AtZ5q3LSILDCso85vfm
-	 ob/Ns47d1caEJUzcTY1SrdsXXwbyEhoiXhSyImBzfNfcJreMgh0KS67FaRhMRrpMIZhGH
-	 tAidKZmKMMOrsmcGKUZQo55UgrvClIKFuBmzXllJHYiq595/oTfIAlO8NLpvilckqzHfm
-	 wAoN9qtOFaRPz0n5YhWN1Byld5yfcSzcSdf65xy2TOesYXLAwCB0bsYW4RydLqufT5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hoocosrec4mLPa1/92KSmddF1PV2+1AqiQmzRcx5k1Y=;
-	b=Q290uiO7/cI0z0Qp5hxH2vxSUBXOXHoiflcMtSh6L4nUSueLI+vdo055Nekf0Ajmsmo+
-	 7myYpW+zqJqtBT/zPbrN7GFj06exs7Q8sYlKnd5hcLBbOIGzC3QnSM+MiJliAPEzMU5XT
-	 gy/prKAuknwzVvi2xxd4nIdvTe0moqVsnHr07kdJVbY7PD36sSP+oPYldciY9XLY1S464
-	 G9YMjIUS6nUH4CANPMfXESQkg7DmAQswp/HC2WKdZqat1M7oHffGu1qqPmKln/NEi4Z5r
-	 KOzOgjRApzeGnBmZXlxO1Ifd0iQTF/o/iVr5q7yHwxgHJsSQFOCo2dZOIxdiz5vZYtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xb2T9xyN;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797300346;
+	b=wvOMKmznlK86iGyAOUQAmxhtz/e7g3ex+7pR96C90TvNtYzdcfwKnZv4gflxbmPxbM7C
+	 qUa++22QYDjniPah5d2PA5OMFypONNAJB+HapUDexAyeBlIHW/no8vFnn+LHl8qerIMFR
+	 R9ZIre43zGCZCI5WZVecDopO9AsX86PGkB1VTsCQhv4Cy0m7Q7tJcaIVW2BbBLlNqC354
+	 GSS+CmUzks+CpRRhg4jBfLStgXZYGMGx81n+2YPmH83RfsqqveBTlkehVFF6fL+zPk1Im
+	 PlNk1Ki6dQVF61O+HDSvrhe0RbIx8ic2HHzuL2y5ZxkjGLq2YYtvLDMrW46FOGyte8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300346;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
+	b=lWqdk1o6+QNX674hUo1l8O6WMMatRDKbon7NnoMiOIDsYw/SwWT3N7SzXHKiT7sY1wbo
+	 qcvgI3KSUgUCKX8OGKIvxUzhPDtu8pihuaFFk4+irxZqXxfXXvEjVZ0e5I/7bdFYA38T9
+	 wWX+FlssXqMvArDpBvEjNJUlYq7nftd+wA6w2Ws3plhpT1e/T2wvU4sVxUrnAZNjxNdvF
+	 ZaBF3NIb5wFBu8iy5Ql1UbfmqY3xyp8Zh2E4dTlFYcx3jTCfupMSHR7JM0IaFhb8iuI/g
+	 JqKuLSH3ltQoi0h+fy7+PAUBELYNVg7YfnWQnQuKe+v9WSSHrnLCYOi34sRI0It3Uag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9mWDqLD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED73E606A336;
+	Tue, 15 Dec 2026 02:05:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9mWDqLD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797300345;
+	b=AW+AmYZIEbMn+hjTo85W7khfQnOmYpPmcbeln2hTMo1Y81wvKJWwq/wKPXAtX3Qc5kmv
+	 Ips7odaR2cv+12Mh8ydSlWhKCNcLn9qmK9YJx9OqTp0DaAoGruL2kwr5boTiW6o/Aq+24
+	 KkKZVhR8yXDlLcqr8FV6Xb84Nydh8pYkAEybnRCH68VUqnbZszFEcxkI/neyRXIE9jHG0
+	 ecbMDmGbYnpC2xlsm6JsR5ihPK+zhdkYDkbe9CSBOmn+suJm5+WYu2qDq/8hzm+u3Pv/z
+	 OXkHomr8TcO8wQKKRP3yvBixz9ZhEsxIWpAc0NCZZO+DpCHcob0vtjoiCHUUGpdEMSQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797300345;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
+	b=m00xUeaOV2hK/q11UY7Jv/IePZbn5QwABg0R+t6a5IAeygOHhXKFcD9+/hXqgDX3GIUs
+	 V7Q9nQp+TWqSo5LiMQp2F6GgLPPkofjNS+HiEjlrT8BIp4/KaFoIhfVtBOR0uAoTzNWtS
+	 lxPOjo9PAKSQwVOQDN61Lbg4zODIz8Vr0R7HXTL6FDr2GEkcig6LsMy1DaL7VYHEqaBmU
+	 jRbJp0wwHg7UJbmPnkDNZIaR9VxN7ej5oeEP3wwfkSR6aNfEgXlD096zCsxcwbpWLRBh8
+	 gRQakbSm7EpbQGwN79Qp00d95wWn2YdSyKV2wM5XG7YrZoE1rpGWnPe5Mi3gI9z2Vbw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522E8606A31D
-	for <exfat@lists.linux.dev>; Mon, 14 Dec 2026 15:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xb2T9xyN
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0481b35c9so18340355ad.0
-        for <exfat@lists.linux.dev>; Mon, 14 Dec 2026 07:50:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797263441; x=1797868241; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Hoocosrec4mLPa1/92KSmddF1PV2+1AqiQmzRcx5k1Y=;
-        b=Xb2T9xyNzUXShQBg51SbzSCtlzLMSMEuikP1tWcqHQmnLtCOR/JCF1iOzRiaNybd7o
-         vJmSuoiarUcdGuhzPzBt0QmU0LdEzITDaLlw/imDoszhYH9GaQLZTkZWozJVMrNF37Vc
-         fOOtGBUa0bedRpPMC9x6tsBQDUc2mXB2jTYXx5++U6Cy/NUADF3YxE83d/xGWk7cuera
-         2HIF7ewDnk7PGCYnbeRlHNHJqmCjZqFPwe/N/E276I4qBQI2tPMoaLorwRqnpWa9yAQE
-         8WjCSCzYbJLSZX9WSdeO2zUmD0GCWBibJKKXLfm4pyO0XruIWh806HWeLjdfVCuNhlcY
-         DwmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797263441; x=1797868241;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hoocosrec4mLPa1/92KSmddF1PV2+1AqiQmzRcx5k1Y=;
-        b=vHjhTJUzmUsg84FGRo4ZT2NHNAvvgRkzLbympeSFKRNcsiyynbQYXHA0Lb92I5VR6c
-         /VGJ/lK4eurrqgY5NA7U4X+NIi/PHA9g6Fpjml5yvPDC/Gn2oK9q10DomH6hozUBfuya
-         rfMiV7wbOYvsfGaT8FPNep8N80tNdoS7y85PnlVIKtAv6tiT70Q2vFrNq3txqG0UUQ+I
-         Js1LKfN1YKe0UuCSANy/+13zsYzWv61MzbLx3j7GtHS/yAzU6sbtwEfcoYzw9fyNpS5f
-         zeiwyVbiWsYv90facG3vA2cfrxt6/arDQPLB55hoad8TlzeQhOCf02XBKYgFh7AEhRrr
-         Dk2w==
-X-Forwarded-Encrypted: i=1; AL+hErFanIVmAP9ipUjz2DvhuV09SshuBCM33oiO9OW9ckmifKG8c8usDZ1jutVs0ZKojXzUoT+bpQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFJEaXFh9oKwl2g+/dPhUnMdwvNyaeZ4tSlez/MHQ10hkiCw0fy
-	FqPrjBGxCkwbO7g4ojZzdcE76Nlz5QK8IPdw419TquNduypitHjj8BUnAPy7f+RsPc4=
-X-Gm-Gg: AZFdTZerXK6mtp66DqAEfY5g2vN8cgC7xRZR05cmnKDktXK07HAK5SoejkwCOJnPpjY
-	dFLPDZpwQjhHo/P92llNuQ4RLOv6s/qMqF0esUsQQLOyvh3JOBoJAezSXlbgXmqvzvyAazu95qC
-	5AlljLfyGhMCT0WakpJstic1PZNklZy+zTvta7NqJ5SoOT+F3Q92pceaUl+mvHBHa7VYENDXArb
-	2gBPwQtsP+/aFHbJbmM7sYCbPmLYbcdsb8YMIzMXNSvPtxRqmdkpcTcFRPEiTyzFZDeRFaeeXvy
-	bZjKF71hJLUXOzrxIza3+VD2zgpSqT57tDv4eFz0Z1yudJ0gRNV7aYyKZebySDduqB45voSf2Q3
-	t8El4jhuA5cYE5ZL43sZSXCNr+zbYpRLxKNVOXWlfNEE9bQHt61DsNearq4KoRA9EJu4Mw9Dmfc
-	AsFITDDwsV4fZ0r7AzFBq2aNLckn9h330psLPxQh/aGhicIaApLwzhRzfs7OByfY/2CZASpacgO
-	LtDUbnOlH2U74TD+ECAbOHGGWKdCS3+nWKo9ODDvtoNQ/HdnLyXKfr46GRTeb9Dy9AzK+cJo5D/
-	66wD2m7uYFFeaSDeM0UkZdNpGz+Syl75JiQEpbJkMHc=
-X-Received: by 2002:a17:903:fa6:b0:2f0:3c38:914f with SMTP id d9443c01a7336-2f49f559719mr58569515ad.45.1797263440568;
-        Mon, 14 Dec 2026 07:50:40 -0800 (PST)
-Received: from localhost.localdomain ([47.100.192.162])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3078d61sm48138295ad.26.2026.12.14.07.50.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:50:40 -0800 (PST)
-From: Yang Wen <anmuxixixi@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	dxdt@dev.snart.me
-Cc: yuezhang.mo@sony.com,
-	exfat@lists.linux.dev,
-	Yang Wen <anmuxixixi@gmail.com>
-Subject: [PATCH v5 2/2] fsck: preserve original names when renaming duplicates
-Date: Mon, 14 Dec 2026 23:49:11 +0800
-Message-Id: <20261214154911.3057253-3-anmuxixixi@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214154911.3057253-1-anmuxixixi@gmail.com>
-References: <20261214154911.3057253-1-anmuxixixi@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E8F261F01564;
+	Tue, 15 Dec 2026 02:05:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797300345;
+	bh=S5ld1j/YWIPy8faqAoA2Tv23DBjhKE52x6Lf9sTuic0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I9mWDqLD+VwSrBohkNMGEjbx4Lnj3hhsciveeR37htKKTtNYkTItvUSz5+UUB9DVo
+	 2Pu8Rg7fbfJ5X9fZh4SLK+tR5G809r6j0UhwXtEQBrPirpSfCjvSCsUPsTLkJZn8Np
+	 KBcuFWqoVNxgyYlN34xeOncfSpCbRRLNU3Z8uVJUsttob/JNra6yHHVp/00MF5N7T5
+	 8ivB8UdFAFvlQwq9bMvNGTNqdsvE2/Haj6bTgJ0DQfcwpEScrVZj4pnaSux6bGmEcW
+	 HOm8tbQEdfLkWYujrFJrINpukVnlYCIS4iFVR3w+RI2CtTxwQ57GpJUxURS7w+GGs4
+	 3xZfzAhY/U88g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7503E53EF6;
+	Tue, 15 Dec 2026 02:05:44 +0000 (UTC)
+From: Christopher Lusk via B4 Relay <devnull+clusk.northecho.dev@kernel.org>
+Date: Mon, 14 Dec 2026 21:05:41 -0500
+Subject: [PATCH RFC v5 1/4] iomap: add a flags argument to
+ iomap_zero_range()
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -100,199 +83,238 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-ext4-eintr-v5-1-8472d845919d@northecho.dev>
+References: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
+In-Reply-To: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
+To: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>, 
+ Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Christoph Hellwig <hch@infradead.org>, Michal Hocko <mhocko@suse.com>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>, 
+ Andreas Gruenbacher <agruenba@redhat.com>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ Zhan Xusheng <zhanxusheng1024@gmail.com>, Jonathan Corbet <corbet@lwn.net>, 
+ linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-doc@vger.kernel.org, gfs2@lists.linux.dev, ntfs3@lists.linux.dev, 
+ ntfs@lists.linux.dev, exfat@lists.linux.dev, 
+ Christopher Lusk <clusk@northecho.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797300343; l=6855;
+ i=clusk@northecho.dev; s=20261128; h=from:subject:message-id;
+ bh=K0xZpaZC3kdetczixbuwmH5Itf204ylsRiyaYK7ldxE=;
+ b=TITGVXQFoCZNimGcFXrwSkksWDad8b1k8iolot4HFt4MI+Oho/TGDOTeZAgOT7cQykMR+SgJb
+ 55LHzgz8PjZCi363RbPaid1Nk+LXjzmAj5QdcchHcJzfEyjfhUD8D48
+X-Developer-Key: i=clusk@northecho.dev; a=ed25519;
+ pk=ZM3GLuxrIQN40dt+s1cLwHjpuFeiMfiEYnQ/qyYhVGo=
+X-Endpoint-Received: by B4 Relay for clusk@northecho.dev/20261128 with
+ auth_id=1681
+X-Original-From: Christopher Lusk <clusk@northecho.dev>
+Reply-To: clusk@northecho.dev
+Content-Transfer-Encoding: 7bit
 
-Automatic repair replaces duplicate file names with FILEnnnnnnn.CHK,
-losing the original name. Preserve its spelling and append a numeric
-suffix, starting at -1. Use the volume upcase table when checking whether
-a candidate name is already in use.
+From: Christopher Lusk <clusk@northecho.dev>
 
-Shorten the name only as needed to fit the suffix in the existing file
-name entries, keeping UTF-16 surrogate pairs intact.
+Add a flags argument that is ORed into the iter flags. All callers pass
+0, and any other value is rejected for now.
 
-Insert the new name's CRC32 into the directory's name hash tree
-after each rename. Flush pending changes before looking up a
-possible duplicate so the lookup sees earlier renames.
+No functional change.
 
-Link: https://github.com/exfatprogs/exfatprogs/issues/415
-Signed-off-by: Yang Wen <anmuxixixi@gmail.com>
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Signed-off-by: Christopher Lusk <clusk@northecho.dev>
 ---
- fsck/fsck.c   |   26 +++++++++++++--------
- fsck/fsck.h   |    1 +
- fsck/repair.c |   71 +++++++++++++++++++++++++++++++++++++++++++++++++++------
- 3 files changed, 80 insertions(+), 18 deletions(-)
+ fs/ext4/inode.c        |  2 +-
+ fs/gfs2/bmap.c         |  2 +-
+ fs/iomap/buffered-io.c | 10 +++++++---
+ fs/ntfs/file.c         |  4 ++--
+ fs/ntfs/inode.c        |  2 +-
+ fs/ntfs/iomap.c        |  2 +-
+ fs/ntfs3/file.c        |  7 ++++---
+ fs/xfs/xfs_iomap.c     |  2 +-
+ include/linux/iomap.h  |  3 ++-
+ 9 files changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/fsck/fsck.c b/fsck/fsck.c
-index 01ae23ceea2bb966a42753da8ab8cbb7b89477bd..2b4848912cb0da69869e017448a462a7241002a4 100644
---- a/fsck/fsck.c
-+++ b/fsck/fsck.c
-@@ -713,6 +713,11 @@ static int handle_duplicated_filename(struct exfat_de_iter *iter,
- 	int ret;
- 	struct exfat_lookup_filter filter;
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 07a62d8569d3..109eebfe87d3 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -4906,7 +4906,7 @@ static int ext4_block_iomap_zero_range(struct inode *inode, loff_t from,
  
-+	/* The lookup uses a separate buffer and must see earlier renames. */
-+	ret = exfat_de_iter_flush(iter);
-+	if (ret)
-+		return ret;
-+
- 	ret = exfat_lookup_file_by_utf16name(iter->exfat, iter->parent,
- 			inode->name, &filter);
+ 	ret = iomap_zero_range(inode, from, length, did_zero,
+ 			       ext4_iomap_zero_next, &ext4_iomap_write_ops,
+-			       NULL);
++			       NULL, 0);
  	if (ret)
-@@ -745,6 +750,15 @@ static int hash_tree_compf(const void *a, const void *b)
- 	return 1;
+ 		return ret;
+ 
+diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
+index 09884f698d91..b233e6eb3745 100644
+--- a/fs/gfs2/bmap.c
++++ b/fs/gfs2/bmap.c
+@@ -1321,7 +1321,7 @@ static int gfs2_block_zero_range(struct inode *inode, loff_t from, loff_t length
+ 		return 0;
+ 	length = min(length, inode->i_size - from);
+ 	return iomap_zero_range(inode, from, length, NULL, gfs2_iomap_next,
+-			&gfs2_iomap_write_ops, NULL);
++			&gfs2_iomap_write_ops, NULL, 0);
  }
  
-+void exfat_insert_name_hash(struct exfat_de_iter *iter, uint32_t hash)
-+{
-+	if (!tsearch((void *)(uintptr_t)hash, iter->name_hash_tree,
-+		     hash_tree_compf)) {
-+		exfat_err("failed to allocate memory\n");
-+		exit(FSCK_EXIT_OPERATION_ERROR);
-+	}
-+}
-+
- static int check_name_dentry_set(struct exfat_de_iter *iter,
- 				 struct exfat_inode *inode)
+ int gfs2_clear_beyond_eof(struct inode *inode, loff_t end)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index 25915c0f5e1c..06d64417b18c 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1770,14 +1770,15 @@ EXPORT_SYMBOL_GPL(iomap_fill_dirty_folios);
+ int
+ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+ 		iomap_iter_next_fn next,
+-		const struct iomap_write_ops *write_ops, void *private)
++		const struct iomap_write_ops *write_ops, void *private,
++		unsigned int flags)
  {
-@@ -795,16 +809,8 @@ static int check_name_dentry_set(struct exfat_de_iter *iter,
+ 	struct folio_batch fbatch;
+ 	struct iomap_iter iter = {
+ 		.inode		= inode,
+ 		.pos		= pos,
+ 		.len		= len,
+-		.flags		= IOMAP_ZERO,
++		.flags		= IOMAP_ZERO | flags,
+ 		.private	= private,
+ 		.fbatch		= &fbatch,
+ 	};
+@@ -1785,6 +1786,9 @@ iomap_zero_range(struct inode *inode, loff_t pos, loff_t len, bool *did_zero,
+ 	int ret;
+ 	bool range_dirty;
  
- 	if (tfind((void *)(uintptr_t)hash_crc32, iter->name_hash_tree, hash_tree_compf))
- 		ret = handle_duplicated_filename(iter, inode);
--	else {
--		void *inserted = tsearch((void *)(uintptr_t)hash_crc32,
--					 iter->name_hash_tree, hash_tree_compf);
--
--		if (inserted == NULL) {
--			exfat_err("failed to allocate memory\n");
--			/* Returning -ENOMEM here results in incorrect behaviour :( */
--			exit(FSCK_EXIT_OPERATION_ERROR);
--		}
--	}
-+	else
-+		exfat_insert_name_hash(iter, hash_crc32);
- 
- 	return ret;
- }
-diff --git a/fsck/fsck.h b/fsck/fsck.h
-index 6e621e660d4c5b03fe580ecbdc4f11f5a94ebf1b..11a433341411cd73f679a6941c9dec329487cdbd 100644
---- a/fsck/fsck.h
-+++ b/fsck/fsck.h
-@@ -49,5 +49,6 @@ struct exfat_fsck {
- };
- 
- off_t exfat_c2o(struct exfat *exfat, unsigned int clus);
-+void exfat_insert_name_hash(struct exfat_de_iter *iter, uint32_t hash);
- 
- #endif
-diff --git a/fsck/repair.c b/fsck/repair.c
-index 169f6280fc492503335a6d8f9af561832cf6d04a..1e8543bdf53f40f7b6af8debb508f25e7ff9af3e 100644
---- a/fsck/repair.c
-+++ b/fsck/repair.c
-@@ -245,6 +245,51 @@ static int generate_rename(struct exfat_de_iter *iter, __le16 *utf16_name,
- 	return err;
- }
- 
-+static int generate_duplicate_rename(struct exfat_de_iter *iter,
-+		const __le16 *name, __le16 *new_name)
-+{
-+	int name_len = exfat_utf16_len(name, EXFAT_NAME_MAX);
-+	int max_len = MIN(EXFAT_NAME_MAX,
-+			DIV_ROUND_UP(name_len, ENTRY_NAME_MAX) * ENTRY_NAME_MAX);
-+	unsigned int number;
-+	int ret;
-+
-+	if (!name_len)
++	if (WARN_ON_ONCE(flags))
 +		return -EINVAL;
 +
-+	for (number = 1; number <= INVALID_NAME_NUM_MAX; number++) {
-+		struct exfat_lookup_filter filter;
-+		char suffix[16];
-+		int suffix_len, prefix_len, new_len, i;
-+
-+		suffix_len = snprintf(suffix, sizeof(suffix), "-%u", number);
-+		/* Stay within the existing file name entries, without splitting
-+		 * a surrogate pair when shortening the name.
-+		 */
-+		prefix_len = MIN(name_len, max_len - suffix_len);
-+		if (prefix_len < name_len && prefix_len > 0 &&
-+		    (le16_to_cpu(name[prefix_len - 1]) & 0xfc00) == 0xd800)
-+			prefix_len--;
-+
-+		memcpy(new_name, name, prefix_len * sizeof(*name));
-+		for (i = 0; i < suffix_len; i++)
-+			new_name[prefix_len + i] = cpu_to_le16(suffix[i]);
-+		new_len = prefix_len + suffix_len;
-+		memset(new_name + new_len, 0,
-+		       NAME_BUFFER_SIZE - new_len * sizeof(*name));
-+
-+		ret = exfat_lookup_file_by_utf16name(iter->exfat, iter->parent,
-+						    new_name, &filter);
-+		if (ret == EOF)
-+			return new_len * sizeof(*name);
-+		if (ret)
-+			return ret;
-+		free(filter.out.dentry_set);
-+	}
-+
-+	return -ERANGE;
-+}
-+
- int exfat_repair_rename_ask(struct exfat_fsck *fsck, struct exfat_de_iter *iter,
- 		__le16 *uname, er_problem_code_t prcode, char *error_msg)
- {
-@@ -263,19 +308,23 @@ ask_again:
- 			" [2] Automatically renames filename.\n"
- 			" [3] Bypass this check(No repair)\n");
- 	if (num) {
--		__le16 utf16_name[ENTRY_NAME_MAX];
-+		__le16 utf16_name[EXFAT_NAME_MAX + 1];
- 		__u16 hash;
- 		struct exfat_dentry *dentry;
--		int ret;
-+		int ret, i;
+ 	folio_batch_init(&fbatch);
  
- 		switch (num) {
- 		case 1:
- 			ret = get_rename_from_user(iter, utf16_name,
--					sizeof(utf16_name));
-+					sizeof(dentry->name_unicode));
- 			break;
- 		case 2:
--			ret = generate_rename(iter, utf16_name,
--					sizeof(utf16_name));
-+			if (prcode == ER_DE_DUPLICATED_NAME)
-+				ret = generate_duplicate_rename(iter, uname,
-+								utf16_name);
-+			else
-+				ret = generate_rename(iter, utf16_name,
-+						sizeof(dentry->name_unicode));
- 			break;
- 		case 3:
- 			return -EINVAL;
-@@ -287,14 +336,20 @@ ask_again:
- 		if (ret < 0)
- 			return -EINVAL;
+ 	/*
+@@ -1830,7 +1834,7 @@ iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 	if (!off)
+ 		return 0;
+ 	return iomap_zero_range(inode, pos, blocksize - off, did_zero, next,
+-			write_ops, private);
++			write_ops, private, 0);
+ }
+ EXPORT_SYMBOL_GPL(iomap_truncate_page);
  
--		exfat_de_iter_get_dirty(iter, 2, &dentry);
--
- 		ret >>= 1;
--		memcpy(dentry->name_unicode, utf16_name, ENTRY_NAME_MAX * 2);
-+		for (i = 0; i < MAX(1, DIV_ROUND_UP(ret, ENTRY_NAME_MAX)); i++) {
-+			exfat_de_iter_get_dirty(iter, i + 2, &dentry);
-+			memcpy(dentry->name_unicode, utf16_name + i * ENTRY_NAME_MAX,
-+			       sizeof(dentry->name_unicode));
-+		}
- 		hash = exfat_calc_name_hash(iter->exfat, utf16_name, ret);
- 		exfat_de_iter_get_dirty(iter, 1, &dentry);
- 		dentry->stream_name_len = (__u8)ret;
- 		dentry->stream_name_hash = cpu_to_le16(hash);
-+		memcpy(uname, utf16_name, ret * sizeof(*uname));
-+		uname[ret] = 0;
-+		exfat_insert_name_hash(iter,
-+				exfat_calc_name_hash_crc32(iter->exfat, uname, ret));
- 		return 1;
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 1861d0f07fef..7f7f4ca8ac52 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1323,7 +1323,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
+ 				   end_offset);
+ 			err = iomap_zero_range(vi, offset, to - offset,
+ 					       NULL, ntfs_seek_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err < 0)
+ 				goto out;
+ 		}
+@@ -1339,7 +1339,7 @@ static int ntfs_punch_hole(struct ntfs_inode *ni, int mode, loff_t offset,
+ 		if (from < ni->initialized_size) {
+ 			err = iomap_zero_range(vi, from, end_offset - from,
+ 					       NULL, ntfs_seek_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err < 0)
+ 				goto out;
+ 		}
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index b799e6668a69..6a12ea170280 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -2597,7 +2597,7 @@ static int __ntfs_extend_initialized_size(struct inode *vi,
+ 			err = iomap_zero_range(vi, old_init_size,
+ 					       offset - old_init_size,
+ 					       NULL, ntfs_seek_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err)
+ 				goto out;
+ 		}
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index b459d3e6e5fa..8b4941c10339 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -368,7 +368,7 @@ static int ntfs_zero_range(struct inode *inode, loff_t offset, loff_t length)
+ 				NULL,
+ 				ntfs_zero_read_iomap_next,
+ 				&ntfs_zero_iomap_folio_ops,
+-				NULL);
++				NULL, 0);
+ }
  
+ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_t offset,
+diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+index 6c84a3e1c7fe..91c7ebd40378 100644
+--- a/fs/ntfs3/file.c
++++ b/fs/ntfs3/file.c
+@@ -319,7 +319,8 @@ static int ntfs_extend_initialized_size(struct file *file,
  	}
+ 
+ 	err = iomap_zero_range(inode, valid, new_valid - valid, NULL,
+-			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL);
++			       ntfs_iomap_next, &ntfs_iomap_folio_ops, NULL,
++			       0);
+ 	if (err) {
+ 		ni->i_valid = valid;
+ 		ntfs_inode_warn(inode,
+@@ -559,7 +560,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
+ 		if (tmp > from) {
+ 			err = iomap_zero_range(inode, from, tmp - from, NULL,
+ 					       ntfs_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err)
+ 				goto out;
+ 		}
+@@ -577,7 +578,7 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
+ 		if (vbo < end_a && end_a < end) {
+ 			err = iomap_zero_range(inode, end_a, end - end_a, NULL,
+ 					       ntfs_iomap_next,
+-					       &ntfs_iomap_folio_ops, NULL);
++					       &ntfs_iomap_folio_ops, NULL, 0);
+ 			if (err)
+ 				goto out;
+ 		}
+diff --git a/fs/xfs/xfs_iomap.c b/fs/xfs/xfs_iomap.c
+index 50eae7ff6145..5e334cb6df18 100644
+--- a/fs/xfs/xfs_iomap.c
++++ b/fs/xfs/xfs_iomap.c
+@@ -2392,7 +2392,7 @@ xfs_zero_range(
+ 				      xfs_dax_write_iomap_next);
+ 	return iomap_zero_range(inode, pos, len, did_zero,
+ 			xfs_buffered_write_iomap_next, &xfs_iomap_write_ops,
+-			ac);
++			ac, 0);
+ }
+ 
+ int
+diff --git a/include/linux/iomap.h b/include/linux/iomap.h
+index 78a1b7603a4f..6d1146890911 100644
+--- a/include/linux/iomap.h
++++ b/include/linux/iomap.h
+@@ -453,7 +453,8 @@ unsigned int iomap_fill_dirty_folios(struct iomap_iter *iter, loff_t *start,
+ 		loff_t end, unsigned int *iomap_flags);
+ int iomap_zero_range(struct inode *inode, loff_t pos, loff_t len,
+ 		bool *did_zero, iomap_iter_next_fn next,
+-		const struct iomap_write_ops *write_ops, void *private);
++		const struct iomap_write_ops *write_ops, void *private,
++		unsigned int flags);
+ int iomap_truncate_page(struct inode *inode, loff_t pos, bool *did_zero,
+ 		iomap_iter_next_fn next,
+ 		const struct iomap_write_ops *write_ops, void *private);
 
 -- 
-2.34.1
+2.56.1
+
+
