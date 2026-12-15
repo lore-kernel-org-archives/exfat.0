@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301042;
-	b=TTEM4h46or4S9C/b47uURJIp8aGDOnS/EMv/LWSNht7cmeS/2/3RCWGeE2L+LNfCER+i
-	 lMKGVImwWyTa8f10xmaP5WmAt8tfBms1aVEEvPmYnqrmRRY4clDv5pguWq4/rZharlVC2
-	 bQQMjfbrnylmntHcNmfZQk8A+AolcatTswZRHEMWgOQbPQAOGu5DWanDGGjo3A/Oxk+r/
-	 sDSZdcjUy3OSUQoswDIylNO2Qz58MxS26Aa5U/+fYiy3TSMkB3SMDm5GjDD3Kr4Pv6DSz
-	 YMig0RGzEW44vkP5YgEWeShacbgRF6YO6hZpm4rKkGhFbYZ2o31NAQlXSJJnPja+rvg==
+	t=1797324464;
+	b=CC6IzZtEVUmZp9unNF3uWHIfYRpepUtRv8UJ38vwbF1OQ/9bgX6CguVza6PAHQHu75QY
+	 JbcRC58IEP1/J0zmEUrcAg63q5xUC/uQ8sliTtWITrM8Uapjlbe2k1F+sg+e5tucv5ecP
+	 sz4c0EzUgb3fa8rOm2kTWmk+Z2Wq/0mRmp+dNh5MFzvDfWfis7o5nlLZjtXAyroy9ZT6H
+	 SE0lJL0T9LUwMgvaesXHvhUoN5W28ikoxpuua7kCVkezSoxQ6MAOw2q7PFzOyuCFAonZi
+	 FCPPLvoHcml9ttlbW/A2rHydAoWPwNxxadEW8dgsgLawx6190sbcMj/PJxRE3fmDBSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301042;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KxcxeOWEaqOsuCFfqJNBf7eSEp5AzvUslofs8kKllZA=;
-	b=JinOswCoz+h5VeHw+9Tl7Ir/3FSTgOvme+SzzniAsf6M7YTRm4sJS5zQfj+jNOMjydzl
-	 F6+sNLE0/u8cGUZYLYLSlVQDcyP28E96LTSRGqiEw0nJ6+gaj2/FbeethYQucD93MaJui
-	 uO7M4qdiy2H+CwoDbHTkyvL6/j0nXzipeK+AH8HS1KkICdEFHwtdwL/mBT0038QFNYYxR
-	 ofUMMYHMDJBlPQO7OsA26yKroVTFK9pafmi7M/vbsS3FiK47BpL4lcUrHAm57nTAMmVqK
-	 e3XB/ewdIIczTihvndaczYsvofcHFmFNiuqTxx9Ih9UtdFJN1vIu66FINDNiVxc9vYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324464;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=yVeLGUKaoXSrUNym0rhmVl5jq+MyLBLBzO1BsHvANRd7M1yww6lu40YfliKKGY9oqApZ
+	 WN9n45CpdzruO7eWEUuDQ7Q3OZtbxjlWknCBogeDOOfFcERsqL5w/AATetwfRqQy4dp8m
+	 ubbI2p1J5A1Zb6ZOrnTausTW/r/fT5PhSnRHYAT5K3xoSCao16mUV35mMASuQw7MGWZ6Z
+	 fhlmh0fT+MmzYbdOm/EF++zHiqqd12Ef/2FzNiyeSq3l12mBmgTz6DICvrSM1u1C8Nd3d
+	 XgYithqTa5S4AsVg0oNfK5omXDDoSbNfO1L+I3yb1O0AgRklvv+JIohBYTFrpfHX5rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HN4Ecacf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vk6Ikykv;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F17AE606A31D;
-	Tue, 15 Dec 2026 02:17:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15368606A31D;
+	Tue, 15 Dec 2026 08:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15368606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HN4Ecacf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4421E1F00936;
-	Tue, 15 Dec 2026 02:17:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797301041;
-	bh=KxcxeOWEaqOsuCFfqJNBf7eSEp5AzvUslofs8kKllZA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HN4Ecacf20dDp/c5PkqqBxUfvWAxSlbBmekmWaIE/xbsAeJ5nA46r7i1KT0+14hW2
-	 8ezIZHQJDe0bTHb2Su7Hv+lIHMQeKbKHtucxvzF6R5tt2RDW+j9KF1rB+8fyCtw2HF
-	 gedA1XhJs4gT7kAkui4m5TeGv0+jgtVCuFD+LrjgcTwcVCuizkE+98KQF+MufepraW
-	 urhrltZB1cDrkcmrXbLosFX4K3kXqI0kAWFD31lD4hv2PP4jYmP8Jp2T3MB5cI+8yc
-	 3SL7kkPH+n3uUxGW5QfndarfVQ/w4oDtkNK1Tm1O+tiX/K5Yl3faVTtXQZz+sP16XS
-	 /MLhr4jYq4cHg==
-Message-ID: <sashiko-outbox-269820@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v5 0/4] iomap: don't stop zeroing for a fatal signal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christopher Lusk" <clusk@northecho.dev>
-Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, ntfs@lists.linux.dev, exfat@lists.linux.dev, tytso@mit.edu
-In-Reply-To: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vk6Ikykv
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=vk6Ikykv1uCk3BhXuYoNrngCFR
+	OOlfNsC3iBbAbnxy7aqjzeopKH25Et2siOpMyUTzyhD54ykm/a40aGPI1F8S377a6H/QtoCqv02Mm
+	lyCpgu5obSz4tnU0HlPTVoFWTnleYFe6pFH20HmfsgRoQsPgB2nWQKVyGXu1FZ7oE3s2l1RPJid/U
+	zNSG7kf8G50IUB9qXKrhLBUKwoe1RTaokJTAIR6gdI+hIXCEhYTvwfxa6WUAI0109OriwkxQVdz7P
+	NJAxx11fH0KkBeZEc/zJt4nNecZfP4rsmH2wKsp6yDYJu+Qetxvyo4Kyatxai+Q21NByBvOZFHk5s
+	tnKVrScA==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdOC9-00000009wbF-0cBt;
+	Tue, 15 Dec 2026 08:47:37 +0000
+Date: Tue, 15 Dec 2026 00:47:37 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: clusk@northecho.dev
+Cc: Christian Brauner <brauner@kernel.org>, Theodore Ts'o <tytso@mit.edu>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
+	Andreas Gruenbacher <agruenba@redhat.com>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>, linux-ext4@vger.kernel.org,
+	linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org, gfs2@lists.linux.dev,
+	ntfs3@lists.linux.dev, ntfs@lists.linux.dev, exfat@lists.linux.dev
+Subject: Re: [PATCH RFC v5 1/4] iomap: add a flags argument to
+ iomap_zero_range()
+Message-ID: <ayD-qbt_E3SO9ejv@infradead.org>
 References: <20261214-b4-ext4-eintr-v5-0-8472d845919d@northecho.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261214-b4-ext4-eintr-v5-1-8472d845919d@northecho.dev>
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -59,10 +82,12 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 02:17:20 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-b4-ext4-eintr-v5-1-8472d845919d@northecho.dev>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-Sashiko has reviewed this 4-patch series and found no issues.
+Looks good:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-ext4-ei=
-ntr-v5-0-8472d845919d@northecho.dev
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+
