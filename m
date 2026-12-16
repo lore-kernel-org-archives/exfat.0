@@ -1,95 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386440;
-	b=V8O0fQicPxyruHxPirz/AGuxOX04c8nQ9P2s7JxFSBeadKsoesZ/LdFVVvfR48JdleVE
-	 SNjuddP8qATe0fEHmP3/dWy4IwFMdikjyb6XJZtVoKx6MDrmr7VhNQKQ/fBX1d0aqL5q7
-	 8hjsKlOwix3fWPtOA8mX/eGRLR25byhOQbvAZbykYhrMXTqo/1idzevR3m9n4z8SJ2iFW
-	 6noqFvSUi0DCHNV8f1LocRUyQM8njnC6nWyXNhjgV3yQ2FLtstTQJN/WWytvl5LBRdNMu
-	 2ct1SNkfMmCoNnmEdPFUnraL7o+bUxClLUXUwUTs8Lvu99wkaIn8SnxJ1bFpUMWTBTg==
+	t=1797454206;
+	b=v+ltlI+HI/329eTn3K0HTU37QE6tsOh4FEM7GIVNFz7cwuvLM5bM/obFaHT1DLKIMPtO
+	 HgBp1q3kqY6cLfZRdkK9vmBCcz6697ziNpaRCxr4zS6COqVM5fSQCLJ51iN6gQpHl7b6x
+	 elyWQnY99KqbT60CzxdqM9VlqNSvvRUXOWN/ML5Qs0OZ/NKV9bLVVMd7CmoN+Ro7fDOcs
+	 npSkEqSp6270WItualoTlSg0Q7dQp3OTQ62sMOGIKg4jVBEjaL5WoSJz60Gk0QbqvQ5T6
+	 VRp9TpQdrfAEqU06WHFUEJSxU7jd0+3PAqg1Q4ofWDtCOba0lX3z+cOsXLOILcQyBDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386440;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=lqPbPB4GV6obKRrPufcsoOOcN4s8lDDpIcXcpTibmxI=;
-	b=s96lKbb2yJDIktZOOuKiCUkr437Z8u9y0PeNI1zbZsIMfT6Dy3S4L2VIvDTTSAewHEce
-	 aV+7TusaxjiZ1TcRTVKToa0oImFLgTtTx91FBQuEm/nt379yy5WKB/KGa1yVvuRYQSYsQ
-	 WODY2xv/jwy6ZjcYvEOm1Do2fTxOAWKyUmeBIoWa9Tq5fPFaqTQ3WHjqXWZXLHZYGR8I8
-	 xOEGCidiCRcRFNbPzWhfV53sLX+PR3ed3GM3H6q5uLEQvrxIJS/yj0An1rl7r8SfKdDm4
-	 5dntCEC2ksplcTClzwGMTYfWtedMhwE5abW2BNNp38chB9q/LvcEAmkWNGlX/HeEjkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454206;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aD7H12JSWhpfgcbTIlERbkM+RPbiR3e8Hl1BPpE19og=;
+	b=mOnAY/hseOWRuIEtFtPVZxxZ5ZXFED6uFtqjOCaD+rmgfA2lwYLJlA+TP1ZhmvebhpFB
+	 SFMoT5oOjeKU6hv9jJ+J9cN9OE4HUrZGbloNa+kGqbqk8+TW/spDek436aayW+Kaw9mpN
+	 1lU2/b7NrRhaecngjhhKQJ/n1y9TvYezmGeVZgtHGr6WksSshpd2BXcHg7GE7/pMzo2r9
+	 IoT+pTKWqgDLfvvZsy223UGq+q4V0YpgXLqviwgpp7rM8ZsN2cDhZd+SDDbyn53g3zXao
+	 aoj/86axBQBRk30MHpWsP8VacGjTYKiQuNHSib4dyBVC6PMxnIr+SLUa9vV6VkL3Lzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iU8DRMX4;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9x3DOuX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B336E606A31F
-	for <exfat@lists.linux.dev>; Wed, 16 Dec 2026 02:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B336E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC724606A33A
+	for <exfat@lists.linux.dev>; Wed, 16 Dec 2026 20:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iU8DRMX4
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso926746a12.0
-        for <exfat@lists.linux.dev>; Tue, 15 Dec 2026 18:00:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797386439; x=1797991239; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lqPbPB4GV6obKRrPufcsoOOcN4s8lDDpIcXcpTibmxI=;
-        b=iU8DRMX40Keg5QPfSFzPEntQViCyuGfMIAUbRuPaZg7UURSLxieYAO7IbV1Lm7kJ1R
-         q+4E5J9S5C9AI68MjFQTtZNNRuWYJ8R2ZrcmejaSfPi/0Pw4rL7jDnwI9PJ0UFUQQpIW
-         MXhglaTOue/2lHhF/HOBfTDKyQ9kZsSER73fySYymgrWui3ngfgj5hIXCl5ZCmu0MFxh
-         8PVxVKNfAIs7DJkj5wqm247ciyBkHq92fep5T5BOyNrbIgk4FyrQL7Z0Afm31//ILJAK
-         ytiQfah227YTNy6n4ROEZ5/i9DY2UvPPHNqviYKQ5t82SOwtNS5nG6soB+8Koh+nsunC
-         eMOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386439; x=1797991239;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lqPbPB4GV6obKRrPufcsoOOcN4s8lDDpIcXcpTibmxI=;
-        b=rP/hFKYw/GN4jcH9nKTkXyR/3Pdh+MIr8e1Bf7RzUemPJgP/dm/CC3FjX1fqzfyZBi
-         kI4+6NGIRGqDkk9HIXdv8mjVxTk5bimPeaOeE/78vQQ2zSHgSD6lttKwmTARPvADajvn
-         slO6AdFwkxA2kINKkdbwAMzudXKWkkuxjBfO+/O8jbSEfkrBei9T2TdbQAeI0YeYz28K
-         GU2lgi4YY001tR2kTrHzZKtrqC8bW6kGk7vOK7ZdBSBWDg+FbG1COpN3++VRJnnmvtRJ
-         wsnGKi4U+g+XjYYZ9vNkl0v97F2en6MsrazmdjnadxO6C3CHhiL5QuUGvPPL5zE5+QbN
-         p7KQ==
-X-Forwarded-Encrypted: i=1; AL+hErF7OdsSejjmx/0rorqq5+ZNDzc8WVmIpSYd48heNHQG35LTFpyNqCbkvJeW14p1DSFIuUbSVw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGJR6oXYO1TXk44VeQ33cGrcaC+o9YV+YjlGRjtmirmPYJCy/2q
-	iHkhiJVDCO0OXpqPbFiQ7P9ytZH41uhJWTGLIUI6ygolOSdpsRwMesYd
-X-Gm-Gg: AZFdTZejchES2IIlfBMQxoSQWlFdazWZvogE46nZd0OpUArhjrKf1B8PfyqKx94220j
-	1qRu2uGcacXIOtHVawBKCX6L0F8+O0AMPzcJI5fVKyG7ki5IPAueNhZtgR4Gzmf86kgCdNlReXX
-	ZG3lp1l8I6ZhW4ZczlObz7J+xNyrAdzaHzC4girw7yRo/AO0PdpQTXVeminRtFy+8dJMa2mXdxT
-	ee8z21px0TcU8uBMSrjFOyRg7Ac0/D/t4ZB5hmFjxmwo9iNPea6f5pyUmuK40Z2u7MFvs/0wr7Z
-	zdhVGApAyNO3CCd+X1Q0sZMA/SstngSEOHNWwsshKaVYyX0CVyOifMzh8NrqTS8j9CWlWeYmKY7
-	JkFSWLsgd9KXtgxlRu3GsP6yBegdlaYdLpxrPu9AFY/quVS4bqTyBDzoj1iVwmfDgV88wWmufkj
-	0RYZtP1piuJrK4aFwMIZYYDsZftlqP4Iz34hAh81jiTm2kv9VTfpKkgg+mde3QJ59dlIYPzGEC/
-	iRsnmWmBG6c3EusjXCCubNWiW33GRI8HgQ87B4syQmzD6yT4z9MMRyX2g+5B2dKHNXwX4FqM1Vq
-	zti8ZW8L6WQrBUhljhn2C6G7mNcPqHWIPdbtJFVr3cJ0MNNEu4o0H2eujZDsAkG8LihkKhxVWG3
-	IGSbh
-X-Received: by 2002:a17:903:19e7:b0:2f1:7129:3222 with SMTP id d9443c01a7336-2f52129fc8emr6584235ad.62.1797386438825;
-        Tue, 15 Dec 2026 18:00:38 -0800 (PST)
-Received: from localhost ([211.173.3.137])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f525716aa9sm2299035ad.40.2026.12.15.18.00.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:00:38 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:00:32 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Yang Wen <anmuxixixi@gmail.com>
-Cc: linkinjeon@kernel.org, dxdt@dev.snart.me, yuezhang.mo@sony.com,
-	exfat@lists.linux.dev
-Subject: Re: [PATCH v5 2/2] fsck: preserve original names when renaming
- duplicates
-Message-ID: <ayHwwDmqOLm2Xuno@hyunchul-PC01>
-References: <20261214154911.3057253-1-anmuxixixi@gmail.com>
- <20261214154911.3057253-3-anmuxixixi@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9x3DOuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551DF1F00936;
+	Wed, 16 Dec 2026 20:50:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797454206;
+	bh=aD7H12JSWhpfgcbTIlERbkM+RPbiR3e8Hl1BPpE19og=;
+	h=Date:From:To:Cc:Subject;
+	b=P9x3DOuXL9udeu6mZGv/ObRYDWBtb9HW+FLsX6fi70mNC8EGywz/4GW8q9qWF5Xhu
+	 f01VhOAknVa0rKcaQsXOrRJIcsjIcr2veZJ9eOrdHJLkWqT/fzPIvpppRZmAYdTx5P
+	 05nj7ALrR7VULH7r7QrdTGD5D1z/nx1FUuKPaqrFFoRyP7loIU4cwYX653XTU0U94y
+	 4LRBW/3YGKlHX1d73HhHxNmU/Zej8DpYQLCipVOVqb72f0o4u+ePX8dPp106HmMZb3
+	 3dHj45B/obM2FDi+xf9FKyL6CWYvQsxZm8Y7tySf3ln1COkXOamvqwVWqYv2GnsEh5
+	 xwsLIQRExV+Nw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id D9F40780043;
+	Wed, 16 Dec 2026 15:50:05 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 15:50:05 -0500
+X-ME-Sender: <xms:ffkia-MAJHEVjWnadt3PRtC7i_uuouNnimwUldmRuki8fIChd1hWDg>
+    <xme:ffkia3wm8wsnGlD8I1fnFNvV9OTiov__LP4n8Db7AZUh_34M72WKF587bMkRMxcUM
+    j7m7ENAWiklw5WWhxTkqJ5mzXQZE_DQxQ5qGAKfJCqZoe_vY-vbR3s>
+X-ME-Proxy-Cause: dmFkZTF8eiOijoU8OWzvaoj1GmNZAas+yAJpw1zFAsOBSRNbijERURLMdrnNWM2YkYiC6f
+    zwQaQ85mTTB1gLLSKBB00JPGPbDxobkmK8yhRNGPDAENQjojqvTH3nA4UX3B2dr6v5WO2b
+    G6sBRZpmsne3do3Z2XVJWDGtJLbIYR6L1j4oIN92yoDlTUpOEk3oF2F3m4RSYYyALvPOEk
+    iT74TVefnPAtsYAB4YbYD70OeEPvfN2HEDUU1AaqfPzd5Egc3MZx2+5d61gQsBsbG+Sz2V
+    Y1FpieG4/imMVp7cbn6Z5v1bkNfEnWtJezvNQr9LeIUgvtOrW0FuXhOkpf5rtWFV9NOtKZ
+    /tq+zLZFEDIj93VRAayusJw44fn12BQ0hHWqpi+J3tV1CO49qxOLMeQaHcLMY/sN3VibOm
+    IxVVqxjNsblP6yhiEvaZLKIJLpmEK75FdG1n3dXVEIbNrVWKMnwYzU2pZ01TnS8AVhM+rg
+    jLBV4DUb59kQJoOdygUv4G+w898lqvwcxr5YomwTGbTjCoT/Q9o624siJxlvuh/pJBOqdC
+    FcOM2CCgqd67oM/ZqDxXu+zPeWlfbYVSqqChLGva5acyFut5HSDhGgCcYICAghVhvaTEOf
+    u7fev+wrewJ0c07LaSzoPYdZcRCk9+PIGsAbx9s62Na25wSQost8zKA3YmRA
+X-ME-Proxy: <xmx:ffkia-LLDcpxHYFSuyncJkekLpY4zSTMNwNdxe6rVPQobCuYr4GlKQ>
+    <xmx:ffkia8hZz6_aof1GL0uD7BpzhiFm3sH4zNhrsz6s6jfPeEArMt4nBA>
+    <xmx:ffkia68LQ9exxwligMEsXgXwbzqatRIhwedFRw5IDDN3vKxbCfOh_g>
+    <xmx:ffkiaxPTzNCgDjDTW5i2kaIAQN9x_EFgqk39xy7jkJVbMxMVna6aNQ>
+    <xmx:ffkia-D7RpUAtcUPU_oUbqxt7HoxfITxCvvGH_sAKO9ci10oCAcUnoB8>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 93CE6F6008E; Wed, 16 Dec 2026 15:50:05 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -99,54 +77,85 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214154911.3057253-3-anmuxixixi@gmail.com>
+X-ThreadId: A3Rb3oC_hpxV
+Date: Wed, 16 Dec 2026 15:49:45 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Carlos Maiolino" <cem@kernel.org>, "Christoph Hellwig" <hch@lst.de>,
+ linux-xfs@vger.kernel.org
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Darrick J. Wong" <djwong@kernel.org>, "Dave Chinner" <david@fromorbit.com>,
+ "John Hubbard" <jhubbard@nvidia.com>, "Namjae Jeon" <linkinjeon@kernel.org>,
+ "Sungjong Seo" <sj1557.seo@samsung.com>,
+ "Yuezhang Mo" <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org
+Message-Id: <20261216185153.1450-1-mason@kernel.org>
+Subject: [PATCH v2 0/2] xfs: fix direct write retries after -EAGAIN
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Yang, 
+Hi everyone,
 
-> +static int generate_duplicate_rename(struct exfat_de_iter *iter,
-> +		const __le16 *name, __le16 *new_name)
-> +{
-> +	int name_len = exfat_utf16_len(name, EXFAT_NAME_MAX);
-> +	int max_len = MIN(EXFAT_NAME_MAX,
-> +			DIV_ROUND_UP(name_len, ENTRY_NAME_MAX) * ENTRY_NAME_MAX);
-> +	unsigned int number;
-> +	int ret;
-> +
-> +	if (!name_len)
-> +		return -EINVAL;
-> +
-> +	for (number = 1; number <= INVALID_NAME_NUM_MAX; number++) {
-> +		struct exfat_lookup_filter filter;
-> +		char suffix[16];
-> +		int suffix_len, prefix_len, new_len, i;
-> +
-> +		suffix_len = snprintf(suffix, sizeof(suffix), "-%u", number);
-> +		/* Stay within the existing file name entries, without splitting
-> +		 * a surrogate pair when shortening the name.
-> +		 */
-> +		prefix_len = MIN(name_len, max_len - suffix_len);
-> +		if (prefix_len < name_len && prefix_len > 0 &&
-> +		    (le16_to_cpu(name[prefix_len - 1]) & 0xfc00) == 0xd800)
-> +			prefix_len--;
-> +
-> +		memcpy(new_name, name, prefix_len * sizeof(*name));
-> +		for (i = 0; i < suffix_len; i++)
-> +			new_name[prefix_len + i] = cpu_to_le16(suffix[i]);
-> +		new_len = prefix_len + suffix_len;
-> +		memset(new_name + new_len, 0,
-> +		       NAME_BUFFER_SIZE - new_len * sizeof(*name));
-> +
-> +		ret = exfat_lookup_file_by_utf16name(iter->exfat, iter->parent,
-> +						    new_name, &filter);
+This is v2 of the AI generated fixes for XFS's direct write retries.  v1
+still retried on -EAGAIN, and v2 stops overloading that errno.
 
-Could you measure the performance impact of this change and share the
-result?
+Patch 1 is for aligned writes, where my 3779fe1637ab added this bug in
+v7.4-rc6.  v1 needed both patches to fix that regression, because it
+could still retry those writes on the unaligned path.  v2 doesn't, so
+the aligned patch is enough, and it now comes first.
 
-It would be useful to test both a small and a large number of
-duplicates in a directory containing 100k files?
+Patch 2 is for the unaligned path, where the retry goes back to v5.12.
+Since -rc6, that path also gets writes that O_APPEND or RLIMIT_FSIZE
+made unaligned.  This patch changes iomap too.
 
---
-Thanks,
-Hyunchul Lee
+Here's what came of Christoph's comments on v1:
+
+- XFS's overloading of -EAGAIN needs fixing [1].  That's this series.
+
+- GUP shouldn't return -EAGAIN to a killed task [1].  John wrote the
+  fix [2], and Christian has applied the iomap patch that keeps its
+  -EINTR out of fserror.
+
+- The real issue is GUP's b2a72dff85fa, and not the commit that v1
+  blamed for unaligned writes [1].  So [2] has that Fixes tag, and
+  patch 2 has none.
+
+- A driver's BLK_STS_AGAIN is only valid with REQ_NOWAIT [3].  loop,
+  zloop and ublk returned it anyway, and [4] fixes them.
+
+- iomap shouldn't return a spurious -EAGAIN, even if GUP can't be
+  fixed [5].  [2] and [4] fix that for GUP and those three drivers.
+  iomap still passes one on from other drivers, like rnbd, and I can add
+  a check if you want one.
+
+Where v1 gave up with -EIO, v2 passes the -EAGAIN back to the caller.
+Aligned writes did that before -rc6 too, but it's new for unaligned
+ones.  Without [2] and [4], that includes the -EAGAIN from GUP and those
+three drivers.
+
+I've cc'd exfat because it sets IOMAP_DIO_OVERWRITE_ONLY in linux-next.
+It looks like exfat only gets patch 2's new 0 after a failed truncate
+with errors=continue, where that write fails with -EAGAIN today.
+
+This is on top of v7.4-rc7.  The bots tested patch 1 alone and both
+together, with reproducers and fstests.
+
+v1: https://lore.kernel.org/all/20261210190441.31702-1-mason@kernel.org/
+
+[1] https://lore.kernel.org/all/20261211065803.GA27134@lst.de/
+[2] https://lore.kernel.org/all/20261216185153.1391-1-mason@kernel.org/
+[3] https://lore.kernel.org/all/20261214065427.GB7743@lst.de/
+[4] https://lore.kernel.org/all/20261216185153.1409-1-mason@kernel.org/
+[5] https://lore.kernel.org/all/20261211070000.GB27134@lst.de/
+
+Chris Mason (2):
+      xfs: don't retry aligned direct writes on -EAGAIN
+      iomap, xfs: don't retry unaligned direct writes on -EAGAIN
+
+ Documentation/filesystems/iomap/operations.rst |  9 ++++++++-
+ fs/iomap/direct-io.c                           |  4 ++--
+ fs/xfs/xfs_file.c                              | 19 +++++++++----------
+ fs/xfs/xfs_iomap.c                             | 16 ++++++++--------
+ include/linux/iomap.h                          |  5 +++--
+ 5 files changed, 30 insertions(+), 23 deletions(-)
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
