@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588752;
-	b=xoXu9C3XZms+b/3imORII4ReWXP4kavKGCc5rGzYIuaxLtQ7EVjSzeWuSjDyzNfT8B90
-	 jeY1UrZo7N0Jh+x5LHTOvMyShSxIX5I/oE/jXhUa592KfCDx4fcgSyn4jHOsaNZJXWUC3
-	 dvpBUvW2werDgpA2FU5TMSgbchGbDYfksG2O8vlPJPIlJLdzS6RtNkq+KZIeDAqDVq/wU
-	 XMe7/saMcKJtZOjxvyqZrwv96FW+OYlthuJXQH62EIbVqwpUbAUl1OhRZegy2+B/yKwJ7
-	 cihDCaofLt5L4v6kJ1CasrLZOStTqiW+jJiE3kMOxAbLTnu8F51+6WsLVqhGDOUd75A==
+	t=1797588958;
+	b=UuU0LonvoouJWkIM/S0Vt83sxhOFri2wWLa4caYPk++OPTaPDhkymL9mAdQpuU7/Nqne
+	 gGPe9fZ3OQBUcZABLOCB/7DTGHFqLFb8akCg9idGi2t1SGgJ/bVuXaj6ou8+DHDfgBk4o
+	 652vCYhvdEusn5eV9q0TyHn4I3nC7/VvaTDx3bYFW1UiCBXKQ2g2b3iy13KdbpvPqQwN0
+	 es022G5B5lRcrlHo48v/7FmLv9D3Rnp4J3w+gIAnl4HItjk0L5L/EUK/374hGv4YRD3km
+	 det49nnjIsquhY97KSjZAD7vpaLiTIZ9Z2tiyNd29fe81Q0rg+c3hAf7x+IGn2CnY/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=svoSBpFmFGIXaK4LgTZROVQBJscTxBN/QSi082N9psw=;
-	b=13Xs+dj4NDtjPQKvo3HQXYENfRKc6rsvXXZjEhbpVzgImnwu+PDOGTH2FuOhKEMnRnnE
-	 t1lFBp2d8SXKqwTBEWov09tFQFC8kPGtCcWXSrqLkXJY7PknCIHK39Z0pYcwiLrEHDmhJ
-	 1IA//wiKZKp/42adv23VCzBmByGB2viX3uQGaLj0NVUgYyn4MGGQTOuDn5ZzBPlGGY/eF
-	 3cKS27nqxl6HD3m8Af7wFv20XMjQjbpOxu0+/8FuwOlPW4H59ELrOp/JBjFYGNZAhW7Nd
-	 yPbvu8eGW/FOhwqbvvmI3WG+E8j01M9+4pKEkuhKGuGuTseouSaAdHHrMHoUjGzUGNw==
+	bh=En3bqZd3NFo3cl5k+TuAZvOFg3Yu2lSmK+U0fIbK3A4=;
+	b=NC5TMOitaiVBHwQorU4p/asCFcEjKeft3kAm9ra/CeW3FjlAw7ND3/kWNOZtwHzKSNf4
+	 oMWV85MRzCAzAMni4LtVgqciff6aG+EZeDZfj9k9ieBewz1Jhmf6OGvNucUMqnh6AVd9Y
+	 ngK/Pw4aLTLS8S4TfAp2UFjkpKSBOeEvPb5gD5tjs+KGq0H+xJAkaX2/jeO53zj/zw8SS
+	 qD5CmeeIDE/iur+FRZgJ5p+r42POAFSRb38PEhFIa0fkjbBkxjlW70j+4GhPBTKjlqjXZ
+	 iEzE7nSsba52sU3JynrcZP9vyEnX+lG0QIZjP0l9cvOgccnLRz3DEJ9cL4164jNFDTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T4QG23xX;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ct1vwYx6;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D62606A331
-	for <exfat@lists.linux.dev>; Fri, 18 Dec 2026 10:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D62606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D418606A333
+	for <exfat@lists.linux.dev>; Fri, 18 Dec 2026 10:15:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D418606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T4QG23xX
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f560026eb6so1398445ad.1
-        for <exfat@lists.linux.dev>; Fri, 18 Dec 2026 02:12:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ct1vwYx6
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b51284667cso110443a91.0
+        for <exfat@lists.linux.dev>; Fri, 18 Dec 2026 02:15:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797588752; x=1798193552; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797588958; x=1798193758; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=svoSBpFmFGIXaK4LgTZROVQBJscTxBN/QSi082N9psw=;
-        b=T4QG23xXegjFZrccA/gRu79aXPY9h6csMS9CHJLBa7/xBVLaMTcdLyezHaHzngPAc7
-         0nFBwBCROY28mTMmIwONn6d4pkoR0YL4iOtRxrW9R0Rs2f4hlLh7nV7aSCBiVauvFen2
-         VbHNtlrLGCut11bHossa4YgzYiszqiC5mlVRP7vyD7xlJ5OblAm24yvPzunsGKAIXugq
-         F4dt09cnHyr3hf91l9nYvaPWynGPS/m9jWFoASCfzG1jxI8gpUPiU41dfhgQJmMriJmT
-         K9/uQbRVkplFJJ0VCIZBUC4ubDQjFBmwz+WcQC3vhjEzb3zTOC+rIXFkfAXfBMC5hYGr
-         2pEg==
+        bh=En3bqZd3NFo3cl5k+TuAZvOFg3Yu2lSmK+U0fIbK3A4=;
+        b=ct1vwYx6wGy0U0KJKv7EWqbShe8TZG8dx2DQAMWFrQ5ZiifYi6grrYQEdAqyelNHK5
+         oCZ42edW9i3H3hZ+a0J/heIjhpGdQc+6T5UFLfASpEQ6d8lfnAoUPmkTn2xnRWkX0Tqc
+         poUlUQYUbe35nLhl2FrJa9d0k8KCyLkf3SAM1q06W4Z8b4ze884YpegNNd0Yq9LfDH5q
+         ld1QtHywpl58xyOaVzjCP1EGrop57RrUJt1x95Cc5JP6OftdlcswiFfyBm0/1aau3amv
+         GM/AUNjDA+tAk+VYWcOGm0xhTK90wIV9YArfJ8y/AjZtfQDRCkrltnrG6C9Ytzz344Sf
+         /OdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588752; x=1798193552;
+        d=1e100.net; s=20260707; t=1797588958; x=1798193758;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=svoSBpFmFGIXaK4LgTZROVQBJscTxBN/QSi082N9psw=;
-        b=a/UdQi8cXnq9/vA9/ZEZhXCsPWA3JklWr1f2u8UdFj6Z/Re82j9bliiIh1YZQmFnW+
-         0iMz53l904fhBRoYphPL8vurej8kwycR8+NHLWTXXkyUAivE8TPA00lEUGrXV7dF+68S
-         Fj8HTEN2sheG0JDWHwB4xrQFWbIWzVEvvrCa0KNqURbSdl0XqQvFKyADR4agesjdwAFr
-         hk6bMTnvM8pHY7T1XhOGCnJC5j380PZHIONh7pSWS1CPuzj9egjglDj2XgfBUIOcKdpw
-         T68I09/UL7QZoQ6XF+4oyWbFLlP4MjnVcvaQ0asS5Y25tCNcvXf52ebBO8tLRayVtbyA
-         XFAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFnDYmUXEjC7rMyf24Mfx35jgwwOydjHg3P6XaOJfwr9+huMlngzAymspQWNcxoW6NKRC7MDQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHMiEIPY7zgzJUdyTi2xOH5Q2Zkh9mVudeInFH3Yva8OkpaZATL
-	2xwYj1MyjDi11iW11HyvdAKAoW0p/236P37ptKYlsDoKnFDe4fG9kdeh
-X-Gm-Gg: AZFdTZcGG0wUJk7lW16TC1KFjdmf7xfxoEA/oQrNIs7KCxVJlpKNTgLk3U9Zt53ky5i
-	DihDBcH1PFIIEYVECO4YH7ZueWmKdn6FSlzKov1PZrcUhhvmshhJjMa3vjQD+VcTtq2j6yTnQwY
-	fnOsJD37PN/9LBGqTjnejJGRgl37aybLtWXcWnCW3PhJzn7Jhx+5R1mf6VThEY7UDJuo6BNsBrd
-	53C7QG8bCRxq7h1HdEfYOhDCQXk4S1FVNdWVDOR4CMXyTW6NAxJQqmgRmEabvqGCqSTb3yCCExB
-	Qq2ICK4yoCjWT+rGQdie/WZRgiYB2mg4Fv7vjO6KYixCQXarTjuixqr64oSSeoZ8h/isoSl0/Lo
-	Bsnrc7+2FGwSWOqHrWxsqv4ccrzhXHSYiMk9ToY0YAaPtpkHpvAfVliP3aEKv311vtdA3Qjda3H
-	qhtqbDEa02uJQsni84A8CcXxSbIh+BlIWm7kJuwYWWhzQrFXQbxntyqwis6GTdkesMpvTEbfFly
-	ocZ6E+q7PtMdN99YYOm8FFEHuG+AY7NJpGi/UBTXILHuDf3rtxO6CPy7+WEgwvO82e8k3Vher83
-	vpPp1TghyPXv4cNPC6xJz86kWv8lls0MEFNogDrQbWbTKLAzs0RNGT5Si9QMR3waOIxtUN/njWS
-	DWysgygXqmUUhrK6huYAN0g48AKHG0yFdPiV5P4I=
-X-Received: by 2002:a17:90b:3b45:b0:3ac:9c37:9422 with SMTP id 98e67ed59e1d1-3b96f5b0d0amr6794320a91.2.1797588751647;
-        Fri, 18 Dec 2026 02:12:31 -0800 (PST)
+        bh=En3bqZd3NFo3cl5k+TuAZvOFg3Yu2lSmK+U0fIbK3A4=;
+        b=y33LNeuXPv2EDtnUQBQN+6UotCB5B3eS+TCHA5zQPg2o7cnSx3EIZdM1eRlVuAzFeP
+         nEBH92XFqDYbPSJuz+aVJkUaApWw4bOIuZWR7UVXlwC4Z6uioa1CJf8rjfg53uP5OHy/
+         L4qODO1i4yEUA5r5fBriTsCXzzJlc9zdlzQa1GyP0SqAtXhO2M8FJ2UnkoNC5HMPD1Py
+         GMUNXtT9A/aBOBqH0jT916hFwJd5g5FyDkd75U0vR/NKnlkyReZzNUmII8W9zAYq4pq7
+         ztpjI8eRj7MulVjl5EWPnkI3aedKfvXmqhRqHxyElDfM0FZpXwjLSBGcjPEof5VklPD2
+         l2WA==
+X-Forwarded-Encrypted: i=1; AL+hErGnf8oxg9pRLjYrlZXWwryDEf54nG8tj4bRnumcUBDSsBJ7SZ1tqKtY7ghZiQLY714XAm8Y4A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGx7uljWHhq0tIvxoZAuE0GHBp6bmYerrh2L1/0g9x7v7XZhVMw
+	uSJTm/FdPnk1luCi4AlVPMhxg905nLrI+ee830F0Dc4Isl9shw/lYXBO
+X-Gm-Gg: AZFdTZdjbygANgg5EKNLzAH6Po/o6EWD3UVGDBW260e8fnGZoq8siuEIYq92xSSfg9J
+	ABFYMF/6nDQxMhq5Qyfe/00sVH+TdD/eCcB/frUI97WNhFo6/tJUwhtTSfTjvOmWaYk0m9Bx/Yq
+	79IF2ol9Zu0ctyH7BIYOTdj1Bds+Kt9EvUma84ehkKV1J97tU/1p/OJ2P9Xg2O05dBTrm6Ih4jq
+	WdpSIa0t4l2iFHPc7P3AffbzlVzv5RVrDn2a5NDEBRW8WcUzNHU+fmc1iLkvFrVn9o/qDDssrjJ
+	LzEs98IgoD9Ha/KjJow98MYwEbUW5Gmh4RrHK+gjhRV/uh4p4wMrf0+CHmx0yDMOd85UbYhntb8
+	9TSjzR5LJIZIqMECxCYJhtXNSg0mA+HAL9QXTkLHQuugSYXzEdT65b11CeebqBX0Pc6b0M60osf
+	JEsLrLPpJjVmYN+5ytV3d0KFSk2qpR3DrxdL4bs7ePZ0IyCnsJhZFet/+b6OXLFROwH5iN5MHgR
+	y4YvYFIaikIdlJSH/bRqgRWYOn2IHAg/h8VyUDpjVADIFfUweM/4fnY1PLiacH/zamatMrKq9Ee
+	KDXMAzxhE8rm0j19aL/WVanW0Zo7I5KgYpNGz7g06PHTEHU8seB+FyToWR1ioBDgchm19sUSQ0C
+	LOmjMeT+7xk7yZoUptp6RiLaoSeggrZhjDgn7
+X-Received: by 2002:a17:90b:52cf:b0:3b8:adae:e1d2 with SMTP id 98e67ed59e1d1-3b970165039mr6161006a91.4.1797588957662;
+        Fri, 18 Dec 2026 02:15:57 -0800 (PST)
 Received: from lima-ssd (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.12.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96e788d9asm8247342a91.16.2026.12.18.02.15.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:12:31 -0800 (PST)
+        Fri, 18 Dec 2026 02:15:57 -0800 (PST)
 From: Chung-Wei Lan <zwwe1f@gmail.com>
 To: Christian Brauner <brauner@kernel.org>,
 	Alexander Viro <viro@zeniv.linux.org.uk>,
@@ -103,9 +103,9 @@ Cc: Christoph Hellwig <hch@lst.de>,
 	linux-nilfs@vger.kernel.org,
 	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 01/11] fs: add generic_fill_statx_dioalign()
-Date: Fri, 18 Dec 2026 18:11:52 +0800
-Message-ID: <20261218101202.241119-2-zwwe1f@gmail.com>
+Subject: [PATCH 02/11] affs: report the direct I/O alignment
+Date: Fri, 18 Dec 2026 18:11:53 +0800
+Message-ID: <20261218101202.241119-3-zwwe1f@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218101202.241119-1-zwwe1f@gmail.com>
 References: <20261218101202.241119-1-zwwe1f@gmail.com>
@@ -120,81 +120,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Kernel users that do direct I/O to a file need its alignment: loop and
-zloop set their dma_alignment from it, and the NVMe target needs it to
-use direct I/O only for commands that meet it.  Only a few file systems
-report STATX_DIOALIGN, so loop and zloop fall back to the limits of
-sb->s_bdev for the others.
+Files on FFS do direct I/O with __blockdev_direct_IO() to the block
+device the file system is mounted on.  Files on OFS have no ->direct_IO
+and can't do direct I/O.  Add a ->getattr for regular files that reports
+the alignment for FFS with generic_fill_statx_dioalign(): the logical
+block size of the device, for memory and for file offsets.
 
-Add a helper that reports the alignment for a file system that does
-direct I/O straight to the block device it is mounted on.
-iomap_dio_rw() needs memory aligned to the DMA alignment of the device,
-and file offsets and lengths aligned to its logical block size.
-__blockdev_direct_IO(), which file systems call from ->direct_IO, also
-checks memory against the logical block size, so report that for files
-with ->direct_IO.
-
-Suggested-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
- fs/stat.c          | 30 ++++++++++++++++++++++++++++++
- include/linux/fs.h |  2 ++
- 2 files changed, 32 insertions(+)
+ fs/affs/file.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/fs/stat.c b/fs/stat.c
-index 8662eac8375e..4427b3967ace 100644
---- a/fs/stat.c
-+++ b/fs/stat.c
-@@ -165,6 +165,36 @@ void generic_fill_statx_atomic_writes(struct kstat *stat,
- }
- EXPORT_SYMBOL_GPL(generic_fill_statx_atomic_writes);
+diff --git a/fs/affs/file.c b/fs/affs/file.c
+index 23e088a7ed4f..0774cf7401f9 100644
+--- a/fs/affs/file.c
++++ b/fs/affs/file.c
+@@ -1012,6 +1012,20 @@ const struct file_operations affs_file_operations = {
+ 	.setlease	= generic_setlease,
+ };
  
-+/**
-+ * generic_fill_statx_dioalign - Fill in the direct I/O alignment of a file
-+ * @inode:		Inode of the file
-+ * @stat:		Where to fill in the alignment
-+ * @request_mask:	STATX_xxx flags requested
-+ *
-+ * Fill in STATX_DIOALIGN for a regular file on a file system that does direct
-+ * I/O straight to the block device it is mounted on, with no constraints of
-+ * its own.  iomap_dio_rw() needs memory aligned to the DMA alignment of the
-+ * device, and file offsets and lengths aligned to its logical block size.
-+ * File systems that do direct I/O through ->direct_IO use
-+ * __blockdev_direct_IO(), which needs the logical block size for memory too.
-+ */
-+void generic_fill_statx_dioalign(struct inode *inode, struct kstat *stat,
-+				 u32 request_mask)
++static int affs_getattr(const struct mnt_idmap *idmap, const struct path *path,
++			struct kstat *stat, u32 request_mask,
++			unsigned int query_flags)
 +{
-+	struct block_device *bdev = inode->i_sb->s_bdev;
++	struct inode *inode = d_inode(path->dentry);
 +
-+	if (!(request_mask & STATX_DIOALIGN) || !S_ISREG(inode->i_mode))
-+		return;
-+
-+	stat->result_mask |= STATX_DIOALIGN;
-+	stat->dio_offset_align = bdev_logical_block_size(bdev);
-+	stat->dio_mem_align = bdev_dma_alignment(bdev) + 1;
-+	if (inode->i_mapping->a_ops->direct_IO)
-+		stat->dio_mem_align = max(stat->dio_mem_align,
-+					  stat->dio_offset_align);
++	generic_fillattr(idmap, request_mask, inode, stat);
++	/* OFS has no ->direct_IO, only FFS can do direct I/O */
++	if (!affs_test_opt(AFFS_SB(inode->i_sb)->s_flags, SF_OFS))
++		generic_fill_statx_dioalign(inode, stat, request_mask);
++	return 0;
 +}
-+EXPORT_SYMBOL_GPL(generic_fill_statx_dioalign);
 +
- /**
-  * vfs_getattr_nosec - getattr without security checks
-  * @path: file to get attributes from
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 016eeea5da5b..7dbffcabc963 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -3224,6 +3224,8 @@ void generic_fill_statx_atomic_writes(struct kstat *stat,
- 				      unsigned int unit_min,
- 				      unsigned int unit_max,
- 				      unsigned int unit_max_opt);
-+void generic_fill_statx_dioalign(struct inode *inode, struct kstat *stat,
-+				 u32 request_mask);
- extern int vfs_getattr_nosec(const struct path *, struct kstat *, u32, unsigned int);
- extern int vfs_getattr(const struct path *, struct kstat *, u32, unsigned int);
- void __inode_add_bytes(struct inode *inode, loff_t bytes);
+ const struct inode_operations affs_file_inode_operations = {
+ 	.setattr	= affs_setattr,
++	.getattr	= affs_getattr,
+ };
 -- 
 2.53.0
 
