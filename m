@@ -1,55 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600026;
-	b=QOndi9i19r8h2UzRYYPYyRDqOJvcC6V7NLINLHnk6dWQMAsTHEalOd9HZ08A6h3E9Mp5
-	 xFpr8SZSMQ8X3IQv+VMjgiyhXgyBlTWbv9PNUyoStbKrCZPibJ7E269kwPPVak2aPBGk6
-	 c5BbF5j40LoiSM3coxfdudnBu5qz8X2ey3A9GXTjZ4pYBkXzoNAcnubwVLaUo7dCEMAm7
-	 LgQW683vH4WngcwqDv88QfcN8RFcfmZWHoaX2nlmouqf/qexN6ubDwSPUhpuGQjxeAKOU
-	 K8jsOMGllhEysL+JP5YK5OlUSxLq8MBtovZPglJgIqF8dP/UiDklITZGRnAzC5MbhlQ==
+	t=1797610679;
+	b=F8JfvocSGxpEBNaLAs8siGRynZclHNxU6jmVSpCQx360pLR5SmLvzGap1SPosSLAnRRE
+	 6mS97HidoEss/KuvuFHYk11RLtmDjayjlvd3uzmt99utnmuglKPLjbgEuhn7RmpFr11CC
+	 3HvUWEaRlwP+A7YXm7zeCLKygLHvKlpSUIcpru8Qx3W/tRU9M202MM3rl4wA/k9W30r0b
+	 dvS8ZGwm+NzD0fsXxMK4mr0SlYehLvk3YY7dRbcg22jZHqXeb0OxJ9PFSiGcu3OXiHzQz
+	 JD67FnxZAd1zxOkSDzlN3JQ2kAq4dRP62SPbBq77lc+f2FqJ+VBWaoFAcrMk+6VUtHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600026;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aIREgJqo+cgi+xtKfH36Y5wUwOm1NWLQbwiCxQDoZ0A=;
-	b=U9vi4AEso99k7b5nYaSPfoP+VgWzQoc8TbF9Tzqnh5j3U7jFbKCzecrvYqAhzpzykJWR
-	 3KcxhyYC+0ZQoZkuTmol8/mJHPKv4cWxT3Vc3kcoJgZzCrsu1UsKZ1M+Bvlv/iPUDGZtG
-	 CYpIF+8VTZAcsuetHcoRFAATIg5UZBdAb8G2TNqeoPMfqi4MWMCVbY6cSqDmh2QnNoIFW
-	 07IJxuHr9z94EHgYkcxRyr/DtTxA2ZtdugR5irEqHlU3pVXh18sH9WdmKSH/pk6MfsiFn
-	 EOKjjNB7QId8AT5lPNQ2gzFaYlDIfbRu1WttfnBJzAmdIdyZ8RqE3KpEc0sU5jwjS/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610679;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=1A2L/v6+C5LyoYEQFcYU15N4zJz7rlPdIoQndUVNfIj17t/4em0SVVOirJnNCD6WbI70
+	 OEGXw4+Ub02W6PfuZ+JHSdY7tFCiakoNXE8nB7TdUndscfBGn7hfm47cyxTd8YFPOTNiV
+	 POAIuDvOc9ODjGcxIs0vrPzdvvQ2JawG39cjAxT3ekewxwrgXaFXJBXWXAXbLzHcLlEVp
+	 4cl8uUAxAKXexZayfH95FDz3SjAcklFwOo8upSQO8Z3MXlfXVOxMq11KzWsVovN7EV5Th
+	 RVsBdjo97UYNMLmfsLX8/laq80Xa7i4P4fp9Bu9U9V+/4xsqQv6st7UNYR+RWYSwMzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/cPgMF3";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ACtsOnqx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1wm+37Tz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=gpVZP1Qb;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MmgZh57C;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4EB606A32D
-	for <exfat@lists.linux.dev>; Fri, 18 Dec 2026 13:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E5F606A32E;
+	Fri, 18 Dec 2026 16:17:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E5F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/cPgMF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186CD1F000DB
-	for <exfat@lists.linux.dev>; Fri, 18 Dec 2026 13:20:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600026;
-	bh=aIREgJqo+cgi+xtKfH36Y5wUwOm1NWLQbwiCxQDoZ0A=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=T/cPgMF3m4oiPp0s9fn+hXifVBrkQxGDApsy+thaTu/2y1tNcb0yFtQt1A9htLFMd
-	 Uh20lfSlpYfilm+Y7t8C2SjTiYpBlQ7wlapiSG2EVGlE8Z3+qVH3zmZ+R6KCSK3QWD
-	 PsUqmd1au8tNSxa9RF77tAb2t2Xf1yg5xsnNeqjWPhB9k2Avok67fq/eQbful/HNlj
-	 eBc/qZLyFwbQxzjxvLiEZPJtgmoMrGKspZW5laYJqnXaR0Tk0G5czEhnK0MNqfu9rq
-	 AOnPpV37w8xhVJwRy4jJOOqwIciHHCzJcRxG4RZcMAQLSQKEuX2WVS9OFtyyr1Rw9l
-	 Af+Rr9vLL1b9Q==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c55995a9ca3so262818166b.1
-        for <exfat@lists.linux.dev>; Fri, 18 Dec 2026 05:20:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErECi+OnxkM8yyd38ti7IiH813J5TCmgjJ0XmDyM7ko8MkQr0kYh6UFw5SZECWgn6vmICDCI6A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE5pZtGODGtqy+EfIrsbLTCMJeC+iSpgX5gcCla6XZJBIOpcOSp
-	d/h63s3/zZNaVW0MF6LVR1mu9YW7TV5aESvSZj8m9Z2N8o8ajk4reRXxmgT+RXFfiqusmoP/wQz
-	IouYzJWQmpFJ4phfqLDmY4LHPYJOqFsM=
-X-Received: by 2002:a17:906:4fd1:b0:c55:ce7f:e2f7 with SMTP id
- a640c23a62f3a-c56a3532dbfmr397269266b.13.1797600024755; Fri, 18 Dec 2026
- 05:20:24 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ACtsOnqx;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1wm+37Tz;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=gpVZP1Qb;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MmgZh57C
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 76FFC222B8;
+	Fri, 18 Dec 2026 16:17:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797610675; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=ACtsOnqxIhUsR41F8kCMmkKZA6RKuJvZdXhO0u/FbgA11WyBHntsICa5WYQ+tXv5mONTE7
+	5N95QSGH/Mi6+7fa5cfMh0OCpAPYCklAi3qGztBhPuPgm7dKAoZz/qCJmEBENWYMz2oab0
+	x95V0rl0Kqn2WVY/Pm+SzyXijB49id0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797610675;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=1wm+37TzWqnrZuuZMsHP4SOHVAsY+gcgsXh2x2eg0Tvrx++GvnfCFNl5gbpBZMXi+P4bbc
+	1JnHDGwINdROo/Cg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797610674; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=gpVZP1QbSjjISy97X9ijwRh0h23RTApc+6ZFbO+FtAL68xhyjCZIhvT2PCQY15LNds+BJF
+	F3s1icX50iT9kK8ZQERZbVhuRolfUpVsgfET+9JT+2vHaLIJixrf1OmeNtgKizsWIIvDIs
+	i2Q2u87jAxgfd/U2lIstr2xNkKiqMFA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797610674;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nilF1iH2l3J1z4v7c5hlYH16ET/OfGOShFQ1NsupBiI=;
+	b=MmgZh57CwtQL/wFa2+mMYWTsPuDhTMEIfQrgpauq3Zmw3ZSu1oTlqzlEMeCIUSTsVUyede
+	n1xzTYMXoXBbKACw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 36AAC1348F;
+	Fri, 18 Dec 2026 16:17:54 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id tQaaCrJcJWsvbAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 16:17:54 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id B3C47192403; Fri, 18 Dec 2026 17:17:49 +0100 (CET)
+Date: Fri, 18 Dec 2026 17:17:49 +0100
+From: Jan Kara <jack@suse.cz>
+To: Chung-Wei Lan <zwwe1f@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Christoph Hellwig <hch@lst.de>, 
+	Keith Busch <kbusch@kernel.org>, David Sterba <dsterba@suse.com>, 
+	Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo <sj1557.seo@samsung.com>, 
+	Yuezhang Mo <yuezhang.mo@sony.com>, OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
+	Yangtao Li <frank.li@vivo.com>, Dave Kleikamp <shaggy@kernel.org>, 
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>, Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, 
+	linux-fsdevel@vger.kernel.org, exfat@lists.linux.dev, linux-ext4@vger.kernel.org, 
+	jfs-discussion@lists.sourceforge.net, linux-nilfs@vger.kernel.org, ntfs3@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 01/11] fs: add generic_fill_statx_dioalign()
+Message-ID: <pd2ebnsbpgtx525hfioovujcma6pj43sd2ffzmvgz6zeityppt@53fpdpchmrdb>
+References: <20261218101202.241119-1-zwwe1f@gmail.com>
+ <20261218101202.241119-2-zwwe1f@gmail.com>
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -59,62 +119,124 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214055757.835197-1-shawnq1@163.com>
-In-Reply-To: <20261214055757.835197-1-shawnq1@163.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Fri, 18 Dec 2026 22:20:11 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_8Utd0o1wehYxLgR1dCfRqc-j3BLAwhPnkmU-u9T7-cA@mail.gmail.com>
-X-Gm-Features: Aa3M54pSnPUgkY2-UV_RGBM_k0OO9z2quVF30tDO2tKpcsX_5HW9MaBB_WGrOkU
-Message-ID: <CAKYAXd_8Utd0o1wehYxLgR1dCfRqc-j3BLAwhPnkmU-u9T7-cA@mail.gmail.com>
-Subject: Re: [PATCH v3] exfat: do not free clusters from vendor extensions
-To: shaos <shawnq1@163.com>
-Cc: sj1557.seo@samsung.com, yuezhang.mo@sony.com, exfat@lists.linux.dev, 
-	Chi Zhiling <chizhiling@163.com>, Chi Zhiling <chizhiling@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218101202.241119-2-zwwe1f@gmail.com>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[24];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[kernel.org,zeniv.linux.org.uk,suse.cz,lst.de,suse.com,samsung.com,sony.com,mail.parknet.co.jp,dubeyko.com,physik.fu-berlin.de,vivo.com,gmail.com,paragon-software.com,vger.kernel.org,lists.linux.dev,lists.sourceforge.net];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:helo,lst.de:email]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-On Mon, Dec 14, 2026 at 2:58=E2=80=AFPM shaos <shawnq1@163.com> wrote:
->
-> From: Shawn Shao <shawnq1@163.com>
->
-> Removing a file set that contains a benign Vendor Extension entry can
-> free clusters described by bytes in the extension.
-Please mention that this only happens when a malformed Vendor
-Extension entry has the AllocationPossible bit set. We already check
-this bit in exfat_free_benign_secondary_clusters(), so it's not clear
-from the changelog why the existing check isn't sufficient.
+On Fri 18-12-26 18:11:52, Chung-Wei Lan wrote:
+> Kernel users that do direct I/O to a file need its alignment: loop and
+> zloop set their dma_alignment from it, and the NVMe target needs it to
+> use direct I/O only for commands that meet it.  Only a few file systems
+> report STATX_DIOALIGN, so loop and zloop fall back to the limits of
+> sb->s_bdev for the others.
+> 
+> Add a helper that reports the alignment for a file system that does
+> direct I/O straight to the block device it is mounted on.
+> iomap_dio_rw() needs memory aligned to the DMA alignment of the device,
+> and file offsets and lengths aligned to its logical block size.
+> __blockdev_direct_IO(), which file systems call from ->direct_IO, also
+> checks memory against the logical block size, so report that for files
+> with ->direct_IO.
+> 
+> Suggested-by: Christoph Hellwig <hch@lst.de>
+> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 
-> @@ -542,12 +542,16 @@ void exfat_remove_entries(struct inode *inode, stru=
-ct exfat_entry_set_cache *es,
->                 int order, bool free_benign)
->  {
->         int i;
-> +       unsigned int type;
->         struct exfat_dentry *ep;
->
->         for (i =3D order; i < es->num_entries; i++) {
->                 ep =3D exfat_get_dentry_cached(es, i);
-> +               type =3D exfat_get_entry_type(ep);
->
-> -               if (free_benign && (exfat_get_entry_type(ep) & TYPE_BENIG=
-N_SEC))
-> +               /* Vendor extensions have no allocation fields. */
-> +               if (free_benign && type !=3D TYPE_VENDOR_EXT &&
-> +                   (type & TYPE_BENIGN_SEC))
->                         exfat_free_benign_secondary_clusters(inode, ep);
-How about checking ep->type in exfat_free_benign_secondary_clusters() inste=
-ad?
+Looks good. Feel free to add:
 
-if (ep->type =3D=3D EXFAT_VENDOR_EXT ||
-   !(flags & ALLOC_POSSIBLE) || !start_clu || !size)
-        return;
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-This avoids calling exfat_get_entry_type() when free_benign is false
-and makes the fix easier to backport to older kernels where
-exfat_init_ext_entry() also calls
-exfat_free_benign_secondary_clusters().
->
->                 exfat_set_entry_type(ep, TYPE_DELETED);
-> --
-> 2.34.1
->
+								Honza
+
+> ---
+>  fs/stat.c          | 30 ++++++++++++++++++++++++++++++
+>  include/linux/fs.h |  2 ++
+>  2 files changed, 32 insertions(+)
+> 
+> diff --git a/fs/stat.c b/fs/stat.c
+> index 8662eac8375e..4427b3967ace 100644
+> --- a/fs/stat.c
+> +++ b/fs/stat.c
+> @@ -165,6 +165,36 @@ void generic_fill_statx_atomic_writes(struct kstat *stat,
+>  }
+>  EXPORT_SYMBOL_GPL(generic_fill_statx_atomic_writes);
+>  
+> +/**
+> + * generic_fill_statx_dioalign - Fill in the direct I/O alignment of a file
+> + * @inode:		Inode of the file
+> + * @stat:		Where to fill in the alignment
+> + * @request_mask:	STATX_xxx flags requested
+> + *
+> + * Fill in STATX_DIOALIGN for a regular file on a file system that does direct
+> + * I/O straight to the block device it is mounted on, with no constraints of
+> + * its own.  iomap_dio_rw() needs memory aligned to the DMA alignment of the
+> + * device, and file offsets and lengths aligned to its logical block size.
+> + * File systems that do direct I/O through ->direct_IO use
+> + * __blockdev_direct_IO(), which needs the logical block size for memory too.
+> + */
+> +void generic_fill_statx_dioalign(struct inode *inode, struct kstat *stat,
+> +				 u32 request_mask)
+> +{
+> +	struct block_device *bdev = inode->i_sb->s_bdev;
+> +
+> +	if (!(request_mask & STATX_DIOALIGN) || !S_ISREG(inode->i_mode))
+> +		return;
+> +
+> +	stat->result_mask |= STATX_DIOALIGN;
+> +	stat->dio_offset_align = bdev_logical_block_size(bdev);
+> +	stat->dio_mem_align = bdev_dma_alignment(bdev) + 1;
+> +	if (inode->i_mapping->a_ops->direct_IO)
+> +		stat->dio_mem_align = max(stat->dio_mem_align,
+> +					  stat->dio_offset_align);
+> +}
+> +EXPORT_SYMBOL_GPL(generic_fill_statx_dioalign);
+> +
+>  /**
+>   * vfs_getattr_nosec - getattr without security checks
+>   * @path: file to get attributes from
+> diff --git a/include/linux/fs.h b/include/linux/fs.h
+> index 016eeea5da5b..7dbffcabc963 100644
+> --- a/include/linux/fs.h
+> +++ b/include/linux/fs.h
+> @@ -3224,6 +3224,8 @@ void generic_fill_statx_atomic_writes(struct kstat *stat,
+>  				      unsigned int unit_min,
+>  				      unsigned int unit_max,
+>  				      unsigned int unit_max_opt);
+> +void generic_fill_statx_dioalign(struct inode *inode, struct kstat *stat,
+> +				 u32 request_mask);
+>  extern int vfs_getattr_nosec(const struct path *, struct kstat *, u32, unsigned int);
+>  extern int vfs_getattr(const struct path *, struct kstat *, u32, unsigned int);
+>  void __inode_add_bytes(struct inode *inode, loff_t bytes);
+> -- 
+> 2.53.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
