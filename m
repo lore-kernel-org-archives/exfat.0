@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591278;
-	b=JQLj6ihh7Y+rsJe+7bsX/NpX6hVOT9TDWCBM818OllFm6zphuxyqUIkK5Pi3M0H9ZeWY
-	 imoLmX2NFepcyQTGAw/08VgOFeUM7fDEzMWcjw2Uau/uj4uCkG8WHbZYT+A9k4Rj/eb81
-	 p077jeSGHMTkMRvV0rqFT56zFmM2MnAW79t4EGmRc4LIRtVGAFDABodIozjh/kMMjHWoE
-	 2Mf8LQIyRFySm5PZ6sw0HPLWrE3JmIsmi5/lPUkjXXPrc5juBTzgoYHmi35inxWlEPgUI
-	 sEE6CSsh5CI7Wp44UPW+kKx+VmgAPomGWlnV29VF/fW0S07KCWpzuDBkBGJtdCzw+mA==
+	t=1797591590;
+	b=zIhy5iQHzV0HNy92a67gd3IzuTpajRmBwcs2R+bBx3PTom+Z0djb+u5hEsANmElW+trn
+	 WhkMqOcbima4vcNLiAaEQC2yE+vFYN3F6m99AxhaQpE3wxyd7+njAlZUUgEDGJvn1DYwh
+	 iwegbnCpNncEBu+6YEdLE+KFx2mnxHQKTWhje+i+c4GPRNjRUc4WTNbuvJneAPrfEM6V6
+	 tL0VOMdBY7/mqyIPNttNL/ZoAr00luvK8XCpVRpWYeIjd3+NsVlnLQlhuYwOJ39Dqa4KV
+	 LIMImkToSv6fnjvNUZflWVfmiKVhhTDQmJkz9uJRTPgTLxz3UBnheMjpKnj+juqKvvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591590;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=a1V8IQaWYXcBGgz8Pzfg6th1QR/dUqIdZiRpGcBR79I=;
-	b=jmOmgahPkbMaeatc/wn+i3Nr2f3Iy0fMlf0PNq28xv0MlwoL2jvomacKb85YPzUwC3AA
-	 B64y+D4atKZ7/wnXKQewnxEtxWrSVDuKFu4UKBEj9bhFlcT3o9F7H7MjpNL9xreyyt5YX
-	 hrxX+HUGR6ERy1KHy3mK+7ovjvBD2+6r+CJj+EG1UCFRCqbT0e4cquXn4cyNU0OhSgCIW
-	 crmQlc24Q9QBCG2IbWr/Kz5CTzHBMXOnw4Chv5y+T+0RCEhflLuNlM6Z+FtgjnUwNwcPy
-	 Y0RM6bJWu2xXET0K9enPF6tvmyGrgKaIgLwm8On0OpPyNImlpu2xs9XSgmwmL6biUHg==
+	bh=es+VOCMfwhH+FRxBhtmxkc3c6MXeaM5L2gGBLIKTesU=;
+	b=O9wvyb02UxM0ioVklPkT8Vc3+U6bACfdKJk1KbJJJ9SdWuG1OToernfo7XgI7LwcpjAZ
+	 oTNsDPDyPiQtDja0iiYniNxwrnldT/j/6qdQt7CeL1yccG6qH1Ogv9gI5BdgcwJfb6444
+	 X7ic4PVyJKytWbGeErJ22CHXAizD/wRoG9o4GJfGFBD0pSM6ve5N2+zIL4q1xNHc/rax3
+	 JKE5aOzE0DQEBpRe14vt9yjh54Q7VcDh5iHLFDzgfhuuvIm3DRwChdQZZV6+nLlpWfxbX
+	 iY2hmhrE/JjMMZFvVO6sgbO10i9N2nSGfVMxz2d3EugsKZCDS9iuw/0OqjNaijalhvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVPAY9hQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ7urArf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5142606A32D;
-	Fri, 18 Dec 2026 10:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03ACF606A331;
+	Fri, 18 Dec 2026 10:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVPAY9hQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B34991F000D9;
-	Fri, 18 Dec 2026 10:54:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZ7urArf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661771F000D9;
+	Fri, 18 Dec 2026 10:59:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591278;
-	bh=a1V8IQaWYXcBGgz8Pzfg6th1QR/dUqIdZiRpGcBR79I=;
+	s=k20260515; t=1797591589;
+	bh=es+VOCMfwhH+FRxBhtmxkc3c6MXeaM5L2gGBLIKTesU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AVPAY9hQfT0WemW9qQN76PJBzpsUc1THt2ES7ff1OX53Zi5ZG3CI2EwtSJc8DKVRH
-	 UJj6agnTM6jLYgb+z/OAcKGzV4U8hm6htkxhC/SRPTPH1Gfk2vQcCzI528AcIKLNAS
-	 xSNOreMo9uggj4563AMOMcMOctnoQWyoWYh4BAGjLtiK8cbK2B0cFdWPo1DPnHCTnV
-	 HkiftmdwIlL2lKDuG34i+gSB9FPstj8gsABS6dYqfefzaka3Vvb46984iJ0U67j1/M
-	 Tq/RWJqCYkQd2oH5fghWM62I3aSBhuNznOSLJS0L2BUJtMYceUWJQ/j11ar75nU2FO
-	 g9oBxQ8CeaBTQ==
-Message-ID: <sashiko-outbox-277370@kernel.org>
+	b=kZ7urArfVXEqnFxIzjngnHRqeDA4L2bX7BtIKOsQ44G33Wp8OVEuMkDKX4k7nP6GX
+	 LyjZkYhjWmc9uElYEvdZoISHL9DoKdzB45MoFkxMRVUQ6u10e6TgDRdZiW1hZPVCv5
+	 6DCQ0cbC4C1Ji+ESOFJo6b3DUK2Z/b4wHqEb6LU/Ol35klmd4jGZvLxb1eN9tVzL4J
+	 QNw1pIPz9Atjp+c1KopNN8KfP0ajrL3Vo0hH2zHKZvfeFYBf33k/SLhc4LkcPrjKlR
+	 dzmaW9Eleo0s6WXCSLT1cUeIZzLYoJMt/Si7w4P+WM1dxF45f9RiHqyS1B1Dm5U5dj
+	 d5TbhdpjJ9V9Q==
+Message-ID: <sashiko-outbox-277385@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/11] nilfs2: report the direct I/O alignment
+Subject: Re: [PATCH 10/11] ntfs3: report the direct I/O alignment
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chung-Wei Lan" <zwwe1f@gmail.com>
 Cc: exfat@lists.linux.dev, linux-ext4@vger.kernel.org, tytso@mit.edu
-In-Reply-To: <20261218101202.241119-10-zwwe1f@gmail.com>
+In-Reply-To: <20261218101202.241119-11-zwwe1f@gmail.com>
 References: <20261218101202.241119-1-zwwe1f@gmail.com>
- <20261218101202.241119-10-zwwe1f@gmail.com>
+ <20261218101202.241119-11-zwwe1f@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: exfat@lists.linux.dev
@@ -60,54 +60,100 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:54:36 +0000
+Date: Fri, 18 Dec 2026 10:59:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nilfs2: nilfs_getattr() reports STATX_DIOALIGN despite no DIO
-  write support
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ntfs3: ntfs_getattr() reports zero STATX_DIOALIGN for new
+  resident files
+- [Medium] ntfs3: ntfs_getattr() reports non-zero STATX_DIOALIGN when
+  DIO is rejected
+- [Low] ntfs3: lockless data race in ntfs_dio_alignment() called by
+  ntfs_getattr()
 --
 
-commit 47ba9c86112adeeecc804aae75598c78cb1fb50e
+commit 000dfb62ed8159ca4ead79077b91b0410d2a6248
 Author: Chung-Wei Lan <zwwe1f@gmail.com>
 
-nilfs2: report the direct I/O alignment
+ntfs3: report the direct I/O alignment
 
-This commit adds a nilfs_getattr() callback for regular files that calls
-generic_fill_statx_dioalign() to populate STATX_DIOALIGN attributes.
+This commit adds STATX_DIOALIGN reporting to ntfs_getattr() for regular
+files using ntfs_dio_alignment() and bdev_dma_alignment().
 
-> diff --git a/fs/nilfs2/file.c b/fs/nilfs2/file.c
-> index d1bf52b003497..9baad1b8654f2 100644
-> --- a/fs/nilfs2/file.c
-> +++ b/fs/nilfs2/file.c
-> @@ -190,8 +190,20 @@ const struct file_operations nilfs_file_operations =
-=3D {
->  	.setlease	=3D generic_setlease,
->  };
+> diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
+> index f72e8483a8337..5e6200b10bafd 100644
+> --- a/fs/ntfs3/file.c
+> +++ b/fs/ntfs3/file.c
+> @@ -297,6 +297,23 @@ int ntfs_getattr(const struct mnt_idmap *idmap, cons=
+t struct path *path,
+>  	stat->attributes_mask |=3D STATX_ATTR_COMPRESSED | STATX_ATTR_ENCRYPTED=
+ |
+>  				 STATX_ATTR_IMMUTABLE | STATX_ATTR_APPEND;
 > =20
-> +static int nilfs_getattr(const struct mnt_idmap *idmap,
-> +			 const struct path *path, struct kstat *stat,
-> +			 u32 request_mask, unsigned int query_flags)
-> +{
-> +	struct inode *inode =3D d_inode(path->dentry);
+> +	/*
+> +	 * Direct I/O that ntfs_should_use_dio() turns down goes through the
+> +	 * page cache, so report the alignment it checks, 0 if it turns down al=
+l.
+> +	 */
+> +	if ((request_mask & STATX_DIOALIGN) && S_ISREG(inode->i_mode)) {
+> +		u32 align =3D ntfs_dio_alignment(inode);
 > +
-> +	generic_fillattr(idmap, request_mask, inode, stat);
-> +	generic_fill_statx_dioalign(inode, stat, request_mask);
+> +		stat->result_mask |=3D STATX_DIOALIGN;
+> +		if (align) {
+> +			struct block_device *bdev =3D inode->i_sb->s_bdev;
+> +
+> +			stat->dio_mem_align =3D max(align,
+> +						  bdev_dma_alignment(bdev) + 1);
+> +			stat->dio_offset_align =3D align;
+> +		}
+> +	}
 
 [Severity: Medium]
-Should nilfs_getattr() advertise non-zero STATX_DIOALIGN values when
-nilfs_file_write_iter() unconditionally strips IOCB_DIRECT and falls back
-to buffered writes?
+Should STATX_DIOALIGN report zero alignment for newly created regular files?
 
-STATX_DIOALIGN represents direct I/O support for both reads and writes;
-when a filesystem supports direct reads but forces buffered writes, as in
-f2fs_getattr(), it reports zeroed alignment fields instead.
+ntfs_create_inode() creates every new regular file as resident with
+run_da.count =3D=3D 0, so ntfs_dio_alignment() returns 0.  Still,
+ntfs_file_open() accepts O_DIRECT, and ntfs_file_write_iter() calls
+ntfs_set_size() before ntfs_should_use_dio(), converting it to non-resident.
 
-Advertising non-zero alignment misleads userspace callers and causes nfsd
-(nfsd_file_get_dio_attrs() -> nfsd_write_dio_iters_init()) to split
-unaligned writes into separate buffered and IOCB_DIRECT segments that
-nilfs2 then executes as buffered writes anyway.
+Reporting 0 here tells userspace that direct I/O is unsupported on every new
+file, and nfsd_file_get_dio_attrs() caches that zero alignment for the
+lifetime of the nfsd_file even after extending writes convert it.
+
+[Severity: Medium]
+Does this report non-zero alignment for files where direct I/O is rejected
+with -EOPNOTSUPP?
+
+ntfs_dio_alignment() only returns 0 for resident files without delalloc.
+For non-resident compressed, encrypted, deduplicated, and QUERY_STREAMS
+files, ntfs_getattr() reports non-zero alignment even though
+ntfs_file_open() or the read/write paths reject O_DIRECT with -EOPNOTSUPP.
+
+Callers relying on STATX_DIOALIGN will attempt direct I/O on those files and
+fail with -EOPNOTSUPP rather than seeing 0.  Excluding those file types
+before populating dio_mem_align and dio_offset_align would match the actual
+direct I/O checks.
+
+[Severity: Low]
+Can calling ntfs_dio_alignment() from ntfs_getattr() race with concurrent
+updates to ni->ni_flags and ni->file.run_da.count?
+
+ntfs_getattr() runs without holding ni->ni_lock or ni->file.run_lock, and
+ntfs_dio_alignment() reads both fields with plain loads:
+
+CPU0                              CPU1
+vfs_getattr_nosec()               ntfs_file_write_iter()
+  ntfs_getattr()                    ...
+    ntfs_dio_alignment()              attr_make_nonresident()
+      is_resident(ni)                   ni->ni_flags &=3D ~NI_FLAG_RESIDENT
+      ni->file.run_da.count           run_add_entry()
+                                        run->count +=3D 1  <-- data race
+
+Concurrent statx(STATX_DIOALIGN) and file writes or truncates cause an
+unmarked data race on these fields, which triggers KCSAN reports and risks
+compiler load/store tearing.  Using READ_ONCE()/WRITE_ONCE() or locking
+around the reads would close the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218101202.2411=
-19-1-zwwe1f@gmail.com?part=3D9
+19-1-zwwe1f@gmail.com?part=3D10
