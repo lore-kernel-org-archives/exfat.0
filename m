@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700859;
-	b=EJHbn2DM6Lj72uNfrmifeLuuM12U1mjGeG/pAH6sngMtlLrb6WT9SHQENufmp/SKfu6R
-	 e+3G50eAOwuns3WPTpKAH8iGTu7lfks+X8+lfdKkucBC6j+yOsjUIhJl2IjBfkxFnpJm7
-	 gaQ0nzXs0qGaj6Qr2aBUjC7R2tpneFLl0B7YrdHGSpKEVCpfQoXFGhcZGAVQDyY/rUOZ4
-	 SfH3YHCgQPEPNHbSVAjWwpTk2qmoZx7IcVuH1G23NxTO8XSmei0q7FtXkUTZ5GCbUwrW9
-	 lLadIUEsDwTCBZPAIPBljY8unUDnGPeOVcab5h4tBvIjPHqJ3CeN2ahjnOLGKbuBcIA==
+	t=1797765042;
+	b=qbABLZTgrMYsyYbGAgYFOIyzyDX4SHBjoWejrzW8H0ExqItYl0CIBP1Lsrb3OIJQgdT0
+	 9R/R9sQGU+BcH3+x43jPqzqxg19N604YR309/q+rgl+2IzQPZmcDhA+cyZh6kJF82DCCn
+	 aajihe2+zAEPChFV0swX+kOyS8gykY43HnQ3Ec0BvSD2O9DqmFyrPGir4+lpt9Pn9QhYT
+	 LHKdTxMQDCUBlf53h0EJGS720jdt0xIoHiUzp75PpCeynoa8LzX6W6ENdbVU+icnp6ph4
+	 RSnpBtvB10w6ngGXaZgKIwMczfJV8yyS4wA/0XvT/kcUQFDkNCfT0/9R9w87NYZeR3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700859;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Eari/qR2xLPFO9jMuWPOKBTkrE3ef0F7RQhphj7aDZ0=;
-	b=CSOCuB0aclkZt4bjoE7gGrpNL6ZgtPajZPpTYs0jEjdXxx61rmIBe+U4/MtHjYmpDiYH
-	 HhSLKMi7RPQrQY6Xvvw11jYTRC7kcelxMzsnytpWFLrgfEmI0fok6QxU7z7zPw8hT14mX
-	 wa3wNhKn3IglkMtX6lB/RnLVeUa/JEJE/3UuUUSGQFyGDR/deShRzA0JTGCtbNvb5ucl2
-	 jM+DGJ7zsSOi8mxBhVxDD7teJHs/Nkmst+Y93xgT+3WN6atcwFii3bvMUnEXZtadcg1Xn
-	 dBvWbxSt1brzX8Kt1e+kH6KI3Pmdgo8EktWXO6NYGJJacNPWnKwiY+k5j5O/fooq9LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797765042;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=S4EnA6PNlgzdNHK5nQhxaNyeuDT0oun7g6c4pUQhWO0=;
+	b=B6FJzKCejlg7qMsYAsaEj29gvM4k1eFHIQdzYIn7Q/q7sFwxB9iVLFcmUbo5iwBjN2eW
+	 eG9V/iL3dLwMhjLwN6vJrIihr+kZUTuozpAfDS04WvRxAoVGlM0SqAmIHjwi2hx49XHfN
+	 /Bn7icFTuUUrQ/SPIH1hv5RxXGVdiQyaiTLkpLTV2+Yz0WTmvTcqYW8J7xVsJP4M8Ti3U
+	 CRVnRq2RGZo95iqJ6YXt/traTmkULq1pps9Dbcqsjgtagv5VwN9ZHBJaQcDqiO9vew0tE
+	 uGYHtPnSpjyf6GAP2WG9OvI2XUUZiW6WtEKFO89LjWs9j5aLXnSxAzYZ7ePlNDrnMYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ny7650AF;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCL3Jb5z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 286C1606A32F
-	for <exfat@lists.linux.dev>; Sat, 19 Dec 2026 17:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 286C1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F23606A332
+	for <exfat@lists.linux.dev>; Sun, 20 Dec 2026 11:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ny7650AF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
-	Content-Type; bh=Eari/qR2xLPFO9jMuWPOKBTkrE3ef0F7RQhphj7aDZ0=;
-	b=ny7650AFTieChUUiMqKdWOizNcN1WlZ6PlfmF4ikgmnWAqhrZ5B5Q3VDAuNKtY
-	D2+Jx13xuJ6Qr8/iNArSVGEf16lP5+juwbGrg5Q5iSxs6dol1lczSoaY9psCQiRV
-	FrMmG9zF+Cc0kxzJsbjkMQveRz64zUUgGCs2+YyX8hqx0=
-Message-ID: <bc9ad44b-d1bb-4665-b3d3-990690c3b726@163.com>
-Date: Sun, 20 Dec 2026 01:19:58 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCL3Jb5z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2922F1F000DC
+	for <exfat@lists.linux.dev>; Sun, 20 Dec 2026 11:10:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797765042;
+	bh=S4EnA6PNlgzdNHK5nQhxaNyeuDT0oun7g6c4pUQhWO0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=aCL3Jb5zK4aZkz3RBtSNpNnCr/2xDiBuOsVh7RVeXqgXkzC/avplYoxFX7BeP950D
+	 hVlN8v54NDuiPSUQmFz4Hb3AQpD2f8tm2V/keQApl4nmPrb7Kg9mzbvoRzdwaaRBtd
+	 M/q1pyi+1X49eTUaGxFpsWeivxQcLwXFHGJ3u1MMmFO6ENT9UQ9uvIu6NepxT+qFhD
+	 Ut3rNO04k0oDtq4jw9x3fth8OvKOUOpqa7laWvjuJ+SnBL8jIES4ZfIZHumF/kynGm
+	 ueFB7dADnCNIQqbBwHGDiXZeq05n3JT841VWmGpFIa8BYnZuefA6IF9+LvOa2Dxbam
+	 VIazUofLFc9qQ==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c598afac7ebso230008266b.1
+        for <exfat@lists.linux.dev>; Sun, 20 Dec 2026 03:10:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEu99ytrovfMaya2vgUCjnDydTrHPnio7LvS+FS3HL6etL/RfO1ns2GAFxz1yBDeFtyvhl0Yw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFkKvet89HSEn/mlvKixC/HppugXtDNRplAJoSmM443T1QLipEv
+	qVxJX5vtbRf8EU60lxDtiAa3twhVNEeU+I/1H8hjjrtKUXvA1QwwgcmdaDycj8hoGnWJc7EIPfO
+	jhjVFyEk71FC8IH+39pwu0ijoUKcxJIQ=
+X-Received: by 2002:a17:907:1c93:b0:c59:890d:92bb with SMTP id
+ a640c23a62f3a-c599c694ed3mr217757366b.27.1797765040821; Sun, 20 Dec 2026
+ 03:10:40 -0800 (PST)
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -51,84 +59,49 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v14] exfat: add EXFAT_IOC_COMBINE to append a file's
- clusters to another
-From: Shaopei Zhu <shaopei_1012@163.com>
-To: Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo <sj1557.seo@samsung.com>
-Cc: Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- Matthew Wilcox <willy@infradead.org>, Andy Lutomirski <luto@amacapital.net>,
- David Timber <dxdt@dev.snart.me>
-References: <20261201203802.1008792-1-shaopei_1012@163.com>
-In-Reply-To: <20261201203802.1008792-1-shaopei_1012@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PSgvCgDnQhq+vCZrQM0dMA--.15103S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrW8Xw4fZFyUCF4DXryrWFg_yoW5JrWDpF
-	WFgw1rKrykJr17Crn2van7GrWFvrs3Ga43Jrn0q34rZ3WYgr1Iv348Kw4jga9rCw4xZr1j
-	vr4Fqa4UW3sIgFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UY0PhUUUUU=
-X-CM-SenderInfo: pvkd01phlbiiirs6il2tof0z/xtbC6R-CUWsmvL-9qgAA38
+References: <20261130014448.2114125-1-dedemorow@gmail.com> <20261219114659.83985-1-dedemorow@gmail.com>
+In-Reply-To: <20261219114659.83985-1-dedemorow@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sun, 20 Dec 2026 20:10:27 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9xD82vda8GYNrjX-=Ah898V7g=JQb_RboV1Qhh=Gr8nA@mail.gmail.com>
+X-Gm-Features: Aa3M54pgAJyaTBbmE6im4MsVL1de61nHhM0k3ZHKM6lBvxW-vFwuCqAgG5ZFe-Y
+Message-ID: <CAKYAXd9xD82vda8GYNrjX-=Ah898V7g=JQb_RboV1Qhh=Gr8nA@mail.gmail.com>
+Subject: Re: [PATCH] exfat: add KUnit tests for checksum and entry count helpers
+To: Andrey Zakharov <dedemorow@gmail.com>
+Cc: sj1557.seo@samsung.com, yuezhang.mo@sony.com, exfat@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Namjae, David and all,
+On Sat, Dec 19, 2026 at 8:47=E2=80=AFPM Andrey Zakharov <dedemorow@gmail.co=
+m> wrote:
+>
+> Hi Namjae, Sungjong,
+>
+> > Add a small KUnit suite covering exfat_calc_chksum16(),
+> > exfat_calc_chksum32() and exfat_calc_num_entries(), which have no
+> > tests so far. The tests check that the skipped byte offsets depend on
+> > the checksum type, that a checksum carried over between two calls
+> > matches a single call, and the boundary values of the entry count.
+> >
+> > The three helpers are exported with EXPORT_SYMBOL_IF_KUNIT() so the
+> > test can be built as a separate module, as done for hfs and hfsplus.
+>
+> A gentle ping on this one, in case it got lost in the traffic.
+>
+> Is there anything you would like me to change or check? I'm happy to
+> respin it, split it up, or run it on another configuration if that
+> helps.
+I'm in favor of adding KUnit tests to exFAT, but I don't think the
+current test coverage is sufficient to justify the maintenance cost
+of a new test configuration and three additional symbol exports. Could
+you send a v2 with more meaningful test cases and a clearer rationale
+for introducing KUnit tests here, including what kinds of regressions
+these tests are intended to catch?
 
-Following up on the exfatprogs discussion [1], here's why we have
-two files to begin with and what we save by combining them.
+As for your questions, I'm fine with using EXPORT_SYMBOL_IF_KUNIT(),
+keeping the tests in fs/exfat/ as a separate module, and adding a
+.kunitconfig file. My main concern is the usefulness of the proposed
+test cases.
 
-Our mobile app uses timestamps to match gyro and accelerometer samples
-to video frames for stabilization after capture. It also needs exposure
-timing and rolling shutter readout timing. We want users to be able to
-copy just the video and still adjust stabilization and horizon leveling.
-
-Our MP4 muxer writes video independently of the sensor recorder. The
-app expects a trailer after the MP4 boxes. We don't know where that
-trailer starts until the muxer finishes, so we stream the sensor data
-to a temporary file on the same exFAT volume.
-
-   Recording:  video.mp4   [MP4 boxes ...]
-               motion.tmp  [timestamped sensor and exposure data]
-
-   Final:      video.mp4   [MP4 boxes][padding][sensor trailer]
-
-The application handles the format and alignment. Once the destination
-is fully written up to a cluster boundary, EXFAT_IOC_COMBINE transfers
-the source clusters without rewriting the payload. The application
-then unlinks the empty source.
-
-I tested v14 in an arm64 Linux VM with 128 KiB clusters and I/O limits
-of 90 MiB/s read and 30 MiB/s write. For 128 MiB of simulated video and
-a 16 MiB trailer, the medians of three runs were:
-
-                                     copy_file_range    COMBINE
-   Append and cleanup                     553.05 ms    19.25 ms
-   Device writes during that phase          ~16 MiB       2 KiB
-   Extra space before unlink                 16 MiB           0
-   Total stop time including writeback      5.256 s     4.720 s
-
-Most of the stop time went to writeback in both cases. With a smaller
-trailer (about 152 KiB), copying won: 5.05 ms vs 14.27 ms for append
-and cleanup.
-
-A muxer that accepts asynchronous metadata can avoid a merge entirely.
-At 60 fps with delayed sensor batches, median frame submission latency
-was 25.18 ms when waiting for each frame's metadata, 2.63 ms when
-batching it in one file and 2.70 ms with separate files. The ioctl
-helps when the two files already exist on disk.
-
-These tests used synthetic data and real filesystem operations, without
-a physical SD card or production muxer. All 33 runs passed byte-for-byte
-verification after remount.
-
-David, the multipart download case could also fit if the parts meet
-the alignment requirements. I haven't tested that workload.
-
-[1] 
-https://github.com/exfatprogs/exfatprogs/pull/412#issuecomment-7870916582
-[2] Diagram: 
-https://github.com/exfatprogs/exfatprogs/pull/412#issuecomment-7870921673
-
-Thanks,
-Shaopei
-
+Thanks.
