@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297138;
-	b=0DpgdMQssvnV8In+Hjs2/zU8r3a0Z0UxuXLzdx2VkHk8uKPgiE1r4gkppzO3y1ErgqD8
-	 +AwyRNBvjhsLMhskxAZ7La9iRyTe2gra6JnAEe2PkDYMg+g0DHH2GtUDf56OGpdmRpRMI
-	 K5xjQdyY0ub3zWE1SUe4CNWS2vvgkqtoHVY41Stiz5dgrj6kK61Kjmxb0j5RV/m8Po5Y4
-	 2D4+GuPDAcGqYretFYshDFpoCYKRM6GwYV6H+9njxt/HuJmb9rR9GhGlgLOwLZLP6lX0K
-	 cPqG/x5WOeE6sgDa74A+ks7h6E3kmt/pe2IO4VCqOsSRllnHpxEbVMyDeVNEdOT0e/g==
+	t=1798328669;
+	b=3/QQeShR/aZqvq2cIT7dhZSV1kzPC4eHaYkGMSrNJUvz3h3E2+GgJvz9gjaCIWi3TZ+n
+	 ibzJZXKdPrh3pfCQyWnaqKLklXplhXsPOlrzJiwTusT+1SG+sVqOLaFw7xXUgUZstV59u
+	 upCrDHjUAqt4BHAtqHoP9qtpDq6qMG3e8NiWXeot8s6UrnEPwXblnW+I2Vq10X1wamD6V
+	 8ddXY63/VF/OpJeEla5giUIdgPeMKtBzCbZ2/8a40vdtEbPB2U/VZIxZb3pZHRJWHoAoP
+	 DNtNFyTw+nS6J7bOApM+fckv5R4MU0ODL9kSwmFBLff3kmFisZsE9PXIMmvkYMDMK3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297138;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=0U/PvA5WynrtVgONOVhb6/wtxNqthEQTTqafXBiHVeY=;
-	b=S3RRUlqTtEZWtJvYzC73EzPKFMUH4Efgu/5AUDzygBYmr58MlOcqw9maRvJEUp3OK9Bv
-	 7jKPG+9o+9kvjm7fEie0PiT6NZUzsW5nuVQnaK1qRcKYSxd3diA2/OKYhcsIKazLxo9tu
-	 mW4J7tOvxC0Bc7bHtOcl93rxPTQV/dIrxZen4wxPGk7Lsl6BnEu1Ih3gYtSmC1ZyNq5OE
-	 YVY70d+fe7Q/zO8E0WDsIhR6X9SHEIM4GYTIQRxuE/73oNViOT2WRkUZIErSMA2gbPIdm
-	 uU22ypaH67iBvpc2O3npKsaA7qPc9P9OcuD6VKLz4M+hrDQFn6Fnmty4w7m6lxSUJHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798328669;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MK5Hj9cLqWGfsnWAOQy13O43sm+JRvLPA3wC/ydRu8Y=;
+	b=ZI0K+P3u2ss+8Yl6n6TwoMiZ7Zb6ZX6GXrPfA/Z/9JLpyq6lvjAUAz6pIudTUugPFIrD
+	 fu1UWFwtDoU4lGR7cQ0hU3XRHE9+v3x6dtWsSs8P4oOIT9kiauJZemG5ukACxcDZABByX
+	 SOWKUNDRw6EkgYvBzwdSY3h919Zzdmkpyoc9U/QHwp8husr9zkcggAFkeVrqn8/9aPaag
+	 IyGU4q3WoHSyD1doWFku/Yo+SxPJHEDgG4v47gLMScfcAvSGemMlwHG8oYJ+/w//q4uwe
+	 cineOtg6qqmumuwAl2n/oS9PvAZgnrJbvZ9/mtPJfzhuuwZeBit7aHzV417RJ0hGftg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H3iXvdZ8;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQbYV2SP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A40E606A31A
-	for <exfat@lists.linux.dev>; Sat, 26 Dec 2026 14:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A40E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E11606A31F
+	for <exfat@lists.linux.dev>; Sat, 26 Dec 2026 23:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H3iXvdZ8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=0U/PvA5WynrtVgONOVhb6/wtxNqthEQTTqafXBiHVeY=;
-	b=H3iXvdZ82d2b4Z1NKeJQYeWVjlqczks8yYZ1K0hNv4rW/VSilVWnFwrtES5ILi
-	czo8uDucAaj3Lr7ZUaUi7oS4ZpRdOgRa8LU5CieBLUmLLs7ReNoM1AauMrmMKwO9
-	CDYF2OgwSy/9UmARO+WAy32F9xQzQJY3yA/sHNUc1SxVw=
-Message-ID: <93b0a8bf-a363-4b08-b9da-cc3d0afa53f3@163.com>
-Date: Sat, 26 Dec 2026 22:58:43 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQbYV2SP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91C3D1F000DD
+	for <exfat@lists.linux.dev>; Sat, 26 Dec 2026 23:44:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798328668;
+	bh=MK5Hj9cLqWGfsnWAOQy13O43sm+JRvLPA3wC/ydRu8Y=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CQbYV2SPEdpRz1xkOi1AK2Am1Sc4OYKDhuUgw3wnImUpjJyt9xjlXggBoXxN5yq1V
+	 imU5D2nOdG9wy6V2lQW6dX4i4sHyG3Rlmx7OPKJ0M1XOv7EoKCTcrsLImOH2JLnUog
+	 oFtj1CRmWTYxANd5NfII7Zu7G4s2xU/RSz6YNdOKoiTpR253oo9T64Qx+vRBLzRFCz
+	 ZYCMJfjavs5KUbxuMttQXNWc5ek7RNZmzIFp5S6bYEIaN0qzQA7g2yZq+tD0hkTqsO
+	 5q5MydlKNNYjsVx4XL2suImGXygXXzXB/Ot8o3W3eED2M+J33Yk8yrqiPlpNAahdMP
+	 kEBbNuqDOZYXw==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c566eb60272so672333566b.1
+        for <exfat@lists.linux.dev>; Sat, 26 Dec 2026 15:44:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFugNJ2F53+aBLC/Yw67+E80SIcT/Bqhf5Nn3UbmaMvYQ/dBgJAQl3rmKcrHzUCBqpBbfXZ/A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFsmXQcyYwoSeIfyXoG5Hcx2S6pIeeRoUujFyt3IC2sUciW4Srt
+	sFiMxwr33Ays8qyn1dsCFMCEAbJPeBRTu8yQXczU12rRfQ26HG/syu6TIfx9DiBNYhcS/4WxRNk
+	/JutzgdaZh0DIF2cDGq+cBxtpuSrE1SY=
+X-Received: by 2002:a17:907:3f8d:b0:c4c:eb16:4014 with SMTP id
+ a640c23a62f3a-c59ea5e3064mr876775666b.1.1798328667265; Sat, 26 Dec 2026
+ 15:44:27 -0800 (PST)
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -51,87 +59,38 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] exfat: skip same-block stream lookups in exfat_readdir()
-To: Qijun Xie <xqjun0315@gmail.com>, linkinjeon@kernel.org,
- sj1557.seo@samsung.com
-Cc: yuezhang.mo@sony.com, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org
 References: <20261226065325.379610-1-xqjun0315@gmail.com>
-From: Chi Zhiling <chizhiling@163.com>
 In-Reply-To: <20261226065325.379610-1-xqjun0315@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PigvCgAXBzIj1i9rSCwHOQ--.29767S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WrWUXFy7Xr4DAr13KF15urg_yoW5JFy8pr
-	WYg3W5KrWxJry3ur1xG3WIqa4I93yrW3W5GrWUGryUurs3Gw4S9ryxKFWjqry7u393ur1I
-	vFWUKF1DuwnxWFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDcTQUUUUU=
-X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC2wNkAmsv1iP8cAAA3D
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sun, 27 Dec 2026 08:44:14 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8hd6jDBRAuvXS5wCWEc4RdeK3EHBFJV5gRHW68n_ZTFQ@mail.gmail.com>
+X-Gm-Features: Aa3M54po8SnQ059PH8vX85dSLwrqLIgKPK39qeqTnLyiF_-HU4Z-Im__ZfRRDEc
+Message-ID: <CAKYAXd8hd6jDBRAuvXS5wCWEc4RdeK3EHBFJV5gRHW68n_ZTFQ@mail.gmail.com>
+Subject: Re: [PATCH] exfat: skip same-block stream lookups in exfat_readdir()
+To: Qijun Xie <xqjun0315@gmail.com>
+Cc: sj1557.seo@samsung.com, yuezhang.mo@sony.com, exfat@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/26/26 2:53 PM, Qijun Xie wrote:
+On Sat, Dec 26, 2026 at 3:53=E2=80=AFPM Qijun Xie <xqjun0315@gmail.com> wro=
+te:
+>
 > Commit 6b151eb5df78 ("exfat: code cleanup for exfat_readdir()")
 > stopped reading valid_size from the stream entry. After extracting
 > the name, exfat_readdir() still looks up the stream entry only to
 > drop the buffer without using its contents.
-> 
+>
 > When the two entries share a block, the file entry lookup has
 > already checked the cluster bitmap and read that block. Skip the
 > redundant location lookup and buffer acquisition in this case.
-> 
+>
 > Keep the lookup when the stream entry starts a block. This preserves
 > the bitmap check when crossing a cluster boundary and the readahead
 > at page boundaries. The entry set validation is unchanged.
-> 
+>
 > Made with an AI coding assistant, reviewed by the submitter.
-> 
+>
 > Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
-> ---
-> Tested on x86-64 under QEMU with lockdep, using 512-byte to 4 KiB
-> sectors and 512-byte to 32 KiB clusters. Checked getdents64() names,
-> types and offsets, including seeks around block and cluster boundaries.
-> 
-> With temporary instrumentation, one scan of 512 short names on a
-> volume with 512-byte sectors and 4 KiB clusters made 32 calls to
-> exfat_get_dentry() for stream entries instead of 514 (including two
-> retries at buffer boundaries). The eight readahead calls targeted
-> the same sectors. These are helper calls, not physical I/O counts.
-> 
->   fs/exfat/dir.c | 11 +++++++----
->   1 file changed, 7 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
-> index 46514b13be..1c9d9ce982 100644
-> --- a/fs/exfat/dir.c
-> +++ b/fs/exfat/dir.c
-> @@ -140,12 +140,15 @@ static int exfat_readdir(struct inode *inode, loff_t *cpos, struct exfat_dir_ent
->   				dir_entry->namebuf.lfnbuf_len);
->   			brelse(bh);
->   
-> -			ep = exfat_get_dentry(sb, &clu, i + 1, &bh);
-> -			if (!ep)
-> -				return -EIO;
-> +			/* Keep the location check and readahead at block boundaries. */
-> +			if (!exfat_block_offset(sb, exfat_dentries_to_bytes(i + 1))) {
-> +				if (!exfat_get_dentry(sb, &clu, i + 1, &bh))
-> +					return -EIO;
-> +				brelse(bh);
-> +			}
-> +
-
-The current version is fine with me:
-
-Reviewed-by: Chi Zhiling <chizhiling@kylinos.cn>
-
-I think this part of the code is worth some refactoring. I'll try to 
-work on it when I have time. Of course, anyone else interested is 
-welcome to take it on as well.
-
-Thanks,
-
->   			dir_entry->entry = i;
->   			dir_entry->dir = clu;
-> -			brelse(bh);
->   
->   			ei->hint_bmap.off = exfat_dentries_to_cluster(sbi, dentry);
->   			ei->hint_bmap.clu = clu.dir;
-
+Applied it to #dev.
+Thanks!
