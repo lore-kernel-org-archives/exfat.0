@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706187;
-	b=eU29h8ym37zLGpClH8TSFQzAVHawKZ9GuK4G3NISeK6TPbcKPkHLxXOLnW5mKGWOkIgh
-	 AoC6UqFSX8YdWD6jVQ/4TYroTln51KllO8ycqqFIw774BZQcnQz6Qv5RiLqfJ85SmMewS
-	 kXklLygsJY6RSSfBxLrrpb4Qm6beTKTzQCN46Mx2K8kiGJ6XMPPjkr5LObtl5JeHn4RAU
-	 /iTLb+0ZMQAwrs1TPyknt+L3KrCOQqFE4aU1EYu8pS+0ZsxvHFtakGCcOwjzXJE5dNovg
-	 D6JZncDLR68eBT9Q6PRZ3PS7yilKNrHwS9zm89uU869luTeOd5ZdNspvnL1sf2JzjLw==
+	t=1798708744;
+	b=ab2AY6u/MhNqw/POiZRKDCa9ZCXj7Ti4nJDDtWgEad6Bkv5pbbeq9g6IuoA2yr+UIZQ+
+	 vzdnS8GuIMWmdFSRlW9/fsLb2hxpSMVw4Oz5tPq4khnbwzrJIKGFmtyhZgpaR+WVx9eRs
+	 5rkblcsOMqzTHRujBiZc0BU4zrqGbq7pYBuAfwdMEcDSsOsuTZ23zv+zUnd/pJk5OUPwi
+	 oc6RixEn+gq3F9lQXgOeiTni28IHCsimwtBX31/1eNR5fIS2VtJEhubgYFzuM58IKmM11
+	 fdbuU7MTjYH+yuHWDLPRzPjiiNb2MQazfhzlBNhb4gcPa6sYdxS7DfBwTsQqSgfACjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708744;
 	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=BMqCwuKbkiMzFZmx7dSicrsIihUxYvIka/pUFDJJFsY=;
-	b=rPPT9Sw0qnsVg632Wv55T+auhH9NLaZtnkivlAudVK5ugiYa/q2QiodUxHLnu3KG2m6N
-	 Uypwkbmk+PXguBfaDaoMt6tLWAvE1czYsVOO/tCISdFJISWD0JHZ578QhEXZoEhilHdSF
-	 In5rvZNnibH0NV9nFJCt0oyhp5j+HT6f32UKEOyKFyLjhMHgG+8ekkisSMZS9ZF8mMevf
-	 TLmd39kkQiY8Vf9IJjuDM+wzIZ5Bcfgg3foULZJgPzaJ+hUxmGbe6w4Uo61DRzoEpDmX4
-	 tUpPOoQsczb3SxwW5MSu44tljXp2p31dyT6sNE/vliQUK7emsJ+WO6QJ6y7k8QlLr7A==
+	bh=ZIVHVEkdIw/AN+hnMwezk0J/3zxtQaXceZ2YejooLfs=;
+	b=bLjrY8jptr41dsuGG+Q+doCE98Xq2A+CX/QvJSMynRwllwEEHgztQikLp/s7m7OiZ2Nk
+	 NIaPemrak5TYKzFtJAfGWxc+eTxYSV4w52oRIdLxMZLqEQVV3eSMOxtAdD9JXN+vvabbe
+	 NpthaEInYfmZUOGORAE6PJGUhNnABb9BJeeoQGZk/PTN6CRahDs7o0C9Gg+n7I9X6THAc
+	 8HizDPLnrleHih29v5G+udzLZo2upAtn8/giknEgGyDy6y29LcsUR46HCRZzl6u8V/HO6
+	 TGX4vvWrkeuT1MptOn/vr8tgEvNZ3shWS8oXhhjgF2IcSlzq6bgyFC3ji9rjGUdIGyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sz8DJCNY;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k7e6Yqm2;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1E9606A31F
-	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 08:36:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B1E9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED05606A31F
+	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 09:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ED05606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Sz8DJCNY
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k7e6Yqm2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=BMqCwuKbkiMzFZmx7dSicrsIihUxYvIka/pUFDJJFsY=;
-	b=Sz8DJCNYo8e+n1dgUg2gQFQDZD06yu1SzWGRbtP9a4LCdUkreArYYxtS1ie0nK
-	Se1IMhRlDrL75xEybhoRjRvxzA4mnAy7MTcFeY8UUs7HBEz2ZA+5JNZevReIFc6p
-	WCaejH43+izrELiK/x05T7WkOdqIaf0QyhoJRXyD9lhCg=
-Message-ID: <e3fc019f-14e8-4d16-b92a-6c47fcb183f0@163.com>
-Date: Thu, 31 Dec 2026 16:36:10 +0800
+	Content-Type; bh=ZIVHVEkdIw/AN+hnMwezk0J/3zxtQaXceZ2YejooLfs=;
+	b=k7e6Yqm2vOq790gfYS2fDfArUZj2djB/hQZqT5tsxGnzZQLRLEVvjAu2tgX3zu
+	351BeZ/04p/oYpWrZIcS8fPWJgirW3RdgpQXdfjQXPvw6tmZksCt92SgwZeQWTqO
+	JPBW/vNFYbiTcQP06RNLoIqc7/kjoOK2zgyAaMYGsR/uY=
+Message-ID: <ba81c951-8da6-4fa7-b1af-1b096fabe7a1@163.com>
+Date: Thu, 31 Dec 2026 17:18:43 +0800
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -52,119 +52,128 @@ List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] exfat: report which option cannot be changed on remount
+Subject: Re: [PATCH] exfat: support FIEMAP for regular files
 To: Qijun Xie <xqjun0315@gmail.com>, linkinjeon@kernel.org,
  sj1557.seo@samsung.com
-Cc: yuezhang.mo@sony.com, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org
-References: <20261231010213.255074-1-xqjun0315@gmail.com>
+Cc: yuezhang.mo@sony.com, exfat@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, hch@lst.de, preichl@redhat.com
+References: <20261231010318.257832-1-xqjun0315@gmail.com>
 From: Chi Zhiling <chizhiling@163.com>
-In-Reply-To: <20261231010213.255074-1-xqjun0315@gmail.com>
+In-Reply-To: <20261231010318.257832-1-xqjun0315@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:QCgvCgD3X7j6EzZrt4nROw--.60955S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJw1fCFWUJF4Uuw1rtryUtrb_yoWrXr1Dpr
-	ZxK34DGr18t3WfuFs3WF48Wa4Sv3s7A3WrAF92qw4kA3sFk3WUK398try5Wa47uFWSkr12
-	qF4rKF4YgwsFkFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U2JPiUUUUU=
-X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC9xtrCWs2E-uMwgAA31
+X-CM-TRANSID:_____wD3X+rzHTZr74H_Tg--.42811S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxurWkWrWkuFWfKF1xXFW7twb_yoWrCr4fpa
+	98Ka13Gr4fXa4fWF1fGFWUZFyS93WrKF4UZryfX3s8ZFyDtrn2kF18KFyj9F15Jw1kCr42
+	qFn0gryUGwsrCrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRSPfJUUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC3BXsims2HfVolQAA3n
 
-On 12/31/26 9:02 AM, Qijun Xie wrote:
-> When a remount tries to change a setting cached in inodes or dentries,
-> exfat_reconfigure() returns -EINVAL without identifying the setting.
-> For example, a caller that passes both errors=continue and a different
-> uid gets no indication from the fspick() file descriptor that uid is
-> the problem.
+On 12/31/26 9:03 AM, Qijun Xie wrote:
+> Allow tools such as filefrag to query the physical layout of exFAT
+> files with FS_IOC_FIEMAP. Use iomap_fiemap() as suggested in the
+> discussion of the earlier generic_block_fiemap() proposal.
 > 
-> Return the name of the first changed setting from the existing checks
-> and report it through invalfc(). Keep the comparison order and report
-> the effective mask (fmask or dmask) when umask changes both. The legacy
-> mount(2) path gets the same diagnostic in the kernel log.
+> The seek mapping reports a hole at the exact valid data length, even
+> when the rest of the file is allocated. FIEMAP would skip that space.
+> Clear IOMAP_REPORT for the lookup, as swap activation does, so that
+> fully unwritten blocks are reported as FIEMAP_EXTENT_UNWRITTEN.
+> 
+> Round the lookup out to filesystem block boundaries since exFAT can
+> return mappings trimmed to the requested byte range. Take the inode
+> lock shared for each lookup and drop it before copying extents to
+> userspace.
+
+Hi Qijun,
+
+In exFAT, VDL has byte-level granularity, while the mappings returned by 
+the current implementation are block-aligned and cannot reflect the 
+actual unwritten boundaries. So I think whether implementing 
+FS_IOC_FIEMAP for exFAT is worthwhile still needs further discussion.
+
+Thanks,
+
 > 
 > Made with an AI coding assistant, reviewed by the submitter.
 > 
+> Link: https://lore.kernel.org/r/YPao+CL6Cm1ZetBs@infradead.org
 > Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
-
-Looks good to me:
-
-Reviewed-by: Chi Zhiling <chizhiling@kylinos.cn>
-
 > ---
-> Tested on x86-64 under QEMU with lockdep on exFAT volumes with 512-byte
-> and 4096-byte sectors. Checked all nine fixed settings via fspick() and
-> fsconfig(), including mixed options and umask. Rejected changes still
-> returned EINVAL, with a diagnostic readable from the context fd. Also
-> checked unchanged settings, changes to errors= and legacy mount(2).
+> Based on the exfat dev branch. Tested under x86-64 QEMU with lockdep
+> on six sector/cluster size combinations. Checked filefrag output and
+> compared the reported physical offsets of a fragmented file against
+> the unmounted image. Also checked unaligned requests, preallocated
+> tails, SEEK_DATA/SEEK_HOLE, concurrent truncation and swap activation.
 > 
->   fs/exfat/super.c | 44 +++++++++++++++++++++++++++++---------------
->   1 file changed, 29 insertions(+), 15 deletions(-)
+>   fs/exfat/file.c  |  1 +
+>   fs/exfat/iomap.c | 29 +++++++++++++++++++++++++++++
+>   fs/exfat/iomap.h |  2 ++
+>   3 files changed, 32 insertions(+)
 > 
-> diff --git a/fs/exfat/super.c b/fs/exfat/super.c
-> index b6e826e4a..b440a8706 100644
-> --- a/fs/exfat/super.c
-> +++ b/fs/exfat/super.c
-> @@ -789,6 +789,31 @@ static void exfat_free(struct fs_context *fc)
->   		exfat_free_sbi(sbi);
+> diff --git a/fs/exfat/file.c b/fs/exfat/file.c
+> index 302e404ba..4ef5bde10 100644
+> --- a/fs/exfat/file.c
+> +++ b/fs/exfat/file.c
+> @@ -1381,5 +1381,6 @@ const struct file_operations exfat_file_operations = {
+>   const struct inode_operations exfat_file_inode_operations = {
+>   	.setattr	= exfat_setattr,
+>   	.getattr	= exfat_getattr,
+> +	.fiemap		= exfat_fiemap,
+>   	.fileattr_get	= exfat_fileattr_get,
+>   };
+> diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+> index 2479840c6..191761400 100644
+> --- a/fs/exfat/iomap.c
+> +++ b/fs/exfat/iomap.c
+> @@ -192,6 +192,35 @@ static int exfat_write_iomap_begin(struct inode *inode, loff_t offset, loff_t le
+>   	return ret;
 >   }
 >   
-> +/* Settings cached in inodes or dentries cannot change on remount. */
-> +static const char *exfat_changed_fixed_option(const struct exfat_mount_options *old,
-> +					      const struct exfat_mount_options *new)
+> +static int exfat_fiemap_begin(struct inode *inode, loff_t offset,
+> +			      loff_t length, unsigned int flags,
+> +			      struct iomap *iomap, struct iomap *srcmap)
 > +{
-> +	if (new->iocharset && strcmp(new->iocharset, old->iocharset))
-> +		return "iocharset";
-> +	if (new->keep_last_dots != old->keep_last_dots)
-> +		return "keep_last_dots";
-> +	if (new->sys_tz != old->sys_tz)
-> +		return "sys_tz";
-> +	if (new->time_offset != old->time_offset)
-> +		return "time_offset";
-> +	if (!uid_eq(new->fs_uid, old->fs_uid))
-> +		return "uid";
-> +	if (!gid_eq(new->fs_gid, old->fs_gid))
-> +		return "gid";
-> +	if (new->fs_fmask != old->fs_fmask)
-> +		return "fmask";
-> +	if (new->fs_dmask != old->fs_dmask)
-> +		return "dmask";
-> +	if (new->allow_utime != old->allow_utime)
-> +		return "allow_utime";
-> +	return NULL;
+> +	unsigned int blocksize = i_blocksize(inode);
+> +	loff_t start = round_down(offset, blocksize);
+> +	loff_t end = round_up(offset + length, blocksize);
+> +	int ret;
+> +
+> +	/*
+> +	 * Unlike SEEK_HOLE, FIEMAP needs whole blocks and must report
+> +	 * allocated blocks beyond the valid data length as unwritten.
+> +	 */
+> +	inode_lock_shared(inode);
+> +	ret = __exfat_iomap_begin(inode, start, end - start,
+> +				  flags & ~IOMAP_REPORT, iomap, false,
+> +				  exfat_get_valid_size(EXFAT_I(inode)));
+> +	inode_unlock_shared(inode);
+> +	return ret;
 > +}
 > +
->   static int exfat_reconfigure(struct fs_context *fc)
->   {
->   	struct super_block *sb = fc->root->d_sb;
-> @@ -796,6 +821,7 @@ static int exfat_reconfigure(struct fs_context *fc)
->   	struct exfat_sb_info *sbi = EXFAT_SB(sb);
->   	struct exfat_mount_options *new_opts = &remount_sbi->options;
->   	struct exfat_mount_options *cur_opts = &sbi->options;
-> +	const char *opt;
+> +static DEFINE_IOMAP_ITER_NEXT(exfat_fiemap_next, exfat_fiemap_begin);
+> +
+> +int exfat_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+> +		 u64 start, u64 len)
+> +{
+> +	return iomap_fiemap(inode, fieinfo, start, len, exfat_fiemap_next);
+> +}
+> +
+>   #ifdef CONFIG_SWAP
+>   static int exfat_swap_iomap_begin(struct inode *inode, loff_t offset,
+>   		loff_t length, unsigned int flags, struct iomap *iomap,
+> diff --git a/fs/exfat/iomap.h b/fs/exfat/iomap.h
+> index 4b3cadf40..cae9e521f 100644
+> --- a/fs/exfat/iomap.h
+> +++ b/fs/exfat/iomap.h
+> @@ -22,6 +22,8 @@ extern const struct iomap_write_ops exfat_dio_gap_write_ops;
+>   extern const struct iomap_writeback_ops exfat_writeback_ops;
+>   extern const struct iomap_read_ops exfat_iomap_bio_read_ops;
 >   
->   	fc->sb_flags |= SB_NODIRATIME;
+> +int exfat_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
+> +		 u64 start, u64 len);
+>   int exfat_iomap_swap_activate(struct swap_info_struct *sis,
+>   			       struct file *file, sector_t *span);
 >   
-> @@ -808,21 +834,9 @@ static int exfat_reconfigure(struct fs_context *fc)
->   		mutex_unlock(&sbi->s_lock);
->   	}
->   
-> -	/*
-> -	 * Since the old settings of these mount options are cached in
-> -	 * inodes or dentries, they cannot be modified dynamically.
-> -	 */
-> -	if ((new_opts->iocharset &&
-> -	     strcmp(new_opts->iocharset, cur_opts->iocharset)) ||
-> -	    new_opts->keep_last_dots != cur_opts->keep_last_dots ||
-> -	    new_opts->sys_tz != cur_opts->sys_tz ||
-> -	    new_opts->time_offset != cur_opts->time_offset ||
-> -	    !uid_eq(new_opts->fs_uid, cur_opts->fs_uid) ||
-> -	    !gid_eq(new_opts->fs_gid, cur_opts->fs_gid) ||
-> -	    new_opts->fs_fmask != cur_opts->fs_fmask ||
-> -	    new_opts->fs_dmask != cur_opts->fs_dmask ||
-> -	    new_opts->allow_utime != cur_opts->allow_utime)
-> -		return -EINVAL;
-> +	opt = exfat_changed_fixed_option(cur_opts, new_opts);
-> +	if (opt)
-> +		return invalfc(fc, "Cannot change %s on remount", opt);
->   
->   	/* A shutdown turned discard off for good. */
->   	if (exfat_forced_shutdown(sb))
+> 
+> base-commit: 5dc3ce679ee3f4328953a3c9cb9ecdb6220adddb
 
