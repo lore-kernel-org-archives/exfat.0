@@ -1,55 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693216;
-	b=TfAbAVCEuoPM3Y2Mov2eys8oIMoItWwPx5JtgXg4Qx+hLztt97rfElyZ8yd+isoue3OK
-	 cyFWaK4vcMYl+QE+neT+JPwEdGIQumB19PUVUmoKzL80JxU5fGhbkdvZd7Fuuk3wzGcT1
-	 7ikVkxmZWXL61G4zIpWNSzPeC8SOj7wROsO3IgRrxFTYLhkixa5MACWmk03uADyJiUD5E
-	 Q5OX0k6TvEzUUjEv//t+NvEfDLUEbNr0Y0gD5Pqiw0xajiUhh/Ftl2/uppz0RqE/4iFTI
-	 R8ACTrTBY5qw2eMdbE09InMV9bUXhU7Z6k62Zp+l/fIqQj+lENErcsL6OuY2p1Eq8KA==
+	t=1798705405;
+	b=vZT4QcpqTmjRRVxJppEd4nvdnsngJbACtql7K+hDCCkkt8X8ssvfCPRVEIIndovhOG5v
+	 x9zdHs2OdXZvqSZMmrksSAdICL5GgNIu1eAVnJx7JAJvAqPvzEuy3uigDzma5dsRDFoKA
+	 ZaTVjOokLvRKeSjWpkfRFkxzOpOvhFgJXuPHJTh8Dzbjjnxor1VF1dDiP0MU4m1jsZNeb
+	 pxNK8KVlU9su1B0ZyugO/qKGEuWBkZIjuAAuyXAAPg553XR1D+C1oIwxXQDVwbg4Oos13
+	 u2YrVtVBN8wHbKCTauUaa3RvGD/HcV21SSfBhIiU+HZb3BwcGAkMC0wDdbLoAQ3VaGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693216;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=qx+wVRMl67PlbPe/3TUB7KuHilNqAP2oucmsHqo1aT0=;
-	b=4qGj/c+aX1GhKj9IhhM2MPQtdJ9HCCzlHOumC8SNt/OU0BpEkwjc3yM5IzzYGNzebXax
-	 TPz0zvsYAq35823mA/Chh7kLVN7BsHCB9BsfgvK03O5lk+xxEil1CZ4JdoGkSjJF4sHW2
-	 GCWJGo9SgCbhuA3RHap4AS9Cb8iRLHoV8XJQjI25AAvIGSyu+8HHeFC0/0TbrrKFsxa1O
-	 XbETvHZxQOFmqwZcPIYWajILPPhtd2dlItyFyQFAEItfdQ4zTPcdK26epSJph5FurGcOk
-	 Yh+UDMcOS782K6zbesOEX/Mwlhb68S81rezd/T5iEK2RuV8MvGwDxx2fhjn2tuVaufw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705405;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=6ziNOkhow+uchJ5hu6GrKDhV+T/U8gdf9uyrgazifa4=;
+	b=PAzhB5a32Ye1HK7BceUoj2WaYfbVOLcMQJx9JQNAPwo1eWbt5UKs4OPbTRGBrGVu4VGb
+	 DuVyctGQP0k5/COeppSpiX3+T1uRmvxmrxoEjkaO+TIHKJc352N7to7RrH67777R1e7Z9
+	 ahG9sKD/xjkpq2k6UieCHIvFNiDGRBb3MfcuRJRbw9R2jtyoEJ4zTyTId9+WBcbJjBo16
+	 XBWJmd3+PhUFZv3kiMrrW+hWAIu5LPXqd/5MFC+7LFOE+ewA7MrdfUe4hZ+ea/t9V4+eY
+	 mXkTX7lZQ7equ6siZL/yhAq3Na4+Hnh3yaXYEwahc4EcCsTJs37YEDpA8ubBZisgO9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6WFr35j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VKLK2k+N;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11D4606A683
-	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 05:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C224606A684
+	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 08:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C224606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6WFr35j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81EB81F000DE
-	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 05:00:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798693215;
-	bh=qx+wVRMl67PlbPe/3TUB7KuHilNqAP2oucmsHqo1aT0=;
-	h=From:Date:Subject:To:Cc;
-	b=h6WFr35jk4tOr7CCzLt24HZRFpnuL4xct4A6frZ2n0eZS/7/jaW8XIDI/nxtRzI0w
-	 e2Kt0wiiqUkVSGjNMksFjmyRupqlng6ipUrr2EjR8A7WM3vt987GMvHnhWKGSCofmV
-	 j8i1NQYjcSLeLS15oXhyrBPK/sRfg/WHI7+ITZ2cfPwg6QXvI0ail0Pu5e3iVW1Xsb
-	 sN4WS9XsDVHFkduK5zw6x7gxlNHX6xhjYOfSwbZavoBbAeLeo0PHwIpzlxSl78sZFD
-	 a+a2PxeDbWiYq2mqaqhC9H/3oVkqLWGfFyr0ZKlsD6QdwI+AcNwl/oOFVHl13Umyrl
-	 MQbWhIOsvMwLw==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c599178442fso1135056166b.2
-        for <exfat@lists.linux.dev>; Wed, 30 Dec 2026 21:00:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGRdHvLwNXjkFecO4W5/aPfFYNAoPJNsAP72rKajwJ2vLkqRA2lr8Sz5T7BFuUJwXOqkSXLCA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFkcZ0o1Wzi3UvbvJRvit719DkuoAp8XTgYO66q/mRdKhTGKgie
-	acIdRk9nUtBs7SKntkjUiOhPeS+bxl15ieonrA4WxYkpFvrfRf/+xGTl/FUYyXYzfM3ttmJx/bW
-	IMMAz3ZGJNN3DnGE2oAyHNedtXW7jefQ=
-X-Received: by 2002:a17:907:9624:b0:c55:731f:c5ff with SMTP id
- a640c23a62f3a-c59ea5ff396mr1602814366b.1.1798693214242; Wed, 30 Dec 2026
- 21:00:14 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VKLK2k+N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=6ziNOkhow+uchJ5hu6GrKDhV+T/U8gdf9uyrgazifa4=;
+	b=VKLK2k+NbfA0LBDkP9aXGTf1brs561+gpSgZaBFRob1of+rbOld4aPl3+NTgel
+	d/uMfyVhza4Q295QoHC6eCkiMO/K7CUG0hgq8Sc0HOKRAIgYuF08SHVFkDokbAPL
+	l+EpYw8kK5f/M4UY/h4kJo8eQjN4mVSCEDiPSaIrIochA=
+Message-ID: <c43f67ea-ef5c-44d8-964d-a2aee3635dbc@163.com>
+Date: Thu, 31 Dec 2026 16:23:04 +0800
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -59,130 +51,62 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 31 Dec 2026 14:00:01 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9djZsgs2fGXqjkaUfpWsLe68OhkuVKcJE3h28x9SHckQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rp0Rsf9Q-9OHhR6fSZW2f20_Apj6oYce-7JtBm3pqg9k_urlwhiyfkZxc
-Message-ID: <CAKYAXd9djZsgs2fGXqjkaUfpWsLe68OhkuVKcJE3h28x9SHckQ@mail.gmail.com>
-Subject: [GIT PULL] exfat update for 7.5-rc1
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Sungjong Seo <sj1557.seo@samsung.com>, "Yuezhang.Mo" <Yuezhang.Mo@sony.com>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, exfat@lists.linux.dev, 
-	Chi Zhiling <chizhiling@163.com>, Chi Zhiling <chizhiling@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] exfat: support FS_IOC_GETFSUUID
+To: Qijun Xie <xqjun0315@gmail.com>, linkinjeon@kernel.org,
+ sj1557.seo@samsung.com
+Cc: yuezhang.mo@sony.com, exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org
+References: <20261231010216.255199-1-xqjun0315@gmail.com>
+From: Chi Zhiling <chizhiling@163.com>
+In-Reply-To: <20261231010216.255199-1-xqjun0315@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:PygvCgDHwX7oEDZruhQoPA--.64829S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJrW3Gr43Jw48Xrykuw1xZrb_yoW8WF1DpF
+	Z2ka9xJrWkXw17uw12qF48Jr1ru3sakF4UGF48Xr13Jr1kXr4S9FWUKFyjgayUXw1kCw4j
+	qa1UuF97A39rWrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRaLvNUUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC9wqmRGs2EOpalwAA31
 
-Hi Linus,
+On 12/31/26 9:02 AM, Qijun Xie wrote:
+> FS_IOC_GETFSUUID returns ENOTTY on exFAT because the superblock UUID
+> is not set. Use the volume serial number from the boot sector, which
+> is also the identifier that libblkid reports as the filesystem UUID.
+> 
+> As on FAT, register the four bytes in on-disk order so the generic
+> ioctl returns the same identifier regardless of host endianness.
+> 
+> Made with an AI coding assistant, reviewed by the submitter.
+> 
+> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 
-This is exfat update pull request for v7.5-rc1. I add a description of
-this pull request below. Please pull exfat with following ones.
+Looks good to me:
 
-Thanks!
+Reviewed-by: Chi Zhiling <chizhiling@kylinos.cn>
 
-The following changes since commit c912c0c963de8cfd561de2f7711a06eb3a623f6c:
+> ---
+> Tested on x86-64 under QEMU with lockdep. On seven exFAT images with
+> 512 to 4096-byte sectors, FS_IOC_GETFSUUID on files and directories
+> returned ENOTTY before the change and the four on-disk serial bytes
+> afterwards. The cases included a zero serial and a volume with a
+> Volume GUID entry. The result persisted across read-only remounts
+> and fresh mounts, and statfs reported the same f_fsid as before.
+> 
+>   fs/exfat/super.c | 3 +++
+>   1 file changed, 3 insertions(+)
+> 
+> diff --git a/fs/exfat/super.c b/fs/exfat/super.c
+> index b6e826e4a..052f88e45 100644
+> --- a/fs/exfat/super.c
+> +++ b/fs/exfat/super.c
+> @@ -565,6 +565,9 @@ static int exfat_read_boot_sector(struct super_block *sb)
+>   	sb->s_maxbytes = min(MAX_LFS_FILESIZE,
+>   			     exfat_cluster_to_bytes(sbi, (loff_t)EXFAT_MAX_NUM_CLUSTER));
+>   
+> +	super_set_uuid(sb, (const u8 *)&p_boot->vol_serial,
+> +		       sizeof(p_boot->vol_serial));
+> +
+>   	/* check logical sector size */
+>   	if (exfat_calibrate_blocksize(sb, 1 << p_boot->sect_size_bits))
+>   		return -EIO;
 
-  Merge tag 'for-linus' of
-git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma (2026-12-21
-17:16:03 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/exfat.git
-tags/exfat-for-7.5-rc1
-
-for you to fetch changes up to 5dc3ce679ee3f4328953a3c9cb9ecdb6220adddb:
-
-  exfat: skip same-block stream lookups in exfat_readdir() (2026-12-27
-08:42:52 +0900)
-
-----------------------------------------------------------------
-- Advance the valid data length (VDL) before unlocking initialized
-  folios so racing reads cannot cache zeros over newly written data.
-  Zero invalid block tails on buffered reads and fall back to buffered
-  I/O when direct reads cross an unaligned VDL.
-
-- Serialize file expansion and extending direct writes with mmap
-  write faults so gap zeroing cannot overwrite data in flight.
-  Update i_size and VDL after direct I/O completes. Allow concurrent
-  asynchronous overwrites within the VDL.
-
-- Fix writeback races with truncate and file expansion. Read i_size
-  once per mapping and hold s_lock while updating the cluster chain.
-  Map the allocated part of ranges that cross the end of the chain
-  and report the remaining blocks as holes.
-
-- Let iomap drain dirty folios without issuing I/O after forced
-  shutdown so writers do not hang in balance_dirty_pages().
-
-- Enable RWF_DONTCACHE for buffered reads and writes to reduce
-  page cache usage during streaming I/O.
-
-- Validate the upcase table length and bounds. Check the cluster
-  count against the exFAT limit before adding reserved clusters.
-
-- Skip Vendor Extension entries when freeing clusters to prevent
-  malformed entries from freeing unrelated clusters. Free the newly
-  allocated cluster if zeroing fails during directory expansion.
-
-- Keep creation times unchanged on rename and fix the parent link
-  count when replacing sibling directories.
-
-- Use the full 64-bit directory entry position for inode hashing
-  to reduce collisions on volumes with small clusters. Skip redundant
-  stream entry lookups in exfat_readdir() when the file and stream
-  entries share the same block.
-
-- Avoid truncating the FITRIM minimum length to 32 bits. Prevent
-  volume label changes through read-only mounts, including read-only
-  bind mounts.
-
-----------------------------------------------------------------
-Andrew Stellman (1):
-      exfat: reject cluster counts above the exFAT maximum
-
-Chi Zhiling (4):
-      exfat: drain dirty pages after forced shutdown
-      exfat: increase VDL before unlocking initialized folios
-      exfat: zero invalid VDL tails in buffered and direct reads
-      exfat: hash the full i_pos in the inode hash
-
-Hengyu Liang (1):
-      exfat: do not change the volume label of a read-only mount
-
-Hungyu Lin (3):
-      exfat: preserve creation times during rename
-      exfat: fix parent link count when replacing a sibling directory
-      exfat: preserve the 64-bit FITRIM minimum length
-
-Namjae Jeon (3):
-      exfat: validate upcase table bounds and length
-      exfat: serialize file expansion with mmap write faults
-      exfat: coordinate direct writes with mmap faults
-
-Qijun Xie (1):
-      exfat: skip same-block stream lookups in exfat_readdir()
-
-Shawn Shao (1):
-      exfat: skip vendor extensions when freeing clusters
-
-Wenjie Qi (1):
-      exfat: enable buffered RWF_DONTCACHE
-
-Wesley Atwell (1):
-      exfat: free directory cluster when zeroing fails
-
-Youling Tang (3):
-      exfat: fix iomap mapping when writeback races with truncate
-      exfat: don't map EXFAT_EOF_CLUSTER as a physical cluster
-      exfat: hold s_lock for cluster-chain updates in __exfat_cont_expand()
-
- fs/exfat/dir.c      |  14 +-
- fs/exfat/exfat_fs.h |   2 +-
- fs/exfat/fatent.c   |   6 +-
- fs/exfat/file.c     | 457 +++++++++++++++++++++++++++++++++++++++-------------
- fs/exfat/inode.c    |  42 +++--
- fs/exfat/iomap.c    | 395 ++++++++++++++++++++++++++++++---------------
- fs/exfat/iomap.h    |  10 +-
- fs/exfat/namei.c    |   9 +-
- fs/exfat/nls.c      |  38 ++---
- fs/exfat/super.c    |   9 +-
- 10 files changed, 687 insertions(+), 295 deletions(-)
