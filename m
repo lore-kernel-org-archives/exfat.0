@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679717;
-	b=Ezu8fgpPAsQ/I2jc8oCzN3IzYocXeI2E2M8+sz3+QPF5J1idhC/CqweqIx6aL1KSyft0
-	 /DQNFF3PmSWb1ISL1N0JHHKmPLk2qfh8jNlRHQpiWc2blwALRVpJ48NQBxwbBv7g/ECf8
-	 DLdwYcV6e2YtAVS24pzJAHJSgN562FhyacgRfaWZ5YDKmnkOydU8dc6yVehjc2CgJDMaZ
-	 +L39kpgMSIEml55C2CSwNg3bux8HxnvL1M+/683CeVja3rZwjpSVUSD2/9J30Wpwo/GLe
-	 SYLNjzfcVdJyxHAWQ9ezMTJRPSa6AZEE6v/elZMzdo5TmJbh2TmeXMQmdVIUeiiDIUg==
+	t=1798693216;
+	b=TfAbAVCEuoPM3Y2Mov2eys8oIMoItWwPx5JtgXg4Qx+hLztt97rfElyZ8yd+isoue3OK
+	 cyFWaK4vcMYl+QE+neT+JPwEdGIQumB19PUVUmoKzL80JxU5fGhbkdvZd7Fuuk3wzGcT1
+	 7ikVkxmZWXL61G4zIpWNSzPeC8SOj7wROsO3IgRrxFTYLhkixa5MACWmk03uADyJiUD5E
+	 Q5OX0k6TvEzUUjEv//t+NvEfDLUEbNr0Y0gD5Pqiw0xajiUhh/Ftl2/uppz0RqE/4iFTI
+	 R8ACTrTBY5qw2eMdbE09InMV9bUXhU7Z6k62Zp+l/fIqQj+lENErcsL6OuY2p1Eq8KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679717;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uaT1qzuQIDwunsna50oU/JPc2tXA6ha2GxlJdCn2J0Q=;
-	b=DBHmYK9kl32UEM+V4qk0zhe5xTs7gOb2RNDpwCukaj66kSloUGVsDTuRRFDrps6m82K3
-	 LydQgbfkqeTVzeW9wjBYhbEaVUtvhuh01DNrLU53p8co8MU/O732RJDJ0Oyico6GzpGkM
-	 TMzbNeNoNVx7nreSA/CX9UNCB8G1/KhCK2RXPltWr7NZXhkYIHYJx+92MmKvlnvZPXtn3
-	 cpF7RwIVMyUMZE4M/QzwzF0VQ8fBZ4ZIPrL2qyFvR6wTRaykfMQMo4Fd/waN8mtSOFtuB
-	 N4KroSsaSvYXd994L1JO8fXO/ax2OszkMDMu9F64/NV2Vds/WKxC0VHOZXz924BfOVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693216;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=qx+wVRMl67PlbPe/3TUB7KuHilNqAP2oucmsHqo1aT0=;
+	b=4qGj/c+aX1GhKj9IhhM2MPQtdJ9HCCzlHOumC8SNt/OU0BpEkwjc3yM5IzzYGNzebXax
+	 TPz0zvsYAq35823mA/Chh7kLVN7BsHCB9BsfgvK03O5lk+xxEil1CZ4JdoGkSjJF4sHW2
+	 GCWJGo9SgCbhuA3RHap4AS9Cb8iRLHoV8XJQjI25AAvIGSyu+8HHeFC0/0TbrrKFsxa1O
+	 XbETvHZxQOFmqwZcPIYWajILPPhtd2dlItyFyQFAEItfdQ4zTPcdK26epSJph5FurGcOk
+	 Yh+UDMcOS782K6zbesOEX/Mwlhb68S81rezd/T5iEK2RuV8MvGwDxx2fhjn2tuVaufw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VToatgMN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6WFr35j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB37606A31F
-	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 01:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11D4606A683
+	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 05:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VToatgMN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0201F000DA;
-	Thu, 31 Dec 2026 01:15:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6WFr35j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81EB81F000DE
+	for <exfat@lists.linux.dev>; Thu, 31 Dec 2026 05:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798679716;
-	bh=uaT1qzuQIDwunsna50oU/JPc2tXA6ha2GxlJdCn2J0Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VToatgMNLnfcb2lhOViNLOOIfhp4uEaYNKA1hvu361XeINUdBgHMZqZ+QuTvjJl3/
-	 Mcg1SyP/qPC9UWfd7WzjIk4z7FuFzg7gp6sCr2aznfbqdk1/fMeuqNadH56NzcSZ0a
-	 0vdmqQo7li14kIni5J6pkMBT40NDE5yugK4CzEwrQvBj11n3i2vCBkY847VwfpAlAD
-	 F5HfUL+yak8e2wRvAd28gJh++OEwqEeNlI3LxKhtlbfIO4uO/aFdRf4Kdielj846qO
-	 oO2Cazjn0NrpYrBn1KVY/eeIbDG7KetLLqDNy31gg6G1O0Bw87m8wnBLMLLOISkT9D
-	 ohLXerUX+SxYw==
-Message-ID: <sashiko-outbox-293453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] exfat: support FIEMAP for regular files
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qijun Xie" <xqjun0315@gmail.com>
-Cc: exfat@lists.linux.dev
-In-Reply-To: <20261231010318.257832-1-xqjun0315@gmail.com>
-References: <20261231010318.257832-1-xqjun0315@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798693215;
+	bh=qx+wVRMl67PlbPe/3TUB7KuHilNqAP2oucmsHqo1aT0=;
+	h=From:Date:Subject:To:Cc;
+	b=h6WFr35jk4tOr7CCzLt24HZRFpnuL4xct4A6frZ2n0eZS/7/jaW8XIDI/nxtRzI0w
+	 e2Kt0wiiqUkVSGjNMksFjmyRupqlng6ipUrr2EjR8A7WM3vt987GMvHnhWKGSCofmV
+	 j8i1NQYjcSLeLS15oXhyrBPK/sRfg/WHI7+ITZ2cfPwg6QXvI0ail0Pu5e3iVW1Xsb
+	 sN4WS9XsDVHFkduK5zw6x7gxlNHX6xhjYOfSwbZavoBbAeLeo0PHwIpzlxSl78sZFD
+	 a+a2PxeDbWiYq2mqaqhC9H/3oVkqLWGfFyr0ZKlsD6QdwI+AcNwl/oOFVHl13Umyrl
+	 MQbWhIOsvMwLw==
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c599178442fso1135056166b.2
+        for <exfat@lists.linux.dev>; Wed, 30 Dec 2026 21:00:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGRdHvLwNXjkFecO4W5/aPfFYNAoPJNsAP72rKajwJ2vLkqRA2lr8Sz5T7BFuUJwXOqkSXLCA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFkcZ0o1Wzi3UvbvJRvit719DkuoAp8XTgYO66q/mRdKhTGKgie
+	acIdRk9nUtBs7SKntkjUiOhPeS+bxl15ieonrA4WxYkpFvrfRf/+xGTl/FUYyXYzfM3ttmJx/bW
+	IMMAz3ZGJNN3DnGE2oAyHNedtXW7jefQ=
+X-Received: by 2002:a17:907:9624:b0:c55:731f:c5ff with SMTP id
+ a640c23a62f3a-c59ea5ff396mr1602814366b.1.1798693214242; Wed, 30 Dec 2026
+ 21:00:14 -0800 (PST)
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -59,101 +59,130 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 01:15:16 +0000
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 31 Dec 2026 14:00:01 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9djZsgs2fGXqjkaUfpWsLe68OhkuVKcJE3h28x9SHckQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rp0Rsf9Q-9OHhR6fSZW2f20_Apj6oYce-7JtBm3pqg9k_urlwhiyfkZxc
+Message-ID: <CAKYAXd9djZsgs2fGXqjkaUfpWsLe68OhkuVKcJE3h28x9SHckQ@mail.gmail.com>
+Subject: [GIT PULL] exfat update for 7.5-rc1
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Sungjong Seo <sj1557.seo@samsung.com>, "Yuezhang.Mo" <Yuezhang.Mo@sony.com>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, exfat@lists.linux.dev, 
+	Chi Zhiling <chizhiling@163.com>, Chi Zhiling <chizhiling@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] exfat: per-iteration locking in exfat_fiemap_begin() allows
-  torn FIEMAP
---
+Hi Linus,
 
-commit 7ca1cdc9f4b87684d25b1bad3a60d525a40181d5
-Author: Qijun Xie <xqjun0315@gmail.com>
+This is exfat update pull request for v7.5-rc1. I add a description of
+this pull request below. Please pull exfat with following ones.
 
-exfat: support FIEMAP for regular files
+Thanks!
 
-This commit adds FIEMAP support for regular exFAT files via iomap_fiemap().
-It introduces exfat_fiemap_begin() to round lookups to block boundaries and
-report allocated blocks beyond valid_size as unwritten, taking the inode lo=
-ck
-shared per lookup.
+The following changes since commit c912c0c963de8cfd561de2f7711a06eb3a623f6c:
 
-Link: https://lore.kernel.org/r/YPao+CL6Cm1ZetBs@infradead.org
+  Merge tag 'for-linus' of
+git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma (2026-12-21
+17:16:03 -0800)
 
-> diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
-> index 2479840c6c0d6..19176140076de 100644
-> --- a/fs/exfat/iomap.c
-> +++ b/fs/exfat/iomap.c
-> @@ -192,6 +192,35 @@ static int exfat_write_iomap_begin(struct inode *ino=
-de, loff_t offset, loff_t le
->  	return ret;
->  }
-> =20
-> +static int exfat_fiemap_begin(struct inode *inode, loff_t offset,
-> +			      loff_t length, unsigned int flags,
-> +			      struct iomap *iomap, struct iomap *srcmap)
-> +{
-> +	unsigned int blocksize =3D i_blocksize(inode);
-> +	loff_t start =3D round_down(offset, blocksize);
-> +	loff_t end =3D round_up(offset + length, blocksize);
-> +	int ret;
-> +
-> +	/*
-> +	 * Unlike SEEK_HOLE, FIEMAP needs whole blocks and must report
-> +	 * allocated blocks beyond the valid data length as unwritten.
-> +	 */
-> +	inode_lock_shared(inode);
-> +	ret =3D __exfat_iomap_begin(inode, start, end - start,
-> +				  flags & ~IOMAP_REPORT, iomap, false,
-> +				  exfat_get_valid_size(EXFAT_I(inode)));
-> +	inode_unlock_shared(inode);
-> +	return ret;
-> +}
-> +
-> +static DEFINE_IOMAP_ITER_NEXT(exfat_fiemap_next, exfat_fiemap_begin);
-> +
-> +int exfat_fiemap(struct inode *inode, struct fiemap_extent_info *fieinfo,
-> +		 u64 start, u64 len)
-> +{
-> +	return iomap_fiemap(inode, fieinfo, start, len, exfat_fiemap_next);
-> +}
+are available in the Git repository at:
 
-[Severity: Medium]
-Can acquiring and dropping inode_lock_shared(inode) on each iomap_iter()
-iteration allow a single FS_IOC_FIEMAP call to return a torn extent map?
+  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/exfat.git
+tags/exfat-for-7.5-rc1
 
-CPU0                                CPU1
-exfat_fiemap() -> iomap_fiemap()
-  exfat_fiemap_begin(0, ...)
-    inode_lock_shared(inode)
-    maps [0, 4K) -> cluster A
-    inode_unlock_shared(inode)
-                                    ftruncate(fd, 0) + write()
-                                      inode_lock(inode)
-                                      frees A, B; allocates A at [4K, 8K)
-                                      inode_unlock(inode)
-  exfat_fiemap_begin(4K, ...)
-    inode_lock_shared(inode)
-    maps [4K, 8K) -> cluster A      <-- duplicate physical cluster
-    inode_unlock_shared(inode)
+for you to fetch changes up to 5dc3ce679ee3f4328953a3c9cb9ecdb6220adddb:
 
-Userspace then receives both [0, 4K) and [4K, 8K) mapped to cluster A in one
-ioctl response without FIEMAP_EXTENT_SHARED.
+  exfat: skip same-block stream lookups in exfat_readdir() (2026-12-27
+08:42:52 +0900)
 
-Re-reading exfat_get_valid_size() on each iteration also lets a concurrent
-write() or exfat_page_mkwrite() (which does not hold inode->i_rwsem) advance
-valid_size mid-scan, reporting an unwritten extent before a written one.
+----------------------------------------------------------------
+- Advance the valid data length (VDL) before unlocking initialized
+  folios so racing reads cannot cache zeros over newly written data.
+  Zero invalid block tails on buffered reads and fall back to buffered
+  I/O when direct reads cross an unaligned VDL.
 
-Because fiemap_prep() runs filemap_write_and_wait() before
-inode_lock_shared(inode) is taken, FIEMAP_FLAG_SYNC can also race with
-concurrent writes between syncing and the first extent lookup.
+- Serialize file expansion and extending direct writes with mmap
+  write faults so gap zeroing cannot overwrite data in flight.
+  Update i_size and VDL after direct I/O completes. Allow concurrent
+  asynchronous overwrites within the VDL.
 
-Neither exfat_read_folio(), exfat_writeback_range(), nor exfat_page_mkwrite=
-()
-takes inode->i_rwsem, so exfat_fiemap() can hold inode_lock_shared(inode)
-across iomap_fiemap() like exfat_file_read_iter() does, and snapshot
-valid_size once at entry.
+- Fix writeback races with truncate and file expansion. Read i_size
+  once per mapping and hold s_lock while updating the cluster chain.
+  Map the allocated part of ranges that cross the end of the chain
+  and report the remaining blocks as holes.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231010318.2578=
-32-1-xqjun0315@gmail.com?part=3D1
+- Let iomap drain dirty folios without issuing I/O after forced
+  shutdown so writers do not hang in balance_dirty_pages().
+
+- Enable RWF_DONTCACHE for buffered reads and writes to reduce
+  page cache usage during streaming I/O.
+
+- Validate the upcase table length and bounds. Check the cluster
+  count against the exFAT limit before adding reserved clusters.
+
+- Skip Vendor Extension entries when freeing clusters to prevent
+  malformed entries from freeing unrelated clusters. Free the newly
+  allocated cluster if zeroing fails during directory expansion.
+
+- Keep creation times unchanged on rename and fix the parent link
+  count when replacing sibling directories.
+
+- Use the full 64-bit directory entry position for inode hashing
+  to reduce collisions on volumes with small clusters. Skip redundant
+  stream entry lookups in exfat_readdir() when the file and stream
+  entries share the same block.
+
+- Avoid truncating the FITRIM minimum length to 32 bits. Prevent
+  volume label changes through read-only mounts, including read-only
+  bind mounts.
+
+----------------------------------------------------------------
+Andrew Stellman (1):
+      exfat: reject cluster counts above the exFAT maximum
+
+Chi Zhiling (4):
+      exfat: drain dirty pages after forced shutdown
+      exfat: increase VDL before unlocking initialized folios
+      exfat: zero invalid VDL tails in buffered and direct reads
+      exfat: hash the full i_pos in the inode hash
+
+Hengyu Liang (1):
+      exfat: do not change the volume label of a read-only mount
+
+Hungyu Lin (3):
+      exfat: preserve creation times during rename
+      exfat: fix parent link count when replacing a sibling directory
+      exfat: preserve the 64-bit FITRIM minimum length
+
+Namjae Jeon (3):
+      exfat: validate upcase table bounds and length
+      exfat: serialize file expansion with mmap write faults
+      exfat: coordinate direct writes with mmap faults
+
+Qijun Xie (1):
+      exfat: skip same-block stream lookups in exfat_readdir()
+
+Shawn Shao (1):
+      exfat: skip vendor extensions when freeing clusters
+
+Wenjie Qi (1):
+      exfat: enable buffered RWF_DONTCACHE
+
+Wesley Atwell (1):
+      exfat: free directory cluster when zeroing fails
+
+Youling Tang (3):
+      exfat: fix iomap mapping when writeback races with truncate
+      exfat: don't map EXFAT_EOF_CLUSTER as a physical cluster
+      exfat: hold s_lock for cluster-chain updates in __exfat_cont_expand()
+
+ fs/exfat/dir.c      |  14 +-
+ fs/exfat/exfat_fs.h |   2 +-
+ fs/exfat/fatent.c   |   6 +-
+ fs/exfat/file.c     | 457 +++++++++++++++++++++++++++++++++++++++-------------
+ fs/exfat/inode.c    |  42 +++--
+ fs/exfat/iomap.c    | 395 ++++++++++++++++++++++++++++++---------------
+ fs/exfat/iomap.h    |  10 +-
+ fs/exfat/namei.c    |   9 +-
+ fs/exfat/nls.c      |  38 ++---
+ fs/exfat/super.c    |   9 +-
+ 10 files changed, 687 insertions(+), 295 deletions(-)
