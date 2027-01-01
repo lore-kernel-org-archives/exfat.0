@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798805608;
-	b=foeXGBaSG11UXKgLCrGVb00uL24kapFGaOJf9FwGguYsJeXHohynmLxUUJdu3FIHENWr
-	 azFbm8/RbVDS4QzrcGjzvJCtHJpYms2AHv2EKuk5gFd555xqfnul0vWvKs4PA+PMMHOVe
-	 Fum53ydETaiPSkXqhm5N07M8tADXUqek9o3hg2TIT/QPmRklnsy2Rag/p3ZtNOWBrHI9R
-	 pCer76n+8uiSdBoXjZuCPCTRmavia+JhNGqVxKu5G1uRlSleF2wNE6f8LWKv0+jo2dc5o
-	 4T1J20gjjya5fleAaNFSd1IZjlWMt7doWtqt6WOETZ3k2EgT8N1W/tEMU8Nfu5tuoSA==
+	t=1798805880;
+	b=pseSJTLWZdjne0YX1iN+iaZxLg2PaX++nhs8LJTMEfhlrmAb86236fWMcC4IgdAZ0nFv
+	 SZK3Z9rbjpj1a2Cqo+em7OT7bsDskOSli0fbXmnhEqty2mbYZGsrKmyXzQfb4SXV7k7Uw
+	 CcCg0DkURMq1edoENFOUaG+RpmDx2BEZt+ozmlmh/fHsw/tHQCk9APVj5DUApdkqWZaJS
+	 i12CyCMapGi4DAXPIJnykMRVack5ZvOedtKYOE/Up+kEei8RI/VLWHx7V/ffeftd9GE6K
+	 w4uRR1SmBKnAgb8lKwUNzY14oY9xgdOoBb8Tv+XHwK0k+dADwV7LwvzlKbINKdXqI6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798805608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805880;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID;
-	bh=6bhUMg77/hjQcmUrEh9zfdHXNRVsXnCcaaNtb3UL+3Y=;
-	b=e5eGUFNDqqqY+M3cgRj2UEXsa9x6iGwyEArc94eIG+beSmIu7nhNcvwzQvQjVZtVxZg6
-	 SxApiJZBbVaxpCxNuLr5/OpgwtGccxbN7e1B6IjtxEA6Hc9q23mMPrJvle4xq0p5+lBS/
-	 cTPBFVwORL6rQxVhTlJFlliYE28DvkGQ7dNkrVFLvVqew0g9oF088u86o6TVL4KtdW6dH
-	 /oUSDpFVOZn53ZHvOzl/I1/c1iaIMlVwsFF0TB9IxNnHX4eAZVKYMIrj94VIxqq6jojUq
-	 3ho28/RBK1zkXVOKdaN3XEVs3mwzze4as+ba9nN8v8znSrdFLJ4HjZajmbTn80lMjhg==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Qn8nM4FpgpjBCuv1nzbkgxbFGN0z1ZcoWCxSq+wMga0=;
+	b=d3Uw+Te+89Jjq3bc6bj5NGlpAdji/zubP6n5JaJlom8hYgos/tio6qV55Dw52rZ+c+K0
+	 u5h3irtRaGdGMoo148DyMxTLq34rmXaTbAJZm41jarz7yDiopCRhBdnCdD5mnV6YALNpy
+	 T18EQKENXZZZMoUuxZSn0xr1aWwR1v4Wv9MDpRTwVpe11x41EyJXDk/msAUrXZriAKF1s
+	 /0yF/gZkUlPJ9TAXthW3cjvOIouHly/GyeV6D+BcfEyIIOVV5O14nTEfwJXK9pTXVw0j3
+	 xsCJI/2I2GRdk37eDQLdzqZ6Vna9Ug7ybVuv3fp4zIUDwS/7Ks+PKZB+dIh7ID9XZlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCSIZC8Y;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eSvwwpcJ;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4221606A683
-	for <exfat@lists.linux.dev>; Fri,  1 Jan 2027 12:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4221606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B39C606A684
+	for <exfat@lists.linux.dev>; Fri,  1 Jan 2027 12:18:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B39C606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCSIZC8Y
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so3211069a12.0
-        for <exfat@lists.linux.dev>; Fri, 01 Jan 2027 04:13:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eSvwwpcJ
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f72cbf9d45so57987485ad.0
+        for <exfat@lists.linux.dev>; Fri, 01 Jan 2027 04:18:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798805607; x=1799410407; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6bhUMg77/hjQcmUrEh9zfdHXNRVsXnCcaaNtb3UL+3Y=;
-        b=NCSIZC8YqEsd3DnFe2q1RdUhMTpiPJ2Xxhmf4nHtt4zHJDZVRjDXoWzlpead8r2nxX
-         DTH/Xaq/Z8ryQw9cistHxa4EgfBVRh4htZO+UWZuTQoNDuwJxxjlqfUB9yjnDZauLDAl
-         sgBTgWzhNErbxv3mz85jt9TcfieoEhi9jhBwgY3hZHTBTJWx9EyrtkBZ+CAayRZLNm4T
-         w9TxyPmdbbvM9VmdnrC/Zb0wFQVnLm3roq7e7fFBYI7c6ERGLUXVSQBVnccRE2swuFaO
-         NFMLeo4y2TZpEnqs1cfrV7EitD4TNj2lRQ7DsnDrgFpqYFZ88ouILBBu0hWI2ZcEWBlX
-         5WEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798805607; x=1799410407;
-        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798805879; x=1799410679; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6bhUMg77/hjQcmUrEh9zfdHXNRVsXnCcaaNtb3UL+3Y=;
-        b=I/XWHI9GfnT7dyBoqdyO/QrXmu4LU6H3YJNIkdN75zXyCEN8aZXoHqWmgSNlIom0jD
-         xPrJuZEU16+xiQLl3nS1KByA+oc977DbQH7h6bqJKsTvw/Zhn3HOD56V6OSGo+FnFkMp
-         oZgEXNic7fU/ALvDdLmgBmx3bEO4CW5IBU2YEn0LYidOJss5ieZ1pZtRYHwRSHMx38eF
-         5fjtpUJad1/C8rO6yXg/0PAJrGO2wM14TDJNV936RecfpOg8xcVyIGS562bNzPjGXjVh
-         XP/AR+Qb8P6PoFOppSlXMG6JL2fRdTRRqD6UQcNTZDMWhvB+cquIbXqcSnni5oe89rRG
-         iC3A==
-X-Forwarded-Encrypted: i=1; AL+hErGgOic+huo/93Jh9lrATpe5D5ghKbAF21QRsd5bhi0cJEtIhY3OgNZWH+h5jPslJmrP+TqD1Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHcQzSbVV8UKAk+RqoNW3cpNJ+rBs5Wcy48Kqj+6puUaXGvtlRt
-	dfA5AtYtmIBKoFBvlP9+W8VnKHe7i8XOpN+8yEW8pkEiNjITYoik0scL
-X-Gm-Gg: AZFdTZetRCfdSfT5IrNT6YptzH4J4OHQjr6DvQ1ZNhvCE7IxAZgMrkir29gYovi1Fx7
-	a6gT5+LJMSQxpnbaFeALpE69/VkJIHuSWaIF50lPOFsB9XtLGhwuZtowvFzNE0hRlwemP44T9V2
-	zSRXD+2nhdvyyZbCEs+S9zsc8MiNdUwPJ6F78glpY2sua/PQcj2ZIk/OFcJ3FYprfc9EEXCo4gL
-	CABdGcM+Ww7sGMXXMMLo4+UGB0zwBqkpUkBvBAgXAcLqq197RB/35wO3mQzYsR606CoWG+xcSHl
-	vCU87LGjLZgS50rRnK+1gIyUQhQUMtWdSX6GRRk7cH643yS/Ki7HFcL2kP0Wie1LgNcoBoHjN+j
-	8ePlcEsHXvSv/KGdDWZk/64Iw6ZPo4+BBtvSYM4Aqc8+GJPc5uGs/P0nI3rGVPActO4dRI7fROb
-	9OJoOsa8KxCeJxjsbgUkARcj+RKXKVVoObxppzlV4tfJyPrDykiYcG2boCZb0bKjOzZMMPZu2Lv
-	H8u3si38ifuutKSpjX7a9tigr7RADab2ztKT6c73E8cqJT9lOlIAGNcFD2rppx0nGCcY2jo/SlE
-	cfCbg5BIiM1/pdPPAKpnqEzRtb26itnJv7DkdRlkb/RE+9CvPuAc
-X-Received: by 2002:a05:6a21:8286:b0:425:6231:4bab with SMTP id adf61e73a8af0-430daed86bemr29730179637.7.1798805607071;
-        Fri, 01 Jan 2027 04:13:27 -0800 (PST)
+        bh=Qn8nM4FpgpjBCuv1nzbkgxbFGN0z1ZcoWCxSq+wMga0=;
+        b=eSvwwpcJc/BrUb7xaAWghSgJ2kRtkUKksSxcW+ORm+YCLIGEy4sFK6daqCuecNuM7B
+         CX78LcHgPdtYiGAv1ozndlqrKPULQAtanoJKwIcPq+rOK9pSRcPxxbCUKgb4GTldhVvm
+         r3Y+j+gTmpjMciApdxO9i7JzRDi5C2DkpN4IDONlABXjBWp58Q4n5kkl6lYnMLz+QAyN
+         nOg57HP4hagJGxUueZDqEzkQtthE/WZBUkqzzB4eP2OtvNhGbRbE46bO5S713Ou30M1G
+         v/LJVnQMLjAUzy01YboKw0nB35yLm8EiybNyQlSsunvT6MigweLs7NgQXLkjtF/Rolig
+         oT7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798805879; x=1799410679;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Qn8nM4FpgpjBCuv1nzbkgxbFGN0z1ZcoWCxSq+wMga0=;
+        b=kjEeRgiV0c+/QcjuVgJPJj+nh7+Sy6yL1Zuf7TPrsxgRaneqZNsgkW5JtwELEY7cJ1
+         xTFBpSsHUs5h3kUE1Nspts0CsqkU8Ak3LoJMVkBYp3NXR4ZprHhb0rWuBZpXR+G4hM/U
+         GUdQ9GLYba2B2uYPu6TRwV3gztZz8Fyw8kcJL732b9K2l0w0hupsBTkfQ8XPT/A7io4A
+         gPD9XiRCpGFDOHE2+kgNtdD77kG57Xmmh7R9qFxmM3mo7VRTkPaCEWS6o+ronM8uQVon
+         iZiBZqvNmdUpn9+GHAoemoGDmzryoo0SJmvLRqDN0g32eE7Zguj+hOXPOF+tMa/hbHrd
+         3rvA==
+X-Forwarded-Encrypted: i=1; AL+hErHII++k4QX8bql+5ROqdYCOaI57nI+uA8zHa5sOkBeFT+sKk+8GruMvYK7TpQxOCyC0N7+EiQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGuuUsWjLQMnKETPS+mIIMr8FRMYC27wpiB0xNEpA/jt5eWDmRZ
+	YMLQA5C715MtTvScAMYPTjrJDuU+9yEgIuOht3Nfqz3DO7Tx+brWzriu
+X-Gm-Gg: AZFdTZe/U8+Ikk+cuVBLu4bgxZ+/+UvZn8qQ5EqW9br//z4j7zb7m4CcKfWnyiw/u7d
+	vp2Vs0sqJ6Xw/WGYXw38nGF0ofL0205h6wZtDioqtnaJ+f+Bt+p+TXN0e9NpDGLAFLJPb7iuLqw
+	KDq/bzQys0KYRk9nZrxUesRzvee3or4Q3xmXxc4N7o4nyCAYPHOuJFaxQIcPzcc/kNRIyvNba+e
+	NvLhXhMAL3uphVDT0ytqObc2UhSri5xt3z7wDIG3IS2GQNhU71t6/TIhxHeGyYTbr476lZiD3XK
+	l6FwLH/pSMRvGyLk2mXUPC3yVvS5E0RInf6j3UA++LI3xXjMENpq+wslL/9I7LHLwJUFEX/TDHn
+	KeeS6gFmoDtsV6N3gpZRMmoPMwLm5MDBSu8qAYGeliWDD88Lx/TX1LbQIe3SZZT3furyQQI2spY
+	HNxRsub7rUrx9GZWg6QG9RtI2ALwb+2vm+WLHU6M2DcGsTkFHiN2+1g1a80o2RQx1+v0dQGtRP6
+	l51OoCAy1p9389Ku8+jdoiDgzJh0C2DWm/vGaBw4Sq0YUWzVbbLxaEY8+OhmeyBcNja+oFm0e9N
+	5mnCWYPxzTrxxi3wQ9mqDzIaxlaXaPyPAR0jPIcRqNMdrNVRiIyP
+X-Received: by 2002:a17:902:ce01:b0:2f0:3c38:914f with SMTP id d9443c01a7336-2f772149c2dmr243768015ad.45.1798805879399;
+        Fri, 01 Jan 2027 04:17:59 -0800 (PST)
 Received: from [172.25.0.2] ([112.10.199.210])
-        by smtp.googlemail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm10892143a12.28.2027.01.01.04.13.20
+        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm265953755ad.30.2027.01.01.04.17.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 04:13:26 -0800 (PST)
+        Fri, 01 Jan 2027 04:17:58 -0800 (PST)
 From: Qijun Xie <xqjun0315@gmail.com>
-To: Chi Zhiling <chizhiling@163.com>
-Cc: linkinjeon@kernel.org, sj1557.seo@samsung.com, yuezhang.mo@sony.com,
- exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org, hch@lst.de,
- preichl@redhat.com
-Subject: Re: [PATCH] exfat: support FIEMAP for regular files
-In-Reply-To: <c352b51c-6572-4157-8f71-72c8137728b1@163.com>
-References: <20261231010318.257832-1-xqjun0315@gmail.com>
- <ba81c951-8da6-4fa7-b1af-1b096fabe7a1@163.com>
- <c352b51c-6572-4157-8f71-72c8137728b1@163.com>
-Date: Fri, 01 Jan 2027 12:13:20 +0000
-Message-ID: <179880560033.951534.6783026256117838143@gmail.com>
+To: linkinjeon@kernel.org,
+	sj1557.seo@samsung.com
+Cc: yuezhang.mo@sony.com,
+	exfat@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH] exfat: show zero allow_utime when the default is nonzero
+Date: Fri, 01 Jan 2027 12:17:57 +0000
+Message-ID: <179880587770.954940.5345083149451052095@gmail.com>
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -96,34 +95,45 @@ List-Subscribe: <mailto:exfat+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Chi,
+Mounting with dmask=0000,allow_utime=0000 leaves allow_utime out of
+/proc/mounts.  Reusing the reported options for a fresh mount then
+sets allow_utime to 0022, since exfat_fill_super() derives the default
+from the inverse of dmask.
 
-> When the VDL is not block-aligned, we could simply return byte-granular
-> mappings and set the FIEMAP_EXTENT_NOT_ALIGNED flag.
+Show allow_utime even when it is zero if omitting it would select a
+nonzero default.  Keep the existing output for nonzero values and for
+mounts where both the value and its default are zero.
 
-Thanks for the suggestion. I tried this and confirmed that v1 loses
-the boundary. With a 4 KiB block size and a valid data length of 4097
-bytes in an 8 MiB preallocated file, v1 reported the first 8192 bytes
-as written.
+Made with an AI coding assistant, reviewed by the submitter.
 
-The prototype now returns [0, 4097) as mapped and [4097, 8388608) as
-unwritten. Both extents have FIEMAP_EXTENT_NOT_ALIGNED. In this
-contiguous file the second physical offset is exactly 4097 bytes past
-the first. I also checked a fragmented file and queries starting on
-either side of the split, including resuming at the VDL with room for
-only one extent.
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+Tested on x86-64 under QEMU with 512-byte and 4096-byte sectors. For
+each dmask in {0000, 0002, 0020, 0022}, the test used the same four
+values of allow_utime and the case where it was omitted. It compared
+the exFAT options in /proc/mounts and /proc/self/mountinfo, unmounted
+the volume and mounted it again with the reported options. Three of the
+20 cases changed allow_utime before the patch and none did afterwards.
+The test also checked the effective value before and after each round
+trip: exfat_reconfigure() accepts only the current allow_utime value.
 
-I think FIEMAP is still useful here: SEEK_HOLE tells us where valid
-data ends, but not where the preallocated tail is on disk or whether
-it is fragmented. FIEMAP can report both without treating the tail as
-a hole.
+ fs/exfat/super.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-To keep using iomap_fiemap(), I split the mapping at the VDL in exFAT
-and set NOT_ALIGNED in iomap_to_fiemap() when any of the exported
-offsets or the length is not block aligned. This would also flag such
-mappings from other iomap users. Does that division of work make sense
-to you, or would you prefer an explicit filesystem opt-in?
-
-Thanks,
-Qijun
+diff --git a/fs/exfat/super.c b/fs/exfat/super.c
+index b6e826e4a..da76ea07e 100644
+--- a/fs/exfat/super.c
++++ b/fs/exfat/super.c
+@@ -142,7 +142,7 @@ static int exfat_show_options(struct seq_file *m, struct dentry *root)
+ 		seq_printf(m, ",gid=%u",
+ 				from_kgid_munged(&init_user_ns, opts->fs_gid));
+ 	seq_printf(m, ",fmask=%04o,dmask=%04o", opts->fs_fmask, opts->fs_dmask);
+-	if (opts->allow_utime)
++	if (opts->allow_utime || (~opts->fs_dmask & 0022))
+ 		seq_printf(m, ",allow_utime=%04o", opts->allow_utime);
+ 	if (opts->utf8)
+ 		seq_puts(m, ",iocharset=utf8");
