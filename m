@@ -1,56 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806114;
-	b=FnDDgIq8XLBlxHrB89rRUvAn5n1VV1SNN/ws7dNuWmv16eSfVQWKjLhdNeLjBJ2+p1fj
-	 V8tQMtX3wa6h3sOYTxxL6nDRgcrZoLJGsT6GdsijPkWVr1xaoC1pvBXvUlFlw6kKsfnV8
-	 xoGUcejfoq+BRK0qtvRqaSkrU5fm2BMFnw5EMIMr1rbM6lLcCsEjBjnIse2yAA+bfY5G+
-	 y3z6BwBxhEH9HLqJy5tms3Wz6zh0Mo14dCLUr2pDE2FNwWbHPx/Q0y16I6djmN+V8/A76
-	 Mlx+mO0IIC+TmCRsOAVofRYHyvBL0r4jnb3jTUV0MGVPbqhMFOtG6KlEdPDmfMW5NZw==
+	t=1798872750;
+	b=2xawZHnIfocbaACX5WPd8EgRZzJB7AUIieVewhHVB2IJvuB8ecbVSM9ukuS3y7AAch+X
+	 jJ7znjBrYUJvTWwEgCzOOYqW2/bd7PNaRvGzHNFjHuvJIMI7RridBqQ0ivFxgG2Fztkka
+	 wlKUVoBk6Tl8Eq5oP3xQq/GkUblVjcd1rL/Z8Qgys2UK9Tanlj4hJPkhMk5tQlnrovEEO
+	 nocgnvMKUpVG4LlPX+l63nEpz9WQIzDOuG+S9NxLMHGeufs9rO5vSh/qeM2TP4SWLwKzs
+	 c0BWT/KkYM61TredIfBRNyemzzC+LwHTtyuzzbjAaZZq7Prlo7hgRp7odbDIFzSQDLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806114;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wrSzhrckIJgmOyXayXkQ27QI9g1PzGKRXH/9KY/lqSM=;
-	b=AdxwDKZN2wEhOuxzdzItrK/DlZU5LGbUCHUVY33D96V0MqAE76R4+LBrzXvwxWG1nkKp
-	 JMnpJRE74/d3aLe1ofyHUa0RczSmNjdhbq7nAxSVaAooOEOZ2pv+AYDHQ6QimLX9epXe9
-	 PdtNG+51kdvkTFDEZecD0rKjYAvq4TAb8enirM6fPM4G5fMcCBgE6rx0pUMFZ20G12ujo
-	 Zcu7PiMrzU2Dj1IxyYmJ+PVF7gcwRmDpbUv/1bTVQx3nVonI4aPLF04NKzayB2tUqy+Gx
-	 p6z14gegoEN/RIT3TvQtXoBg97qcIM7REwmNEL9yPFXly3scN55ttX93SbOgomuTE9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798872750;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=EK8ymxfY0K/1M/JyoTKeT6q/I+KoGrqWRlaBJXlROOE=;
+	b=ZH9JowO2QxG8DPiwHnNl1tOhS8FIPjyC76b9Jg1s6NVgKlr/MbaDEF6Yw0v93RgulVy0
+	 rnZ6NOS1D6m7dmSC1Tzo+b9lTbqYro2M2TOrOo+rN2mDj02oQaO4qzed+n0ynRhfvZ11X
+	 Jva4ap19vGQ4p5j3n1gHtkZ7EZMrvR1X1IV4AcjetQfuVvgvhcUXGuM1gRVH4Z0IEKioe
+	 /hc1FfqzErxyIkIW2blK5RSIVF5xvsvpQCLMIT0fadJY3aPUGsMq/dcpge7zH7Npm9thZ
+	 2+P42ZQcw4CQRNBpWmowdwOCJSZ0iK9Rn3LRUnJgqjk4pUtQ+VglTEzbRMoC6rEdVVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyt61d2y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lMXCH5uv;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4B2606A31F
-	for <exfat@lists.linux.dev>; Fri,  1 Jan 2027 12:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4AE606A31F
+	for <exfat@lists.linux.dev>; Sat,  2 Jan 2027 06:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C4AE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyt61d2y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6591F000C4;
-	Fri,  1 Jan 2027 12:21:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798806114;
-	bh=wrSzhrckIJgmOyXayXkQ27QI9g1PzGKRXH/9KY/lqSM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Iyt61d2yzY3mXyWdzYaQoxABo+ZigjltOPbxqeN5uTSNu5IyMEjK7shRKIJspX7KS
-	 ry61+rPRxTxCiWtp17W0FX0IcrVsx/qhM4qRz/MisXIuRC8SV8frQwSkubcEKejeWM
-	 mINPvVBTk4LqW/A+LayUqmY5kMJzWfJ30//s0rbyQTwJCV8m+Lhyp21Urdfnk8Bf69
-	 oMwhug52ks5jJataBfZveL9K35VS7C1RmNObYzLqH8BqeNELHJogaGRH9xIYfEnuYt
-	 wJtbVp/85uybZPkVBE5kZiQS4aQ1zPtwH2PYB2C+ihgoWmE/TQ61Q7LxLyzfZ37R6a
-	 983/xr2b5A7bg==
-Message-ID: <sashiko-outbox-294702@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] exfat: show zero allow_utime when the default is
- nonzero
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qijun Xie" <xqjun0315@gmail.com>
-Cc: exfat@lists.linux.dev
-In-Reply-To: <179880587770.954940.5345083149451052095@gmail.com>
-References: <179880587770.954940.5345083149451052095@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lMXCH5uv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=EK8ymxfY0K/1M/JyoTKeT6q/I+KoGrqWRlaBJXlROOE=;
+	b=lMXCH5uvQtXgfy+c00tOK+ZtAyVi9LmAIR3UrwB2HKfSFMJiAhe18me0uXrqTm
+	MhVsFoVQ7Ht7asCclVc2f1KFYimcpqknjaUp2vYRGZTtNgTJS2HfN7evSpKhHZTY
+	PdofOA0hiHIwDnwm/pqAok3MWKlmdcZHLJkE8A4PVF1QQ=
+Message-ID: <1ae08658-62bc-409d-99d2-ae73a7e4b20e@163.com>
+Date: Sat, 2 Jan 2027 14:52:11 +0800
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -60,36 +51,63 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 12:21:53 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] exfat: support FIEMAP for regular files
+To: Qijun Xie <xqjun0315@gmail.com>
+Cc: linkinjeon@kernel.org, sj1557.seo@samsung.com, yuezhang.mo@sony.com,
+ exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org, hch@lst.de,
+ preichl@redhat.com
+References: <20261231010318.257832-1-xqjun0315@gmail.com>
+ <ba81c951-8da6-4fa7-b1af-1b096fabe7a1@163.com>
+ <c352b51c-6572-4157-8f71-72c8137728b1@163.com>
+ <179880560033.951534.6783026256117838143@gmail.com>
+From: Chi Zhiling <chizhiling@163.com>
+In-Reply-To: <179880560033.951534.6783026256117838143@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wAX9RCbnjhr4IraSw--.34189S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWkXrWrur4DXr1furW8Xrb_yoW8XFW5pF
+	WSqwsrJrykWF13Za4xXa1rXa1Ykrs3WF1UZr4fWrnYyF98uF9FgF4kKFyYvw1Uurn5CF4U
+	t3yY9ay5uFs8X37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRy7K-UUUUU=
+X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC3B23VWs4np1XcwAA3X
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] exfat: missing Fixes tag for exfat_show_options() bug fix
---
+On 1/1/2027 8:13 PM, Qijun Xie wrote:
+> Hi Chi,
+> 
+>> When the VDL is not block-aligned, we could simply return byte-granular
+>> mappings and set the FIEMAP_EXTENT_NOT_ALIGNED flag.
+> 
+> Thanks for the suggestion. I tried this and confirmed that v1 loses
+> the boundary. With a 4 KiB block size and a valid data length of 4097
+> bytes in an 8 MiB preallocated file, v1 reported the first 8192 bytes
+> as written.
+> 
+> The prototype now returns [0, 4097) as mapped and [4097, 8388608) as
+> unwritten. Both extents have FIEMAP_EXTENT_NOT_ALIGNED. In this
+> contiguous file the second physical offset is exactly 4097 bytes past
+> the first. I also checked a fragmented file and queries starting on
+> either side of the split, including resuming at the VDL with room for
+> only one extent.
+> 
+> I think FIEMAP is still useful here: SEEK_HOLE tells us where valid
+> data ends, but not where the preallocated tail is on disk or whether
+> it is fragmented. FIEMAP can report both without treating the tail as
+> a hole.
+> 
+> To keep using iomap_fiemap(), I split the mapping at the VDL in exFAT
+> and set NOT_ALIGNED in iomap_to_fiemap() when any of the exported
+> offsets or the length is not block aligned. This would also flag such
+> mappings from other iomap users. Does that division of work make sense
+> to you, or would you prefer an explicit filesystem opt-in?
 
-commit 721115d85214fb67e4ae8af4395f9e7dd07c2c09
-Author: Qijun Xie <xqjun0315@gmail.com>
+I think setting NOT_ALIGNED in iomap_to_fiemap is necessary, but this 
+has a fairly broad impact, so you may need to ask the maintainers of 
+other modules for their opinions.
 
-> exfat: show zero allow_utime when the default is nonzero
->
-> Mounting with dmask=3D0000,allow_utime=3D0000 leaves allow_utime out of
-> /proc/mounts.  Reusing the reported options for a fresh mount then
-> sets allow_utime to 0022, since exfat_fill_super() derives the default
-> from the inverse of dmask.
->
-> Show allow_utime even when it is zero if omitting it would select a
-> nonzero default.  Keep the existing output for nonzero values and for
-> mounts where both the value and its default are zero.
->
-> Made with an AI coding assistant, reviewed by the submitter.
->
-> Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+Thansk,
 
-[Severity: Low]
-This looks like a bug fix for exfat_show_options().  Should this include:
+> 
+> Thanks,
+> Qijun
 
-  Fixes: 719c1e182916 ("exfat: add super block operations")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179880587770.954940=
-.5345083149451052095@gmail.com?part=3D1
