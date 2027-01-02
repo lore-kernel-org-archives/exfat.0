@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872750;
-	b=2xawZHnIfocbaACX5WPd8EgRZzJB7AUIieVewhHVB2IJvuB8ecbVSM9ukuS3y7AAch+X
-	 jJ7znjBrYUJvTWwEgCzOOYqW2/bd7PNaRvGzHNFjHuvJIMI7RridBqQ0ivFxgG2Fztkka
-	 wlKUVoBk6Tl8Eq5oP3xQq/GkUblVjcd1rL/Z8Qgys2UK9Tanlj4hJPkhMk5tQlnrovEEO
-	 nocgnvMKUpVG4LlPX+l63nEpz9WQIzDOuG+S9NxLMHGeufs9rO5vSh/qeM2TP4SWLwKzs
-	 c0BWT/KkYM61TredIfBRNyemzzC+LwHTtyuzzbjAaZZq7Prlo7hgRp7odbDIFzSQDLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872750;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=EK8ymxfY0K/1M/JyoTKeT6q/I+KoGrqWRlaBJXlROOE=;
-	b=ZH9JowO2QxG8DPiwHnNl1tOhS8FIPjyC76b9Jg1s6NVgKlr/MbaDEF6Yw0v93RgulVy0
-	 rnZ6NOS1D6m7dmSC1Tzo+b9lTbqYro2M2TOrOo+rN2mDj02oQaO4qzed+n0ynRhfvZ11X
-	 Jva4ap19vGQ4p5j3n1gHtkZ7EZMrvR1X1IV4AcjetQfuVvgvhcUXGuM1gRVH4Z0IEKioe
-	 /hc1FfqzErxyIkIW2blK5RSIVF5xvsvpQCLMIT0fadJY3aPUGsMq/dcpge7zH7Npm9thZ
-	 2+P42ZQcw4CQRNBpWmowdwOCJSZ0iK9Rn3LRUnJgqjk4pUtQ+VglTEzbRMoC6rEdVVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lMXCH5uv;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798903841;
+	b=scHsWkGjlBT4EqJZhDwUb1GQAmzBl7lgeiLc1q8Mn415mKPkf4U8fklUXGvGLicvB4fv
+	 2Yow/E43mceOUcPwVeL5BJQgd2r7nZx2tOWpssDMtBdZSu5a712YEavQr0c4xEYSfcK7e
+	 mtzeHkKRnmWwsW2HcaqTINkzJ1QruIVAIV27WZQ0GrRIzXo8T4vpbM6ehmR26zEtowC9a
+	 xhAgC6od9GzDRh7W1cDyGq6BzAN8He4zJcuq/dK2ftI8BhgHvcgOKSeL5Eovnnnlb2fHR
+	 5uOHS7SuOx4UQTBmvgHcELUBHu5OoSzz4XF0LIXI64u8KQlIefmAnsmcAEohZ9MQwaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798903841;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=VV/98FNTtKosWVYOmVysJqxSzima4JTvdaUtZJpL//s=;
+	b=Q0xCtx9vwhthEVeqOrwqv8Ub3g5nPi3nRVMXtPeN0qgjmqxpg6DlfCqZ82zZyKvGA0WQ
+	 hb0DNnRm120Sgv80ki86Z+Mgt72PY+1B4DYe63wLUJ/phRBQ+TKHUhxvWVIaf8dHnLEIU
+	 b6vuf9Q3IO6Zv8xxtEHQEg8IxfvnWEX14iIupz/BCg0qQtC+2q5Q2gdifi/9+/aXNuElD
+	 nZCvsEMLOBt6TqfcPbZGg85JyfRlMUrLLUoKjW8WMqSdOSH0gfC+Bh7OLaIuXrFTb9RRr
+	 F5PUbNuTzPebco4r5P8M3uZj5r2MQGbgCOj1jU4t/KcmG2az3hTPP4s3Mqr3SUGSHvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR9yTEIQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363FA606A31F;
+	Sat,  2 Jan 2027 15:30:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR9yTEIQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798903840;
+	b=qzhGkZ132AVG3piwINsxmk8/kK8RpiwTwp2kj/+vL2h1TEDovo0bWhqbteBWsLp08aG6
+	 NvM4XuOf6wrfKFk2R0FmgWaXxmkjCmmtxMJYH3bZaTfa3WXUGMk4/iIfSIhGSQe0mqsWV
+	 nXUuDliFxWwghzyimmQEH+PVCRHfjSlEkhTuUrwbyXdbXMdsm00jQTS1h3AxswoZv3QW2
+	 A6SAWIV7TWoNXAx2JYArqul0qPD8JtvlHmtY9bvS4uRM1yTObwWLW4EXVKHCNd7SfgsIJ
+	 9Pzrz8nHDWvULZCtAIZlXfNPsNy6ykW6QaZVrqrWCCxrwWZFRBWZ3Ort2aDyDSs1/6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798903840;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=VV/98FNTtKosWVYOmVysJqxSzima4JTvdaUtZJpL//s=;
+	b=DXiU8+iLCz0GtZTRlJCHQ4zRIN2f27HLyDKBpa4UjObQb4YNIv59tRbjH0DwY0hV4TWM
+	 7684ba42GUN4sd+15qk5GRf+LdeM7Bx2/ZR7THSFoYYZdyINiAvgOoPV7kPKLTnMj85wU
+	 pHC+UfYStnqgWwUTNUMZoZUTDGJ5ydjB+JfgiRyJe+GNsr8ueLeAvW0d1UKErjEVtSlWX
+	 s/eGZj5awo9Z/PXqY98wMugged8H/hAvC9lQ3ZLsC8uBo44DrHyaWzQeY88SxoKq+MP+C
+	 WqSryfGQfYjSNPkwGDY1pL+wLLdHebkts2P17o2hrmyVJPJuiIWpHwcTytrecquLBnQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4AE606A31F
-	for <exfat@lists.linux.dev>; Sat,  2 Jan 2027 06:52:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C4AE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lMXCH5uv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=EK8ymxfY0K/1M/JyoTKeT6q/I+KoGrqWRlaBJXlROOE=;
-	b=lMXCH5uvQtXgfy+c00tOK+ZtAyVi9LmAIR3UrwB2HKfSFMJiAhe18me0uXrqTm
-	MhVsFoVQ7Ht7asCclVc2f1KFYimcpqknjaUp2vYRGZTtNgTJS2HfN7evSpKhHZTY
-	PdofOA0hiHIwDnwm/pqAok3MWKlmdcZHLJkE8A4PVF1QQ=
-Message-ID: <1ae08658-62bc-409d-99d2-ae73a7e4b20e@163.com>
-Date: Sat, 2 Jan 2027 14:52:11 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 2F17A1F000C4;
+	Sat,  2 Jan 2027 15:30:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798903840;
+	bh=VV/98FNTtKosWVYOmVysJqxSzima4JTvdaUtZJpL//s=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JR9yTEIQUSkc3EJAqidBcdzFQrgWCM97rvmNryLyHILtSzpn1mEodzsnRdbmwSZch
+	 WDr/AQV/fcMpTAtdKd4qiY1mOPhQ6bpV2DSGoBqNrYiM9icNfu2Lidoju3wkYI9b1r
+	 epfkiaUBJIt38ugu73oM+SY4w8T4xcKiJdPIVSjhl0yJcw9pQHjs+10upPwZUm+SAW
+	 RYfCZAL5PzRHuyxJwKmmWT+6qqcMVtIeKw192+QjYQyML5CjBlqUS71ebsULcxW33W
+	 tWXMW75z6YfVCAgO+PMlnOMr4KLWJXDO2dc0JcXbKUeFtV7eUH0/Zlhz8fm2JYTKW6
+	 gBGRIavlHvLRg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7123D595FD;
+	Sat,  2 Jan 2027 15:30:39 +0000 (UTC)
+From: Artur Serhieiev via B4 Relay <devnull+as211303.gmail.com@kernel.org>
+Subject: [PATCH 7.4.y 00/10] exfat: fix data loss in mmap, buffered and
+ direct writes
+Date: Sat, 02 Jan 2027 15:26:58 +0000
+Message-Id: <20270102-exfat-data-loss-7-4-y-v1-0-baf50db3c0d7@gmail.com>
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -51,63 +84,196 @@ List-Unsubscribe: <mailto:exfat+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:exfat+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] exfat: support FIEMAP for regular files
-To: Qijun Xie <xqjun0315@gmail.com>
-Cc: linkinjeon@kernel.org, sj1557.seo@samsung.com, yuezhang.mo@sony.com,
- exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org, hch@lst.de,
- preichl@redhat.com
-References: <20261231010318.257832-1-xqjun0315@gmail.com>
- <ba81c951-8da6-4fa7-b1af-1b096fabe7a1@163.com>
- <c352b51c-6572-4157-8f71-72c8137728b1@163.com>
- <179880560033.951534.6783026256117838143@gmail.com>
-From: Chi Zhiling <chizhiling@163.com>
-In-Reply-To: <179880560033.951534.6783026256117838143@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wAX9RCbnjhr4IraSw--.34189S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFWkXrWrur4DXr1furW8Xrb_yoW8XFW5pF
-	WSqwsrJrykWF13Za4xXa1rXa1Ykrs3WF1UZr4fWrnYyF98uF9FgF4kKFyYvw1Uurn5CF4U
-	t3yY9ay5uFs8X37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRy7K-UUUUU=
-X-CM-SenderInfo: hfkl6xxlol0wi6rwjhhfrp/xtbC3B23VWs4np1XcwAA3X
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBAAv0L27JK2NFb8ivGwwgJrCJBuNRDC3
+ 616nElmdlCOwgrXYofIb1GZpwz2VEAz0NQzSpsZnHHBWOOQ144StpQIx1kVA3rcsK5dqC7Wnj1
+ VkNslcifr73uDUPpyg/tf6+vx5CZ9n3AcHwyl7l2AAAAA
+X-Change-ID: 20270102-exfat-data-loss-7-4-y-9927381164a3
+To: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Sasha Levin <sashal@kernel.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Chi Zhiling <chizhiling@kylinos.cn>, 
+ Youling Tang <tangyouling@kylinos.cn>, 
+ Sungjong Seo <sj1557.seo@samsung.com>, Yuezhang Mo <yuezhang.mo@sony.com>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Darrick J. Wong" <djwong@kernel.org>, exfat@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Artur Serhieiev <as211303@gmail.com>, 
+ Christoph Hellwig <hch@lst.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798903838; l=5545;
+ i=as211303@gmail.com; s=20261221; h=from:subject:message-id;
+ bh=ZotwWPfr5X9D23e8SbRegerHwMvuDqdL+NqZeYFjDQg=;
+ b=PYXZlqSoFhckaE15mvD1kEd9WyIuoFRmZOqTL7dV8LTT5GOGZZ14xhSTUgUAKv5313mDLJzhW
+ IoL5LCXndwZAmE5Zvkvm+y+JZoxsixONPiXRbczaUOP15i6URLvMbea
+X-Developer-Key: i=as211303@gmail.com; a=ed25519;
+ pk=oseO+TYUSXnekPutnatxoBBHJQJtL3v6MiPDrEoNTVc=
+X-Endpoint-Received: by B4 Relay for as211303@gmail.com/20261221 with
+ auth_id=1955
+X-Original-From: Artur Serhieiev <as211303@gmail.com>
+Reply-To: as211303@gmail.com
 
-On 1/1/2027 8:13 PM, Qijun Xie wrote:
-> Hi Chi,
-> 
->> When the VDL is not block-aligned, we could simply return byte-granular
->> mappings and set the FIEMAP_EXTENT_NOT_ALIGNED flag.
-> 
-> Thanks for the suggestion. I tried this and confirmed that v1 loses
-> the boundary. With a 4 KiB block size and a valid data length of 4097
-> bytes in an 8 MiB preallocated file, v1 reported the first 8192 bytes
-> as written.
-> 
-> The prototype now returns [0, 4097) as mapped and [4097, 8388608) as
-> unwritten. Both extents have FIEMAP_EXTENT_NOT_ALIGNED. In this
-> contiguous file the second physical offset is exactly 4097 bytes past
-> the first. I also checked a fragmented file and queries starting on
-> either side of the split, including resuming at the VDL with room for
-> only one extent.
-> 
-> I think FIEMAP is still useful here: SEEK_HOLE tells us where valid
-> data ends, but not where the preallocated tail is on disk or whether
-> it is fragmented. FIEMAP can report both without treating the tail as
-> a hole.
-> 
-> To keep using iomap_fiemap(), I split the mapping at the VDL in exFAT
-> and set NOT_ALIGNED in iomap_to_fiemap() when any of the exported
-> offsets or the length is not block aligned. This would also flag such
-> mappings from other iomap users. Does that division of work make sense
-> to you, or would you prefer an explicit filesystem opt-in?
+Hello,
 
-I think setting NOT_ALIGNED in iomap_to_fiemap is necessary, but this 
-has a fairly broad impact, so you may need to ask the maintainers of 
-other modules for their opinions.
+exFAT loses data in 7.3.y and 7.4.y. This series brings the fixes from
+mainline to 7.4.y. The 7.3.y version follows as a separate series.
 
-Thansk,
+The easiest case to hit: one thread stores through a shared mapping
+while another thread reads the same file. The reader holds the inode
+lock, so inode_trylock() in exfat_page_mkwrite() fails and the function
+returns VM_FAULT_RETRY. do_page_mkwrite() does not treat this as an
+error. The page becomes writable, but valid_size is not extended, and
+the data is read back as zeroes later. msync() and fsync() return 0 and
+nothing is logged.
 
-> 
-> Thanks,
-> Qijun
+Buffered and direct writes have similar races with reads and page
+faults. Also, when write() stops early because the source buffer
+faults, valid data in the same block is zeroed. The series fixes these
+too.
+
+The program at the end stores one byte in each of 1536 pages while
+another thread reads the file. Pages lost in three runs, QEMU, 4 CPUs:
+
+  7.4                      227, 433, 186
+  7.4 with this series       0,   0,   0
+
+6.18.71 loses nothing in this test.
+
+I also ran 32 tests: mmap, buffered, direct and AIO writes, truncate,
+fallocate, ENOSPC, swap files, shutdown, remount after an error and
+random mixes of these, with 4K, 32K and 128K clusters, and again with
+KASAN and lockdep. On 7.4 without the series 14 of them fail. With the
+series all pass.
+
+All ten patches apply to 7.4 unchanged, and fs/iomap and fs/exfat build
+after each one. Patches 1, 2, 5 and 6 have a stable tag. The others do
+not, but only patch 10 stops the loss above, and it builds on the ones
+before it. Patches 2, 7, 8 and 10 are over the 100 line limit.
+
+Namjae, Chi, are you OK with these patches in 7.4.y and 7.3.y?
+
+I used an AI assistant (Claude Code) to find the commits, to write the
+tests and to draft this letter. The numbers are from real runs.
+
+== fxloss.c ==
+
+  /* exFAT: stores made through a shared mapping are lost
+   * while another thread reads the file.
+   * cc -O2 -pthread fxloss.c -o fxloss && ./fxloss /mnt/exfat/file
+   * Exit status 0: every byte is there, 1: data lost.
+   */
+  #define _GNU_SOURCE
+  #include <fcntl.h>
+  #include <pthread.h>
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <sys/mman.h>
+  #include <unistd.h>
+
+  #define PAGE 4096UL
+  #define PAGES 1536UL
+  #define WRITERS 4UL
+
+  static unsigned char *map;
+  static int fd;
+  static volatile int stop;
+
+  static void *writer(void *arg)
+  {
+      for (unsigned long i = (unsigned long)arg; i < PAGES; i += WRITERS)
+          map[i * PAGE] = 1;
+      return NULL;
+  }
+
+  static void *reader(void *arg)
+  {
+      static char buf[256 * 1024];
+      unsigned int seed = 5;
+
+      while (!stop)
+          if (pread(fd, buf, sizeof(buf),
+                rand_r(&seed) % (PAGES * PAGE)) < 0)
+              break;
+      return arg;
+  }
+
+  int main(int argc, char **argv)
+  {
+      pthread_t w[WRITERS], r;
+      unsigned long lost = 0;
+      unsigned char b;
+
+      if (argc != 2)
+          return 2;
+      fd = open(argv[1], O_RDWR | O_CREAT | O_TRUNC, 0644);
+      if (fd < 0 || ftruncate(fd, PAGES * PAGE)) {
+          perror(argv[1]);
+          return 2;
+      }
+      map = mmap(NULL, PAGES * PAGE, PROT_READ | PROT_WRITE,
+             MAP_SHARED, fd, 0);
+      if (map == MAP_FAILED) {
+          perror("mmap");
+          return 2;
+      }
+      pthread_create(&r, NULL, reader, NULL);
+      for (unsigned long i = 0; i < WRITERS; i++)
+          pthread_create(&w[i], NULL, writer, (void *)i);
+      for (unsigned long i = 0; i < WRITERS; i++)
+          pthread_join(w[i], NULL);
+      stop = 1;
+      pthread_join(r, NULL);
+      if (msync(map, PAGES * PAGE, MS_SYNC) ||
+          munmap(map, PAGES * PAGE) || fsync(fd)) {
+          perror("sync");
+          return 2;
+      }
+      posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);
+      for (unsigned long i = 0; i < PAGES; i++)
+          if (pread(fd, &b, 1, i * PAGE) != 1 || b != 1)
+              lost++;
+      printf("%lu of %lu pages lost\n", lost, PAGES);
+      return lost != 0;
+  }
+
+---
+Chi Zhiling (4):
+      iomap: export iomap_bio_read_folio_range_sync()
+      exfat: drain dirty pages after forced shutdown
+      exfat: increase VDL before unlocking initialized folios
+      exfat: zero invalid VDL tails in buffered and direct reads
+
+Christian Brauner (2):
+      exfat: keep the current mount options on remount
+      exfat: don't set SB_RDONLY after filesystem errors
+
+Namjae Jeon (2):
+      exfat: serialize file expansion with mmap write faults
+      exfat: coordinate direct writes with mmap faults
+
+Youling Tang (2):
+      exfat: fix iomap mapping when writeback races with truncate
+      exfat: don't map EXFAT_EOF_CLUSTER as a physical cluster
+
+ fs/exfat/exfat_fs.h   |  21 ++-
+ fs/exfat/fatent.c     |   6 +-
+ fs/exfat/file.c       | 481 ++++++++++++++++++++++++++++++++++++++------------
+ fs/exfat/inode.c      |  43 +++--
+ fs/exfat/iomap.c      | 395 ++++++++++++++++++++++++++++-------------
+ fs/exfat/iomap.h      |  10 +-
+ fs/exfat/misc.c       |  20 ++-
+ fs/exfat/namei.c      |  27 +--
+ fs/exfat/super.c      |  41 +++--
+ fs/iomap/bio.c        |   1 +
+ fs/iomap/internal.h   |  12 --
+ include/linux/iomap.h |   9 +
+ 12 files changed, 757 insertions(+), 309 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20270102-exfat-data-loss-7-4-y-9927381164a3
+
+Best regards,
+--  
+Artur Serhieiev <as211303@gmail.com>
+
 
