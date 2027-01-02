@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798903853;
-	b=bwwLkNaSNSFqlwMXu93Y2wmgFtE5goZM+rq5y7NIS+Q+IRoSRVzZe+R3KQ7snNGFRS/L
-	 UjXrdwxHwf92PxLZ4Y3G4zuLIsIFRsK2gfz9JHTkO8e0CthMLDBHMxN5QZoexmjanUXSx
-	 ANjP0qYEqDdQ1BMRs7shuO1vFig5kkLipGgWpr7kXBKWOyt8Wbvq1qwz9zEbLdqN6wS/3
-	 Np5Hj2MV4x8H/N57jVnY6NJwszo9I2phJf5WlAUDBj4k5nIfc9tdIaTwZiAkVM0vG4mFS
-	 kxxpclFcSWoj1SyqTBjmlKasUEPGoXZv43KrORx9ydOQu/Hk4O/n74eBkDMBCD33n6w==
+	b=Fz+6XbG6F3Sz/FiJOnk6zrSkFciWgBIS4trbDqhu7quaad2hliXipJy2RUQXtLfHLwiO
+	 XY67fLQxpQ4KOYnKULY4qMAqhwvICZSsbGA4ocWxgEzDsG+26ri+MWNbWmIjRieeZPoJS
+	 KBQ9yj+v4S1b/2m9+C+9ph5tbQ9kCqOtxOo4O36m1BkdZzL3CHEmFk/0lJIprORLibb4r
+	 Cphyf8RBEIvD0aj3EXn6dC9YjS0mru41aKl/wH55kKE8GA9EcfZXnIT0p6MoYN3GD16nQ
+	 Nbw4hIkf9f/IG/CQRwg12lZ6oBl4YwOXX/CIs9fGpcKYumZzUWQT7NoUUtj4RYQB78g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798903853;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=+fTgFNPJ3ZbjpREPLYxpUJYywLYJHple4EF0dauCvpo=;
-	b=U1vj9B9vGGeGuKdC/ogqfsD/yzljPHU6jP4h9GNbf62oNyY/ccZcJ0Wfl0UkykbInTy7
-	 gh2aiU2k49lPzhrcCPvu/UCpZqDsNu3EO167wi9byQWtu3KtFnjCOwlOOIhEudLLyqtGz
-	 B6vaewa/DgDGPR/cNy9HrX43C4gmWxJWuqKASBE++QcRcd+A8b3KKUm572O37ivdI9phM
-	 QsHQrU0WUpD6ZjU4uDWTD1LftzoWKUkoHaspXZWSgguJZlGr1NRKiA1eaL7qW9SfI1hNW
-	 eR/HsIKQKrgqx2kns8X+Lt932DwH0vUGCti9jIVrJYMsunrlCt4tCVXaw9fd2wfJlzg==
+	bh=cxrK1RIwic1WtTmV0Az4R+TjEELF6mt1Kj1o7YCA3yU=;
+	b=WEPuFMl25j8jJkqF0O/sBvDUOw6YrjHCyTW/YBum601DIjfT3ZMfsSnPl+EW1v0MiViv
+	 kFKVtIBnHcCGJCHRMkGI84S8L2CXL6yoVeno2kGs4VfhdHNFFUgBY/bOihk0aYLRRIaZc
+	 1HpLgB9HTFR2iA2jk+8Y8pLnakpehkvtqQ6WdoU2zqwTUQ5aaef1aC0uJM3P6UZN/m6RW
+	 WzGrLma/Low0D2uP8vpyn0VjtOtdVIf20vcHAXO8YpNyUbPL10gf5JF48oIXbyhhxXwO7
+	 Em3ABHsIpTbQX7zUHNyq+qNCy9PFGdDomRDUHMABSkjdIX2vYXhDj2ONbe36b3yyZdg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8wRLMcJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibdE3GpC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C95160A262D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0C960A5BEB;
 	Sat,  2 Jan 2027 15:30:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8wRLMcJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ibdE3GpC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798903853;
-	b=0eHcKADvbDi2FKXSDU8mXx14MxmrQ2ylJ61Q2JqnIS802Dcp2vgDBtaxoNT3Ga2NcSsG
-	 LOj96UjrUWoRRdiJciUmXcqBzVeTF1XOhKE4bwKQMaWYuHPXORbas30Y981HcNoK8cWvA
-	 obuzhoRJCdmct38p/gq6eIz1Hku00c3vAYlCmAUD/VPdE1eTf/hy5/AXIkupmjT2wqLAa
-	 Mqwx2n4p+VQRKATdbOy0l/tc6BY18BnpVR24xB+4MzVbDhxvYZ5KCWF/BUyhMFrLq5sCQ
-	 N6WobQErK2c6parqVJwKCh0EFyJ5VgzGlmOAuP+mUEfPb8sy20IkyrP3k+LF/Bk+18A==
+	b=DMK0Y/zSlkAo+sKdlMXIEcnJm4m6VLw/rJ+RqnGHcqlKjfmhzOkrHuN+nevLbgtjTCPH
+	 3WinsltOybVFG6O3a72gFchixFa6SO4t0PFmQu46v+shjwh7HS18ZzqwBvIvb3ky2ydO5
+	 P2y3+09OIZgxFmLSI+PpGizpi8vKCISAsHezToOehBVAMPsWwFGS/KjOW4MXYZqh6ilvC
+	 zgslz/JfOWauxmSQ0nW3BCOp0TbBx7xZRe6qK5QYV9rBSDgO64WIuGWZsE2KcvKx1VHXy
+	 emGYYPVYZ+sKIWhUPxUGstVcibIM0SsebP3zdsMG7a0W1zz22FJFNruoJeqIJruVFlA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798903853;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=+fTgFNPJ3ZbjpREPLYxpUJYywLYJHple4EF0dauCvpo=;
-	b=ogemQmaFokdEv2Ro2JxmMPfsNqXQp0KkGVD+qes3HZ8yIqrvJXQGhnmoQrvSHWD5OKZS
-	 B2ms8zM/8EE+bTBoASROn8XjWWiA1OaX1UFre0192Eak6G8hQifRkJxeQhxjFHFxFShEl
-	 lbd92AynDfiugGhygHjP9e9XMIrd68zrVycq6EFMVlQ4G/UD6mbkg6YAqIvlhtP/ZeO1m
-	 vcqBLtRzUIoZqKZA5yXIH3ZLph68Xttvl2UBjbl/Nl/Mcwkpc2/L2cdjYA/+HPEFn4OIx
-	 I2iTXZUqXaDAg8SWi+bJVihCyPrJpEMtCdjH2saF2WaxFljykueYPsuxbhma7jRZPqg==
+	bh=cxrK1RIwic1WtTmV0Az4R+TjEELF6mt1Kj1o7YCA3yU=;
+	b=2xeNGp+1zvchv9Scd9Jt6kJAImVf8RZbfir53xi8+UCvv3ZNVSbFkC3gsW/za0Hk9FwX
+	 tzyvig/hI7FywFyDKe8RZ82+gyOAyDxiHj991TWecAGtNG+ga0LjerjtW5lRhPbYxkrE2
+	 KsXoANrcDGCZbofEl8QstY9hdiKD633VJMjfap9pf5tTgaSxWm2YwDoVO5xHQk3sP/XDD
+	 7u9qUEnZQHUgu8zKii+8seKAnLcWbN+so2X6PPPDtA7Ppuhdan/e26Cv4PgvUvlSyu/+0
+	 WwBe/JGqLIaJdknSG4pdIL2Ymvma8unvOInO6UJIZdh31TOWkQQ8WTVkp1JJHH7xSlw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BB3E91F000D3;
-	Sat,  2 Jan 2027 15:30:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 229491F000D0;
+	Sat,  2 Jan 2027 15:30:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798903853;
-	bh=+fTgFNPJ3ZbjpREPLYxpUJYywLYJHple4EF0dauCvpo=;
+	bh=cxrK1RIwic1WtTmV0Az4R+TjEELF6mt1Kj1o7YCA3yU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M8wRLMcJwMAIkdaAgjVLZ7XDOo3Ti+Rt3i6yBy+oaxQNrSGQHTwRQDbP23ILGJ2cV
-	 V/NyBlvRmTT2rsPhVb3ZcQPxZ0orcBX0okctiNJDpHLbXns541eQSNuPB6QCAqQVnv
-	 4khAFWyxxFKE89pDE+O2x7EnyTKAGmvlQpvYY/EB9iHWwUnv6bC3Pb5yAWrSbkdUWu
-	 GUnx+KobbnC6ZbCxQTObsKDZ1WZcpGcZVfolihi1YGlD6LN4N6YmdataBTg0tzK+o+
-	 s+/yYZQQtxMU3OLyusOit1yyIXtg38GJhy2B8IMVa6PiJV1GuIKhbs0IDO0UA44u0F
-	 Pv3CvB1HB9wlw==
+	b=ibdE3GpCTJnt1G8QNId2VY5OSe0371PvbLVfMCLmjBteFV8lhlrytBpFptQXTgj23
+	 UmNN4S94iLg1ru0YmKTEVv108Z1eTY8lgttJTKUTXDhjJx7KHkwahYdLb9rIy8GQGY
+	 jqYQgLm6bdEPyBL/jIBXj1GxrbMcWdGRNrDRdXKxX6exG9hw4I7//d3Yz2fvhMFNMP
+	 lxL3bG1xL4fCmfnhAws1BDHzBI5KlapRD2fKNHP4dn9LbK3HeCSov28pWJ/xQkrIAE
+	 /w14kUa2rFSsP94wCaUKbTxnm2d5YGB9RR/yOsvpqhfWLtODU1CtFK4efY5hmuxVpd
+	 3M2KVUDWlgYrw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 43F3A59631;
+	by lkml.kernel.org (Postfix) with ESMTP id 9618959634;
 	Sat,  2 Jan 2027 15:30:51 +0000 (UTC)
 From: Artur Serhieiev via B4 Relay <devnull+as211303.gmail.com@kernel.org>
-Date: Sat, 02 Jan 2027 15:30:51 +0000
-Subject: [PATCH 7.3.y 06/11] exfat: fix iomap mapping when writeback races
- with truncate
+Date: Sat, 02 Jan 2027 15:30:52 +0000
+Subject: [PATCH 7.3.y 07/11] exfat: don't map EXFAT_EOF_CLUSTER as a
+ physical cluster
 X-Mailing-List: exfat@lists.linux.dev
 List-Id: <exfat.lists.linux.dev>
 List-Post: <mailto:exfat@lists.linux.dev>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-exfat-data-loss-7-3-y-v1-6-8acfe1496b50@gmail.com>
+Message-Id: <20270102-exfat-data-loss-7-3-y-v1-7-8acfe1496b50@gmail.com>
 References: <20270102-exfat-data-loss-7-3-y-v1-0-8acfe1496b50@gmail.com>
 In-Reply-To: <20270102-exfat-data-loss-7-3-y-v1-0-8acfe1496b50@gmail.com>
 To: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -98,11 +98,11 @@ Cc: Chi Zhiling <chizhiling@kylinos.cn>,
  linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Artur Serhieiev <as211303@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798903848; l=1945;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798903848; l=3627;
  i=as211303@gmail.com; s=20261221; h=from:subject:message-id;
- bh=p4Iu8faTXHntb7BFeMRf650GuBVRvVvNybVI3D1pOeU=;
- b=R1akE6fBMkBDZXJWkVLZRIVKqgJGxY1oOaCoNVHDbs63fX5fOWxwgFMvGwLpdZ2X/j7DWOR3d
- zID7ttgPcLsCMJBUGA52P/HMGi8A+Rq/6+LdGO96UKs3hADfoefUqeS
+ bh=vv5RmM38nmot/WFegzRDr3xaHLhEjwPgN710A8FBWU4=;
+ b=k7R0nSGevdAKcC7AXnJBd6kmiIaBZVxLwo7S1kHGuHkEIdrt4nugp5lYDIX8WjPp3ffJ2s+E0
+ jiBT9cqH0bDDlOU6MYmuGWHcy5TfNOPWWe7m9YE7JpvFdJ6lgf6j+jP
 X-Developer-Key: i=as211303@gmail.com; a=ed25519;
  pk=oseO+TYUSXnekPutnatxoBBHJQJtL3v6MiPDrEoNTVc=
 X-Endpoint-Received: by B4 Relay for as211303@gmail.com/20261221 with
@@ -112,56 +112,100 @@ Reply-To: as211303@gmail.com
 
 From: Youling Tang <tangyouling@kylinos.cn>
 
-commit 420dddfcd466fadef632380459f8b1710d221ba9 upstream.
+commit cce7ec5667c54fa043cb4bb93b529c94d9c3e521 upstream.
 
-__exfat_iomap_begin() reads i_size twice: once to detect a range that
-starts beyond EOF, and once to clamp the mapping to EOF.  A concurrent
-truncate can shrink i_size between the two reads, so the clamp can
-produce a negative length.  The unsigned cluster index subtraction then
-underflows, making exfat_map_cluster() believe it has to allocate a huge
-number of clusters and report a hole.
+exfat_map_cluster() reports a hole by returning success with
+*clu == EXFAT_EOF_CLUSTER for !create.  __exfat_iomap_begin() does not
+check that sentinel and converts it into a physical address far beyond
+the device.  A writeback that races with the i_size/i_blocks window in
+exfat_cont_expand() can hit this: the writeback submits a bio past the
+end of the device, and fsync() or msync() returns -EIO.  If the
+resulting iomap length is zero, iomap_add_to_ioend() can loop on a
+zero-length bio and hang a concurrent truncate.
 
-Fix this by reading i_size once for both the EOF check and the
-block-aligned clamp.
+When a range starts before the end of the cluster chain but extends past
+it, exfat_map_cluster() returns the sentinel for the whole range.  Make
+it map the valid prefix in that case, and return the sentinel only if
+the whole range is beyond the chain:
+
+    offset         chain end       offset+len
+      |--- prefix ----|--- tail ---|
+      |== allocated ==|
+            MAPPED         HOLE
+
+Reporting the whole straddling range as a hole instead would skip
+valid dirty data.
+
+Report the remaining range as a hole instead of turning the sentinel
+into an address, matching the old exfat_get_block() behavior.
 
 Fixes: 82a81a7352bc ("exfat: add iomap buffered I/O support")
 Cc: stable@vger.kernel.org
-Reviewed-by: Chi Zhiling <chizhiling@kylinos.cn>
 Signed-off-by: Youling Tang <tangyouling@kylinos.cn>
+Reviewed-by: Chi Zhiling <chizhiling@kylinos.cn>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Artur Serhieiev <as211303@gmail.com>
 ---
- fs/exfat/iomap.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ fs/exfat/inode.c | 15 ++++++++++++---
+ fs/exfat/iomap.c | 12 ++++++++++++
+ 2 files changed, 24 insertions(+), 3 deletions(-)
 
-diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
-index f07037c33..55d6819e2 100644
---- a/fs/exfat/iomap.c
-+++ b/fs/exfat/iomap.c
-@@ -51,8 +51,10 @@ static int __exfat_iomap_begin(struct inode *inode, loff_t offset, loff_t length
- 	bool balloc = false;
+diff --git a/fs/exfat/inode.c b/fs/exfat/inode.c
+index 87aed329c..8011c08e1 100644
+--- a/fs/exfat/inode.c
++++ b/fs/exfat/inode.c
+@@ -135,6 +135,9 @@ void exfat_sync_inode(struct inode *inode)
+  * Input: inode, (logical) clu_offset, target allocation area
+  * Output: errcode, cluster number
+  * *clu = (~0), if it's unable to allocate a new cluster
++ *
++ * For !create, *count is limited to the part of the range backed by the
++ * cluster chain; the caller reports the remainder as a hole.
+  */
+ int exfat_map_cluster(struct inode *inode, unsigned int clu_offset,
+ 		unsigned int *clu, unsigned int *count, int create,
+@@ -154,9 +157,15 @@ int exfat_map_cluster(struct inode *inode, unsigned int clu_offset,
+ 	    *count > num_clusters - clu_offset)
+ 		num_to_be_allocated = clu_offset + *count - num_clusters;
  
- 	if (!may_alloc) {
-+		loff_t isize = i_size_read(inode);
+-	if (!create && (num_to_be_allocated > 0)) {
+-		*clu = EXFAT_EOF_CLUSTER;
+-		return 0;
++	if (!create && num_to_be_allocated > 0) {
++		if (clu_offset >= num_clusters) {
++			*clu = EXFAT_EOF_CLUSTER;
++			return 0;
++		}
 +
- 		/* Completely beyond EOF. Treat as hole */
--		if (i_size_read(inode) <= offset) {
-+		if (offset >= isize) {
- 			iomap->type = IOMAP_HOLE;
- 			iomap->addr = IOMAP_NULL_ADDR;
- 			iomap->offset = offset;
-@@ -61,9 +63,8 @@ static int __exfat_iomap_begin(struct inode *inode, loff_t offset, loff_t length
- 		}
- 
- 		/* Clamp length if the requested range goes beyond i_size */
--		if (offset + length > i_size_read(inode))
--			length = round_up(i_size_read(inode),
--					  i_blocksize(inode)) - offset;
-+		if (offset + length > isize)
-+			length = round_up(isize, i_blocksize(inode)) - offset;
++		/* Range straddles the chain end: map the valid prefix only. */
++		*count = num_clusters - clu_offset;
++		num_to_be_allocated = 0;
  	}
  
- 	num_clusters = exfat_bytes_to_cluster_round_up(sbi,
+ 	*clu = last_clu = ei->start_clu;
+diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+index 55d6819e2..66c9d89eb 100644
+--- a/fs/exfat/iomap.c
++++ b/fs/exfat/iomap.c
+@@ -90,6 +90,18 @@ static int __exfat_iomap_begin(struct inode *inode, loff_t offset, loff_t length
+ 	if (err)
+ 		goto out;
+ 
++	/*
++	 * exfat_map_cluster() can return EXFAT_EOF_CLUSTER when racing with
++	 * exfat_cont_expand().  Report it as a hole.
++	 */
++	if (!may_alloc && cluster == EXFAT_EOF_CLUSTER) {
++		iomap->type = IOMAP_HOLE;
++		iomap->addr = IOMAP_NULL_ADDR;
++		iomap->offset = offset;
++		iomap->length = length;
++		goto out;
++	}
++
+ 	cluster_offset = exfat_cluster_offset(sbi, offset);
+ 	cluster_length = exfat_cluster_to_bytes(sbi, num_clusters);
+ 
 
 -- 
 2.98.0
